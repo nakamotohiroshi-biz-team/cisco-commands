@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRWE Module 15: IP Static Routing | Cisco NetAcad コマンドリファレンス</title>
+  <meta name="description" content="IPv4およびIPv6のスタティックルート、デフォルトスタティックルート、フローティングスタティックルート（AD値指定）を設定します。">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    // 画面描画時のちらつきを防ぐため、初期テーマを即時適用する
+    (function () {
+      try {
+        var saved = localStorage.getItem('cisco-ref-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="トップページへ戻る">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <polyline points="7 10 10 13 7 16"></polyline>
+            <line x1="12" y1="16" x2="17" y2="16"></line>
+          </svg>
+        </span>
+        <span class="brand-text">Cisco NetAcad コマンドリファレンス</span>
+      </a>
+      <nav class="header-actions" aria-label="サイトナビゲーション">
+        <a href="../index.html" class="header-link">トップ一覧</a><a href="../index.html#course-srwe" class="header-link is-active">SRWE</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="カラーテーマを切り替え">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span class="theme-label">テーマ</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="breadcrumb-sep">/</span><a href="../index.html#course-srwe">SRWE</a><span class="breadcrumb-sep">/</span><span>Module 15</span></nav><section class="page-hero"><div class="hero-badges"><span class="course-badge course-srwe">SRWE</span><span class="module-num-badge">Module 15 / Switching, Routing, and Wireless Essentials</span></div><h1>IP Static Routing</h1><p class="hero-subtitle">IPスタティックルーティング</p><p class="hero-desc">IPv4およびIPv6のスタティックルート、デフォルトスタティックルート、フローティングスタティックルート（AD値指定）を設定します。</p></section><section class="search-panel" aria-label="モジュール内コマンド検索"><div class="search-row"><div class="search-input-wrap"><span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><input type="search" id="search-input" class="search-input" placeholder="モジュール内を検索（コマンド名・構文・解説・タグ）..." autocomplete="off"><button type="button" id="search-clear" class="search-clear" aria-label="検索語をクリア">&times;</button></div><span id="result-count" class="result-count">4 / 4 件表示</span></div><div class="filter-pills" role="group" aria-label="実行モード絞り込み"><button type="button" class="filter-pill is-active" data-filter-mode="all">すべて</button><button type="button" class="filter-pill" data-filter-mode="Global Config">Global Config</button></div></section><section class="commands-list" aria-label="コマンド一覧"><article id="cmd-1" class="command-card" data-mode="Global Config" data-search="ip route &lt;net&gt; &lt;mask&gt; &lt;next-hop|exit-intf&gt; [ad] ip route &lt;network-address&gt; &lt;subnet-mask&gt; {&lt;next-hop-ip&gt; | &lt;exit-intf&gt;} [&lt;admin-distance&gt;] global config router(config)# 遠隔のipv4ネットワークへ到達するための静的経路（スタティックルート）を手動登録します。最後にad値を指定するとバックアップ用の「フローティングスタティックルート」になります。 r1(config)# ip route 192.168.20.0 255.255.255.0 10.0.0.2
+r1(config)# ip route 192.168.20.0 255.255.255.0 10.0.1.2 5 1行目はad値1の主経路、2行目はad値5のバックアップ経路（フローティングスタティックルート）です。通常は 10.0.0.2 が使われ、障害時のみ 10.0.1.2 へ切り替わります。 &lt;network-address&gt; 到達したい宛先ネットワークのネットワークアドレス（例: 192.168.20.0）。 &lt;subnet-mask&gt; 宛先ネットワークのサブネットマスク（例: 255.255.255.0）。 &lt;next-hop-ip&gt; | &lt;exit-intf&gt; 次にパケットを渡す隣ルータのipアドレス（例: 10.0.0.2）、または自ルータの送出ポート名（例: s0/1/0）。イーサネット上ではネクストホップip指定（または両方指定）が推奨されます。 &lt;admin-distance&gt; 省略可能（デフォルトは 1）。バックアップ回線用に使う場合、主回線より大きい数値（例: 5 や 254）を指定すると、主回線断のときだけテーブルに浮上します。 スタティックルート ipv4 フローティングスタティック"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ip route &lt;net&gt; &lt;mask&gt; &lt;next-hop|exit-intf&gt; [ad]</h2><span class="prompt-badge" title="実行プロンプト例">Router(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">遠隔のIPv4ネットワークへ到達するための静的経路（スタティックルート）を手動登録します。最後にAD値を指定するとバックアップ用の「フローティングスタティックルート」になります。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ip route &lt;network-address&gt; &lt;subnet-mask&gt; {&lt;next-hop-ip&gt; | &lt;exit-intf&gt;} [&lt;admin-distance&gt;]</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;network-address&gt;</dt><dd class="param-desc">到達したい宛先ネットワークのネットワークアドレス（例: 192.168.20.0）。</dd></div><div class="param-item"><dt class="param-name">&lt;subnet-mask&gt;</dt><dd class="param-desc">宛先ネットワークのサブネットマスク（例: 255.255.255.0）。</dd></div><div class="param-item"><dt class="param-name">&lt;next-hop-ip&gt; | &lt;exit-intf&gt;</dt><dd class="param-desc">次にパケットを渡す隣ルータのIPアドレス（例: 10.0.0.2）、または自ルータの送出ポート名（例: s0/1/0）。イーサネット上ではネクストホップIP指定（または両方指定）が推奨されます。</dd></div><div class="param-item"><dt class="param-name">&lt;admin-distance&gt;</dt><dd class="param-desc">省略可能（デフォルトは 1）。バックアップ回線用に使う場合、主回線より大きい数値（例: 5 や 254）を指定すると、主回線断のときだけテーブルに浮上します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# ip route 192.168.20.0 255.255.255.0 10.0.0.2
+R1(config)# ip route 192.168.20.0 255.255.255.0 10.0.1.2 5</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>1行目はAD値1の主経路、2行目はAD値5のバックアップ経路（フローティングスタティックルート）です。通常は 10.0.0.2 が使われ、障害時のみ 10.0.1.2 へ切り替わります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="スタティックルート">#スタティックルート</button><button type="button" class="tag-chip" data-tag="IPv4">#IPv4</button><button type="button" class="tag-chip" data-tag="フローティングスタティック">#フローティングスタティック</button></div></article><article id="cmd-2" class="command-card" data-mode="Global Config" data-search="ipv6 route &lt;prefix&gt; &lt;next-hop|exit-intf&gt; [ad] ipv6 route &lt;ipv6-prefix&gt;/&lt;length&gt; {&lt;next-hop-ipv6&gt; | &lt;exit-intf&gt; [&lt;link-local-next-hop&gt;]} [&lt;ad&gt;] global config router(config)# 遠隔のipv6ネットワーク宛てのスタティックルート（およびad値指定によるフローティングスタティックルート）を登録します。 r1(config)# ipv6 route 2001:db8:acad:2::/64 2001:db8:acad:12::2
+r1(config)# ipv6 route 2001:db8:acad:2::/64 g0/0/1 fe80::2 5 1行目はguaネクストホップ宛ての主経路、2行目は「g0/0/1の先にある fe80::2」をネクストホップとしad値5を設定したバックアップ経路です。 &lt;ipv6-prefix&gt;/&lt;length&gt; 宛先ipv6ネットワークプレフィックスとプレフィックス長（例: 2001:db8:acad:2::/64）。 &lt;next-hop-ipv6&gt; | &lt;exit-intf&gt; 隣ルータのipv6アドレス、または出力インターフェース。リンクローカルアドレス（fe80::2 等）をネクストホップにする場合は、どのリンクか判別するため出力ポート（例: g0/0/1 fe80::2）の併記が必須です。 &lt;ad&gt; 省略可能（デフォルトは 1）。バックアップ用フローティングルートにする場合は 5 など大きい値を指定します。 スタティックルート ipv6 フローティングスタティック"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ipv6 route &lt;prefix&gt; &lt;next-hop|exit-intf&gt; [ad]</h2><span class="prompt-badge" title="実行プロンプト例">Router(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">遠隔のIPv6ネットワーク宛てのスタティックルート（およびAD値指定によるフローティングスタティックルート）を登録します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ipv6 route &lt;ipv6-prefix&gt;/&lt;length&gt; {&lt;next-hop-ipv6&gt; | &lt;exit-intf&gt; [&lt;link-local-next-hop&gt;]} [&lt;ad&gt;]</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;ipv6-prefix&gt;/&lt;length&gt;</dt><dd class="param-desc">宛先IPv6ネットワークプレフィックスとプレフィックス長（例: 2001:db8:acad:2::/64）。</dd></div><div class="param-item"><dt class="param-name">&lt;next-hop-ipv6&gt; | &lt;exit-intf&gt;</dt><dd class="param-desc">隣ルータのIPv6アドレス、または出力インターフェース。リンクローカルアドレス（fe80::2 等）をネクストホップにする場合は、どのリンクか判別するため出力ポート（例: g0/0/1 fe80::2）の併記が必須です。</dd></div><div class="param-item"><dt class="param-name">&lt;ad&gt;</dt><dd class="param-desc">省略可能（デフォルトは 1）。バックアップ用フローティングルートにする場合は 5 など大きい値を指定します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# ipv6 route 2001:db8:acad:2::/64 2001:db8:acad:12::2
+R1(config)# ipv6 route 2001:db8:acad:2::/64 g0/0/1 fe80::2 5</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>1行目はGUAネクストホップ宛ての主経路、2行目は「g0/0/1の先にある fe80::2」をネクストホップとしAD値5を設定したバックアップ経路です。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="スタティックルート">#スタティックルート</button><button type="button" class="tag-chip" data-tag="IPv6">#IPv6</button><button type="button" class="tag-chip" data-tag="フローティングスタティック">#フローティングスタティック</button></div></article><article id="cmd-3" class="command-card" data-mode="Global Config" data-search="ip route 0.0.0.0 0.0.0.0 ip route 0.0.0.0 0.0.0.0 {&lt;next-hop-ip&gt; | &lt;exit-intf&gt;} [&lt;ad&gt;] global config router(config)# ルーティングテーブル内のどの個別ルートにも一致しないパケットをすべて送出する「ipv4デフォルトスタティックルート（最後の手段のゲートウェイ）」を設定します。 r1(config)# ip route 0.0.0.0 0.0.0.0 209.165.200.226 インターネット宛てなど未知のipアドレスへのパケットをすべて「209.165.200.226」へ転送します。show ip route では「s* 0.0.0.0/0」とアスタリスク付きで表示されます。 0.0.0.0 0.0.0.0 すべてのipv4宛先アドレスに一致（プレフィックス長 /0）させるための固定指定（クアッドゼロ）。 &lt;next-hop-ip&gt; | &lt;exit-intf&gt; isp側や上位コアルータのipv4アドレス、またはwan側出力インターフェース。 &lt;ad&gt; 省略可能（デフォルト 1）。バックアップ用のデフォルトルートにする場合のみ数値を大きくします。 デフォルトルート スタティックルート ipv4"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ip route 0.0.0.0 0.0.0.0</h2><span class="prompt-badge" title="実行プロンプト例">Router(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">ルーティングテーブル内のどの個別ルートにも一致しないパケットをすべて送出する「IPv4デフォルトスタティックルート（最後の手段のゲートウェイ）」を設定します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ip route 0.0.0.0 0.0.0.0 {&lt;next-hop-ip&gt; | &lt;exit-intf&gt;} [&lt;ad&gt;]</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">0.0.0.0 0.0.0.0</dt><dd class="param-desc">すべてのIPv4宛先アドレスに一致（プレフィックス長 /0）させるための固定指定（クアッドゼロ）。</dd></div><div class="param-item"><dt class="param-name">&lt;next-hop-ip&gt; | &lt;exit-intf&gt;</dt><dd class="param-desc">ISP側や上位コアルータのIPv4アドレス、またはWAN側出力インターフェース。</dd></div><div class="param-item"><dt class="param-name">&lt;ad&gt;</dt><dd class="param-desc">省略可能（デフォルト 1）。バックアップ用のデフォルトルートにする場合のみ数値を大きくします。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# ip route 0.0.0.0 0.0.0.0 209.165.200.226</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>インターネット宛てなど未知のIPアドレスへのパケットをすべて「209.165.200.226」へ転送します。show ip route では「S* 0.0.0.0/0」とアスタリスク付きで表示されます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="デフォルトルート">#デフォルトルート</button><button type="button" class="tag-chip" data-tag="スタティックルート">#スタティックルート</button><button type="button" class="tag-chip" data-tag="IPv4">#IPv4</button></div></article><article id="cmd-4" class="command-card" data-mode="Global Config" data-search="ipv6 route ::/0 ipv6 route ::/0 {&lt;next-hop-ipv6&gt; | &lt;exit-intf&gt; [&lt;link-local&gt;]} [&lt;ad&gt;] global config router(config)# ルーティングテーブルに一致する経路がないすべてのipv6パケットの送り先となる「ipv6デフォルトスタティックルート」を設定します。 r1(config)# ipv6 route ::/0 2001:db8:feed:1::2 show ipv6 route には「s ::/0 [1/0] via 2001:db8:feed:1::2」として登録され、インターネット等の外部ipv6通信が可能になります。 ::/0 すべてのipv6宛先アドレスに一致（プレフィックス長0）させる固定表記。 &lt;next-hop-ipv6&gt; | &lt;exit-intf&gt; ispや上流ルータのipv6アドレス、または出力インターフェース。 デフォルトルート スタティックルート ipv6"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ipv6 route ::/0</h2><span class="prompt-badge" title="実行プロンプト例">Router(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">ルーティングテーブルに一致する経路がないすべてのIPv6パケットの送り先となる「IPv6デフォルトスタティックルート」を設定します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ipv6 route ::/0 {&lt;next-hop-ipv6&gt; | &lt;exit-intf&gt; [&lt;link-local&gt;]} [&lt;ad&gt;]</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">::/0</dt><dd class="param-desc">すべてのIPv6宛先アドレスに一致（プレフィックス長0）させる固定表記。</dd></div><div class="param-item"><dt class="param-name">&lt;next-hop-ipv6&gt; | &lt;exit-intf&gt;</dt><dd class="param-desc">ISPや上流ルータのIPv6アドレス、または出力インターフェース。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# ipv6 route ::/0 2001:db8:feed:1::2</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>show ipv6 route には「S ::/0 [1/0] via 2001:DB8:FEED:1::2」として登録され、インターネット等の外部IPv6通信が可能になります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="デフォルトルート">#デフォルトルート</button><button type="button" class="tag-chip" data-tag="スタティックルート">#スタティックルート</button><button type="button" class="tag-chip" data-tag="IPv6">#IPv6</button></div></article></section><div id="empty-state" class="empty-state"><p>条件に一致するコマンドが見つかりませんでした。</p></div><nav class="module-nav" aria-label="前後モジュール移動"><a href="mod14.html" class="nav-card nav-card-prev"><span class="nav-dir">&larr; 前のモジュール</span><span class="nav-title">Module 14: ルーティングの概念</span></a><a href="../index.html" class="nav-card nav-card-home">コース・モジュール一覧へ</a><a href="mod16.html" class="nav-card nav-card-next"><span class="nav-dir">次のモジュール &rarr;</span><span class="nav-title">Module 16: スタティックルートとデフォルトルートのトラブルシューティング</span></a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Cisco Networking Academy (ITN / SRWE) コマンドリファレンス — 静的HTML生成版</p>
+      <p class="footer-note">ショートカット: <kbd>/</kbd> で検索欄へ移動</p>
+    </div>
+  </footer>
+
+  <script>
+    // 共通機能：テーマ切替・クリップボードコピー・検索ショートカット
+    (function () {
+      var toggleBtn = document.getElementById('theme-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('cisco-ref-theme', next);
+          } catch (e) {}
+        });
+      }
+
+      // クリップボードコピー（Clipboard API + フォールバック）
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          textarea.style.top = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          try {
+            var ok = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            if (ok) {
+              resolve();
+            } else {
+              reject(new Error('execCommand failed'));
+            }
+          } catch (err) {
+            document.body.removeChild(textarea);
+            reject(err);
+          }
+        });
+      }
+
+      // イベント委譲で動的生成カードも含めコピーボタンに対応
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.copy-btn');
+        if (!btn) return;
+
+        var block = btn.closest('.code-block');
+        var codeEl = block ? block.querySelector('code') : null;
+        var text = btn.getAttribute('data-copy');
+        if (!text && codeEl) {
+          text = codeEl.textContent;
+        }
+        if (!text) return;
+
+        copyTextToClipboard(text).then(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          var origText = labelEl ? labelEl.textContent : 'コピー';
+          btn.classList.add('is-copied');
+          if (labelEl) labelEl.textContent = 'コピー完了!';
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () {
+            btn.classList.remove('is-copied');
+            if (labelEl) labelEl.textContent = origText;
+          }, 1800);
+        }).catch(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          if (labelEl) labelEl.textContent = '失敗';
+        });
+      });
+
+      // '/' キーでページ内の検索ボックスにフォーカスする
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          var activeTag = (document.activeElement && document.activeElement.tagName) || '';
+          if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+          var searchInput = document.getElementById('search-input');
+          if (searchInput) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        }
+      });
+    })();
+  </script>
+  <script>
+    // モジュール内コマンドのリアルタイムフィルタリング
+    (function () {
+      var searchInput = document.getElementById('search-input');
+      var clearBtn = document.getElementById('search-clear');
+      var countEl = document.getElementById('result-count');
+      var emptyEl = document.getElementById('empty-state');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.command-card'));
+      var modeButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+      var activeMode = 'all';
+
+      function applyFilter() {
+        var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var terms = query ? query.split(/\s+/) : [];
+        var visibleCount = 0;
+
+        if (clearBtn) {
+          clearBtn.classList.toggle('is-visible', query.length > 0);
+        }
+
+        cards.forEach(function (card) {
+          var cardMode = card.getAttribute('data-mode') || '';
+          var searchBlob = card.getAttribute('data-search') || '';
+          var modeMatch = activeMode === 'all' || cardMode === activeMode;
+          var textMatch = terms.every(function (term) {
+            return searchBlob.indexOf(term) !== -1;
+          });
+          var show = modeMatch && textMatch;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = visibleCount + ' / ' + cards.length + ' 件表示';
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('is-visible', visibleCount === 0);
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+      }
+
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          searchInput.focus();
+          applyFilter();
+        });
+      }
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMode = btn.getAttribute('data-filter-mode') || 'all';
+          modeButtons.forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          applyFilter();
+        });
+      });
+
+      // タグクリックで検索ボックスに反映
+      document.addEventListener('click', function (e) {
+        var chip = e.target.closest('.tag-chip');
+        if (!chip || !searchInput) return;
+        searchInput.value = chip.getAttribute('data-tag') || '';
+        applyFilter();
+        searchInput.focus();
+      });
+
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>

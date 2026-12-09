@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRWE Module 03: VLANs | Cisco NetAcad コマンドリファレンス</title>
+  <meta name="description" content="VLANの作成と命名、アクセスポート・音声VLAN・トランクポートの設定、DTPの無効化、VLANおよびトランクの確認を行います。">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    // 画面描画時のちらつきを防ぐため、初期テーマを即時適用する
+    (function () {
+      try {
+        var saved = localStorage.getItem('cisco-ref-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="トップページへ戻る">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <polyline points="7 10 10 13 7 16"></polyline>
+            <line x1="12" y1="16" x2="17" y2="16"></line>
+          </svg>
+        </span>
+        <span class="brand-text">Cisco NetAcad コマンドリファレンス</span>
+      </a>
+      <nav class="header-actions" aria-label="サイトナビゲーション">
+        <a href="../index.html" class="header-link">トップ一覧</a><a href="../index.html#course-srwe" class="header-link is-active">SRWE</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="カラーテーマを切り替え">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span class="theme-label">テーマ</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="breadcrumb-sep">/</span><a href="../index.html#course-srwe">SRWE</a><span class="breadcrumb-sep">/</span><span>Module 03</span></nav><section class="page-hero"><div class="hero-badges"><span class="course-badge course-srwe">SRWE</span><span class="module-num-badge">Module 03 / Switching, Routing, and Wireless Essentials</span></div><h1>VLANs</h1><p class="hero-subtitle">VLAN</p><p class="hero-desc">VLANの作成と命名、アクセスポート・音声VLAN・トランクポートの設定、DTPの無効化、VLANおよびトランクの確認を行います。</p></section><section class="search-panel" aria-label="モジュール内コマンド検索"><div class="search-row"><div class="search-input-wrap"><span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><input type="search" id="search-input" class="search-input" placeholder="モジュール内を検索（コマンド名・構文・解説・タグ）..." autocomplete="off"><button type="button" id="search-clear" class="search-clear" aria-label="検索語をクリア">&times;</button></div><span id="result-count" class="result-count">12 / 12 件表示</span></div><div class="filter-pills" role="group" aria-label="実行モード絞り込み"><button type="button" class="filter-pill is-active" data-filter-mode="all">すべて</button><button type="button" class="filter-pill" data-filter-mode="Privileged EXEC">Privileged EXEC</button><button type="button" class="filter-pill" data-filter-mode="Global Config">Global Config</button><button type="button" class="filter-pill" data-filter-mode="Interface Config">Interface Config</button><button type="button" class="filter-pill" data-filter-mode="VLAN Config">VLAN Config</button></div></section><section class="commands-list" aria-label="コマンド一覧"><article id="cmd-1" class="command-card" data-mode="Global Config" data-search="vlan &lt;id&gt; vlan &lt;vlan-id&gt; global config switch(config)# 指定した番号のvlanを新しく作成（既に存在する場合は編集対象として選択）し、vlanコンフィギュレーションモードへ移行します。 s1(config)# vlan 10
+s1(config-vlan)# vlan 10 が作成され、プロンプトが「(config-vlan)#」に変わります。続く name コマンドで名前を設定したあと exit すると vlan.dat データベースへ反映されます。 &lt;vlan-id&gt; 作成するvlan番号（1〜4094。通常範囲は 2〜1001、1002〜1005は予約済み、1006〜4094は拡張範囲）。 vlan 作成 スイッチ"><div class="command-header"><div class="command-title-group"><h2 class="command-name">vlan &lt;id&gt;</h2><span class="prompt-badge" title="実行プロンプト例">Switch(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">指定した番号のVLANを新しく作成（既に存在する場合は編集対象として選択）し、VLANコンフィギュレーションモードへ移行します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>vlan &lt;vlan-id&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;vlan-id&gt;</dt><dd class="param-desc">作成するVLAN番号（1〜4094。通常範囲は 2〜1001、1002〜1005は予約済み、1006〜4094は拡張範囲）。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1(config)# vlan 10
+S1(config-vlan)#</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>VLAN 10 が作成され、プロンプトが「(config-vlan)#」に変わります。続く name コマンドで名前を設定したあと exit すると vlan.dat データベースへ反映されます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="VLAN">#VLAN</button><button type="button" class="tag-chip" data-tag="作成">#作成</button><button type="button" class="tag-chip" data-tag="スイッチ">#スイッチ</button></div></article><article id="cmd-2" class="command-card" data-mode="VLAN Config" data-search="name &lt;vlan-name&gt; name &lt;vlan-name&gt; vlan config switch(config-vlan)# 現在編集中のvlanに、用途や部署がわかる名前を付けます。 s1(config)# vlan 10
+s1(config-vlan)# name staff
+s1(config-vlan)# exit vlan 10 の名前が「staff」になります。show vlan brief で確認した際にどの部署のvlanか一目でわかるようになります。 &lt;vlan-name&gt; vlanに付ける識別名（最大32文字、空白不可。例: staff, sales, guest）。省略時は vlan0010 のような自動名になります。 vlan 命名 vlan config"><div class="command-header"><div class="command-title-group"><h2 class="command-name">name &lt;vlan-name&gt;</h2><span class="prompt-badge" title="実行プロンプト例">Switch(config-vlan)#</span></div><div class="command-meta"><span class="mode-badge mode-vlan-config">VLAN Config</span></div></div><p class="command-desc">現在編集中のVLANに、用途や部署がわかる名前を付けます。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>name &lt;vlan-name&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;vlan-name&gt;</dt><dd class="param-desc">VLANに付ける識別名（最大32文字、空白不可。例: Staff, Sales, Guest）。省略時は VLAN0010 のような自動名になります。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1(config)# vlan 10
+S1(config-vlan)# name Staff
+S1(config-vlan)# exit</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>VLAN 10 の名前が「Staff」になります。show vlan brief で確認した際にどの部署のVLANか一目でわかるようになります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="VLAN">#VLAN</button><button type="button" class="tag-chip" data-tag="命名">#命名</button><button type="button" class="tag-chip" data-tag="VLAN Config">#VLAN Config</button></div></article><article id="cmd-3" class="command-card" data-mode="Interface Config" data-search="switchport mode access switchport mode access interface config switch(config-if)# スイッチポートをトランクではなく、pcやプリンタなど1つのvlanに属する端末専用の「静的アクセスポート」に固定します。 s1(config)# interface f0/6
+s1(config-if)# switchport mode access 初期状態の「dynamic auto/desirable」からアクセス固定に切り替えることで、外部端末からdtpで勝手にトランク接続される攻撃を防げます。 vlan アクセスポート dtp無効化"><div class="command-header"><div class="command-title-group"><h2 class="command-name">switchport mode access</h2><span class="prompt-badge" title="実行プロンプト例">Switch(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">スイッチポートをトランクではなく、PCやプリンタなど1つのVLANに属する端末専用の「静的アクセスポート」に固定します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>switchport mode access</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1(config)# interface f0/6
+S1(config-if)# switchport mode access</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>初期状態の「dynamic auto/desirable」からアクセス固定に切り替えることで、外部端末からDTPで勝手にトランク接続される攻撃を防げます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="VLAN">#VLAN</button><button type="button" class="tag-chip" data-tag="アクセスポート">#アクセスポート</button><button type="button" class="tag-chip" data-tag="DTP無効化">#DTP無効化</button></div></article><article id="cmd-4" class="command-card" data-mode="Interface Config" data-search="switchport access vlan &lt;id&gt; switchport access vlan &lt;vlan-id&gt; interface config switch(config-if)# アクセスポートを指定したvlan番号に所属させます（デフォルトでは全ポートが vlan 1 に所属）。 s1(config-if)# switchport mode access
+s1(config-if)# switchport access vlan 10 fa0/6 の先に接続されたpcは vlan 10 の通信に参加し、同じ vlan 10 内の機器とのみl2通信できるようになります。 &lt;vlan-id&gt; このポートを所属させるvlan番号（例: 10）。まだ存在しないvlan番号を指定すると「% access vlan does not exist. creating vlan ...」と表示され自動作成されます。 vlan アクセスポート ポート割り当て"><div class="command-header"><div class="command-title-group"><h2 class="command-name">switchport access vlan &lt;id&gt;</h2><span class="prompt-badge" title="実行プロンプト例">Switch(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">アクセスポートを指定したVLAN番号に所属させます（デフォルトでは全ポートが VLAN 1 に所属）。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>switchport access vlan &lt;vlan-id&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;vlan-id&gt;</dt><dd class="param-desc">このポートを所属させるVLAN番号（例: 10）。まだ存在しないVLAN番号を指定すると「% Access VLAN does not exist. Creating vlan ...」と表示され自動作成されます。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1(config-if)# switchport mode access
+S1(config-if)# switchport access vlan 10</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>Fa0/6 の先に接続されたPCは VLAN 10 の通信に参加し、同じ VLAN 10 内の機器とのみL2通信できるようになります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="VLAN">#VLAN</button><button type="button" class="tag-chip" data-tag="アクセスポート">#アクセスポート</button><button type="button" class="tag-chip" data-tag="ポート割り当て">#ポート割り当て</button></div></article><article id="cmd-5" class="command-card" data-mode="Interface Config" data-search="switchport voice vlan &lt;id&gt; switchport voice vlan &lt;vlan-id&gt; interface config switch(config-if)# ip電話機（その先にpcをデイジーチェーン接続する場合を含む）を繋ぐポートに、音声専用のvlanを設定します。 s1(config-if)# switchport mode access
+s1(config-if)# switchport access vlan 20
+s1(config-if)# switchport voice vlan 150 pcのデータ通信はタグなしで vlan 20 へ、ip電話の音声通信は 802.1q タグ付きで優先制御されながら vlan 150 へ分離されて流れます。 &lt;vlan-id&gt; ip電話機の音声トラフィックに割り当てるvlan番号（例: 150）。データ用アクセスvlanとは別の番号を指定します。 vlan 音声vlan ip電話 qos"><div class="command-header"><div class="command-title-group"><h2 class="command-name">switchport voice vlan &lt;id&gt;</h2><span class="prompt-badge" title="実行プロンプト例">Switch(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">IP電話機（その先にPCをデイジーチェーン接続する場合を含む）を繋ぐポートに、音声専用のVLANを設定します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>switchport voice vlan &lt;vlan-id&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;vlan-id&gt;</dt><dd class="param-desc">IP電話機の音声トラフィックに割り当てるVLAN番号（例: 150）。データ用アクセスVLANとは別の番号を指定します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1(config-if)# switchport mode access
+S1(config-if)# switchport access vlan 20
+S1(config-if)# switchport voice vlan 150</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>PCのデータ通信はタグなしで VLAN 20 へ、IP電話の音声通信は 802.1Q タグ付きで優先制御されながら VLAN 150 へ分離されて流れます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="VLAN">#VLAN</button><button type="button" class="tag-chip" data-tag="音声VLAN">#音声VLAN</button><button type="button" class="tag-chip" data-tag="IP電話">#IP電話</button><button type="button" class="tag-chip" data-tag="QoS">#QoS</button></div></article><article id="cmd-6" class="command-card" data-mode="Interface Config" data-search="switchport mode trunk switchport mode trunk interface config switch(config-if)# スイッチ同士やルータ（router-on-a-stick）を接続するポートを、複数vlanのフレームにieee 802.1qタグを付けて同時に流せる「静的トランクポート」に固定します。 s1(config)# interface g0/1
+s1(config-if)# switchport mode trunk 2960等のl2専用スイッチではデフォルトで 802.1q が選ばれます。l3スイッチ（3560等）では先に「switchport trunk encapsulation dot1q」の入力が必要です。 vlan トランク 802.1q"><div class="command-header"><div class="command-title-group"><h2 class="command-name">switchport mode trunk</h2><span class="prompt-badge" title="実行プロンプト例">Switch(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">スイッチ同士やルータ（Router-on-a-Stick）を接続するポートを、複数VLANのフレームにIEEE 802.1Qタグを付けて同時に流せる「静的トランクポート」に固定します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>switchport mode trunk</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1(config)# interface g0/1
+S1(config-if)# switchport mode trunk</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>2960等のL2専用スイッチではデフォルトで 802.1Q が選ばれます。L3スイッチ（3560等）では先に「switchport trunk encapsulation dot1q」の入力が必要です。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="VLAN">#VLAN</button><button type="button" class="tag-chip" data-tag="トランク">#トランク</button><button type="button" class="tag-chip" data-tag="802.1Q">#802.1Q</button></div></article><article id="cmd-7" class="command-card" data-mode="Interface Config" data-search="switchport trunk native vlan &lt;id&gt; switchport trunk native vlan &lt;vlan-id&gt; interface config switch(config-if)# トランクポートを通過する際に802.1qタグを付けずに流す「ネイティブvlan」を、デフォルトの vlan 1 から別のvlanに変更します。 s1(config-if)# switchport trunk native vlan 99 ネイティブvlanが両端で食い違うと「%cdp-4-native_vlan_mismatch」警告が出てvlan間の通信漏れやループが起きるため、対向スイッチも同じ 99 に合わせます。 &lt;vlan-id&gt; ネイティブvlanとして使用する未使用のvlan番号（例: 99）。トランクの両端スイッチで必ず同じ番号に揃える必要があります。 vlan トランク ネイティブvlan セキュリティ"><div class="command-header"><div class="command-title-group"><h2 class="command-name">switchport trunk native vlan &lt;id&gt;</h2><span class="prompt-badge" title="実行プロンプト例">Switch(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">トランクポートを通過する際に802.1Qタグを付けずに流す「ネイティブVLAN」を、デフォルトの VLAN 1 から別のVLANに変更します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>switchport trunk native vlan &lt;vlan-id&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;vlan-id&gt;</dt><dd class="param-desc">ネイティブVLANとして使用する未使用のVLAN番号（例: 99）。トランクの両端スイッチで必ず同じ番号に揃える必要があります。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1(config-if)# switchport trunk native vlan 99</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>ネイティブVLANが両端で食い違うと「%CDP-4-NATIVE_VLAN_MISMATCH」警告が出てVLAN間の通信漏れやループが起きるため、対向スイッチも同じ 99 に合わせます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="VLAN">#VLAN</button><button type="button" class="tag-chip" data-tag="トランク">#トランク</button><button type="button" class="tag-chip" data-tag="ネイティブVLAN">#ネイティブVLAN</button><button type="button" class="tag-chip" data-tag="セキュリティ">#セキュリティ</button></div></article><article id="cmd-8" class="command-card" data-mode="Interface Config" data-search="switchport trunk allowed vlan switchport trunk allowed vlan {&lt;vlan-list&gt; | add &lt;list&gt; | remove &lt;list&gt; | all | none} interface config switch(config-if)# トランクポートを通過することを許可するvlanを指定・制限します（初期状態ではすべてのvlan「1-4094」が通過可能）。 s1(config-if)# switchport trunk allowed vlan 10,20,99 vlan 10, 20, 99 のフレームだけがこのトランクを通過でき、それ以外の不要なブロードキャストトラフィックは遮断されます。 &lt;vlan-list&gt; 許可するvlan番号のカンマ区切りまたはハイフン指定（例: 10,20,99 や 10-30）。これ単体で打つと既存リストが上書きされます。 add | remove &lt;list&gt; 既存の許可vlanリストを維持したまま、指定vlanを追加（add）または除外（remove）します。 all | none all は全vlan許可（初期状態へ戻す）、none はすべてのvlan通過を拒否します。 vlan トランク フィルタリング"><div class="command-header"><div class="command-title-group"><h2 class="command-name">switchport trunk allowed vlan</h2><span class="prompt-badge" title="実行プロンプト例">Switch(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">トランクポートを通過することを許可するVLANを指定・制限します（初期状態ではすべてのVLAN「1-4094」が通過可能）。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>switchport trunk allowed vlan {&lt;vlan-list&gt; | add &lt;list&gt; | remove &lt;list&gt; | all | none}</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;vlan-list&gt;</dt><dd class="param-desc">許可するVLAN番号のカンマ区切りまたはハイフン指定（例: 10,20,99 や 10-30）。これ単体で打つと既存リストが上書きされます。</dd></div><div class="param-item"><dt class="param-name">add | remove &lt;list&gt;</dt><dd class="param-desc">既存の許可VLANリストを維持したまま、指定VLANを追加（add）または除外（remove）します。</dd></div><div class="param-item"><dt class="param-name">all | none</dt><dd class="param-desc">all は全VLAN許可（初期状態へ戻す）、none はすべてのVLAN通過を拒否します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1(config-if)# switchport trunk allowed vlan 10,20,99</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>VLAN 10, 20, 99 のフレームだけがこのトランクを通過でき、それ以外の不要なブロードキャストトラフィックは遮断されます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="VLAN">#VLAN</button><button type="button" class="tag-chip" data-tag="トランク">#トランク</button><button type="button" class="tag-chip" data-tag="フィルタリング">#フィルタリング</button></div></article><article id="cmd-9" class="command-card" data-mode="Interface Config" data-search="switchport nonegotiate switchport nonegotiate interface config switch(config-if)# dtp（dynamic trunking protocol）による自動トランク交渉フレームの送信を完全に停止します。 s1(config-if)# switchport mode trunk
+s1(config-if)# switchport nonegotiate 先に switchport mode trunk（または access）で静的モードへ固定してから実行します。セキュリティ強化のためトランク設定時は必ず併用が推奨されます。 dtp トランク セキュリティ"><div class="command-header"><div class="command-title-group"><h2 class="command-name">switchport nonegotiate</h2><span class="prompt-badge" title="実行プロンプト例">Switch(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">DTP（Dynamic Trunking Protocol）による自動トランク交渉フレームの送信を完全に停止します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>switchport nonegotiate</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1(config-if)# switchport mode trunk
+S1(config-if)# switchport nonegotiate</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>先に switchport mode trunk（または access）で静的モードへ固定してから実行します。セキュリティ強化のためトランク設定時は必ず併用が推奨されます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="DTP">#DTP</button><button type="button" class="tag-chip" data-tag="トランク">#トランク</button><button type="button" class="tag-chip" data-tag="セキュリティ">#セキュリティ</button></div></article><article id="cmd-10" class="command-card" data-mode="Privileged EXEC" data-search="show vlan brief show vlan brief privileged exec switch# スイッチに登録されているvlan番号、vlan名、状態（active）、および各vlanに所属しているアクセスポートの一覧を表示します。 s1# show vlan brief
+vlan name                             status    ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    fa0/1, fa0/2
+10   staff                            active    fa0/6 なお、トランクポートに設定されたポート（例: gi0/1）はこの一覧の ports 列には表示されなくなるため、トランク確認には show interfaces trunk を使います。 vlan show 確認"><div class="command-header"><div class="command-title-group"><h2 class="command-name">show vlan brief</h2><span class="prompt-badge" title="実行プロンプト例">Switch#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">スイッチに登録されているVLAN番号、VLAN名、状態（active）、および各VLANに所属しているアクセスポートの一覧を表示します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>show vlan brief</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1# show vlan brief
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2
+10   Staff                            active    Fa0/6</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>なお、トランクポートに設定されたポート（例: Gi0/1）はこの一覧の Ports 列には表示されなくなるため、トランク確認には show interfaces trunk を使います。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="VLAN">#VLAN</button><button type="button" class="tag-chip" data-tag="show">#show</button><button type="button" class="tag-chip" data-tag="確認">#確認</button></div></article><article id="cmd-11" class="command-card" data-mode="Privileged EXEC" data-search="show interfaces trunk show interfaces trunk privileged exec switch# 現在トランクとして稼働しているポート、mode（on/desirable等）、カプセル化（802.1q）、status（trunking）、native vlan、許可vlanリストを表示します。 s1# show interfaces trunk
+port        mode             encapsulation  status        native vlan
+gi0/1       on               802.1q         trunking      99 トランクが成立していない場合（対向がaccessなど）は何も表示されません。mode が「on」なら静的トランク、「n-802.1q」ならdtp交渉結果です。 トランク show 確認"><div class="command-header"><div class="command-title-group"><h2 class="command-name">show interfaces trunk</h2><span class="prompt-badge" title="実行プロンプト例">Switch#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">現在トランクとして稼働しているポート、Mode（on/desirable等）、カプセル化（802.1q）、Status（trunking）、Native VLAN、許可VLANリストを表示します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>show interfaces trunk</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1# show interfaces trunk
+Port        Mode             Encapsulation  Status        Native vlan
+Gi0/1       on               802.1q         trunking      99</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>トランクが成立していない場合（対向がaccessなど）は何も表示されません。Mode が「on」なら静的トランク、「n-802.1q」ならDTP交渉結果です。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="トランク">#トランク</button><button type="button" class="tag-chip" data-tag="show">#show</button><button type="button" class="tag-chip" data-tag="確認">#確認</button></div></article><article id="cmd-12" class="command-card" data-mode="Privileged EXEC" data-search="show interfaces switchport show interfaces [&lt;intf&gt;] switchport privileged exec switch# ポートのswitchport有効状態、管理モード（administrative mode）、実際の動作モード（operational mode）、dtpネゴシエーション状態、アクセス/音声/ネイティブvlanの詳細を表示します。 s1# show interfaces f0/6 switchport
+name: fa0/6
+switchport: enabled
+administrative mode: static access administrative mode（設定上のモード）と operational mode（実際の動作）が食い違っているかなど、トランク/アクセス不整合の原因究明に非常に有効です。 &lt;intf&gt; 省略時は全ポートを表示。特定ポートのみ調べる場合は「f0/6」や「g0/1」を指定します。 スイッチポート vlan show トラブルシューティング"><div class="command-header"><div class="command-title-group"><h2 class="command-name">show interfaces switchport</h2><span class="prompt-badge" title="実行プロンプト例">Switch#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">ポートのSwitchport有効状態、管理モード（Administrative Mode）、実際の動作モード（Operational Mode）、DTPネゴシエーション状態、アクセス/音声/ネイティブVLANの詳細を表示します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>show interfaces [&lt;intf&gt;] switchport</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;intf&gt;</dt><dd class="param-desc">省略時は全ポートを表示。特定ポートのみ調べる場合は「f0/6」や「g0/1」を指定します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1# show interfaces f0/6 switchport
+Name: Fa0/6
+Switchport: Enabled
+Administrative Mode: static access</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>Administrative Mode（設定上のモード）と Operational Mode（実際の動作）が食い違っているかなど、トランク/アクセス不整合の原因究明に非常に有効です。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="スイッチポート">#スイッチポート</button><button type="button" class="tag-chip" data-tag="VLAN">#VLAN</button><button type="button" class="tag-chip" data-tag="show">#show</button><button type="button" class="tag-chip" data-tag="トラブルシューティング">#トラブルシューティング</button></div></article></section><div id="empty-state" class="empty-state"><p>条件に一致するコマンドが見つかりませんでした。</p></div><nav class="module-nav" aria-label="前後モジュール移動"><a href="mod01.html" class="nav-card nav-card-prev"><span class="nav-dir">&larr; 前のモジュール</span><span class="nav-title">Module 1: デバイスの基本設定</span></a><a href="../index.html" class="nav-card nav-card-home">コース・モジュール一覧へ</a><a href="mod04.html" class="nav-card nav-card-next"><span class="nav-dir">次のモジュール &rarr;</span><span class="nav-title">Module 4: VLAN間ルーティング</span></a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Cisco Networking Academy (ITN / SRWE) コマンドリファレンス — 静的HTML生成版</p>
+      <p class="footer-note">ショートカット: <kbd>/</kbd> で検索欄へ移動</p>
+    </div>
+  </footer>
+
+  <script>
+    // 共通機能：テーマ切替・クリップボードコピー・検索ショートカット
+    (function () {
+      var toggleBtn = document.getElementById('theme-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('cisco-ref-theme', next);
+          } catch (e) {}
+        });
+      }
+
+      // クリップボードコピー（Clipboard API + フォールバック）
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          textarea.style.top = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          try {
+            var ok = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            if (ok) {
+              resolve();
+            } else {
+              reject(new Error('execCommand failed'));
+            }
+          } catch (err) {
+            document.body.removeChild(textarea);
+            reject(err);
+          }
+        });
+      }
+
+      // イベント委譲で動的生成カードも含めコピーボタンに対応
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.copy-btn');
+        if (!btn) return;
+
+        var block = btn.closest('.code-block');
+        var codeEl = block ? block.querySelector('code') : null;
+        var text = btn.getAttribute('data-copy');
+        if (!text && codeEl) {
+          text = codeEl.textContent;
+        }
+        if (!text) return;
+
+        copyTextToClipboard(text).then(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          var origText = labelEl ? labelEl.textContent : 'コピー';
+          btn.classList.add('is-copied');
+          if (labelEl) labelEl.textContent = 'コピー完了!';
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () {
+            btn.classList.remove('is-copied');
+            if (labelEl) labelEl.textContent = origText;
+          }, 1800);
+        }).catch(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          if (labelEl) labelEl.textContent = '失敗';
+        });
+      });
+
+      // '/' キーでページ内の検索ボックスにフォーカスする
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          var activeTag = (document.activeElement && document.activeElement.tagName) || '';
+          if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+          var searchInput = document.getElementById('search-input');
+          if (searchInput) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        }
+      });
+    })();
+  </script>
+  <script>
+    // モジュール内コマンドのリアルタイムフィルタリング
+    (function () {
+      var searchInput = document.getElementById('search-input');
+      var clearBtn = document.getElementById('search-clear');
+      var countEl = document.getElementById('result-count');
+      var emptyEl = document.getElementById('empty-state');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.command-card'));
+      var modeButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+      var activeMode = 'all';
+
+      function applyFilter() {
+        var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var terms = query ? query.split(/\s+/) : [];
+        var visibleCount = 0;
+
+        if (clearBtn) {
+          clearBtn.classList.toggle('is-visible', query.length > 0);
+        }
+
+        cards.forEach(function (card) {
+          var cardMode = card.getAttribute('data-mode') || '';
+          var searchBlob = card.getAttribute('data-search') || '';
+          var modeMatch = activeMode === 'all' || cardMode === activeMode;
+          var textMatch = terms.every(function (term) {
+            return searchBlob.indexOf(term) !== -1;
+          });
+          var show = modeMatch && textMatch;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = visibleCount + ' / ' + cards.length + ' 件表示';
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('is-visible', visibleCount === 0);
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+      }
+
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          searchInput.focus();
+          applyFilter();
+        });
+      }
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMode = btn.getAttribute('data-filter-mode') || 'all';
+          modeButtons.forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          applyFilter();
+        });
+      });
+
+      // タグクリックで検索ボックスに反映
+      document.addEventListener('click', function (e) {
+        var chip = e.target.closest('.tag-chip');
+        if (!chip || !searchInput) return;
+        searchInput.value = chip.getAttribute('data-tag') || '';
+        applyFilter();
+        searchInput.focus();
+      });
+
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>

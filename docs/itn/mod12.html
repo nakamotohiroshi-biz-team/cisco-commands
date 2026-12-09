@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITN Module 12: IPv6 Addressing | Cisco NetAcad コマンドリファレンス</title>
+  <meta name="description" content="EUI-64によるインタフェースID自動生成、リンクローカルアドレスの手動設定、およびNDPネイバーキャッシュの確認を行います。">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    // 画面描画時のちらつきを防ぐため、初期テーマを即時適用する
+    (function () {
+      try {
+        var saved = localStorage.getItem('cisco-ref-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="トップページへ戻る">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <polyline points="7 10 10 13 7 16"></polyline>
+            <line x1="12" y1="16" x2="17" y2="16"></line>
+          </svg>
+        </span>
+        <span class="brand-text">Cisco NetAcad コマンドリファレンス</span>
+      </a>
+      <nav class="header-actions" aria-label="サイトナビゲーション">
+        <a href="../index.html" class="header-link">トップ一覧</a><a href="../index.html#course-itn" class="header-link is-active">ITN</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="カラーテーマを切り替え">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span class="theme-label">テーマ</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="breadcrumb-sep">/</span><a href="../index.html#course-itn">ITN</a><span class="breadcrumb-sep">/</span><span>Module 12</span></nav><section class="page-hero"><div class="hero-badges"><span class="course-badge course-itn">ITN</span><span class="module-num-badge">Module 12 / Introduction to Networks</span></div><h1>IPv6 Addressing</h1><p class="hero-subtitle">IPv6アドレッシング</p><p class="hero-desc">EUI-64によるインタフェースID自動生成、リンクローカルアドレスの手動設定、およびNDPネイバーキャッシュの確認を行います。</p></section><section class="search-panel" aria-label="モジュール内コマンド検索"><div class="search-row"><div class="search-input-wrap"><span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><input type="search" id="search-input" class="search-input" placeholder="モジュール内を検索（コマンド名・構文・解説・タグ）..." autocomplete="off"><button type="button" id="search-clear" class="search-clear" aria-label="検索語をクリア">&times;</button></div><span id="result-count" class="result-count">3 / 3 件表示</span></div><div class="filter-pills" role="group" aria-label="実行モード絞り込み"><button type="button" class="filter-pill is-active" data-filter-mode="all">すべて</button><button type="button" class="filter-pill" data-filter-mode="Privileged EXEC">Privileged EXEC</button><button type="button" class="filter-pill" data-filter-mode="Interface Config">Interface Config</button></div></section><section class="commands-list" aria-label="コマンド一覧"><article id="cmd-1" class="command-card" data-mode="Interface Config" data-search="ipv6 address &lt;prefix&gt;/64 eui-64 ipv6 address &lt;ipv6-prefix&gt;/&lt;prefix-length&gt; eui-64 interface config router(config-if)# 前半64ビットのネットワークプレフィックスだけを指定し、後半64ビットのインターフェースidをポートのmacアドレス（48ビット）からeui-64ルールで自動生成させます。 r1(config)# interface g0/0/0
+r1(config-if)# ipv6 address 2001:db8:acad:1::/64 eui-64 例えばmacアドレスが fc99.4775.cee0 の場合、中央にfffeが入り7ビット目が反転され、最終的に「2001:db8:acad:1:fe99:47ff:fe75:cee0/64」というアドレスが自動割り当てされます。 &lt;ipv6-prefix&gt;/&lt;prefix-length&gt; 上位64ビットのプレフィックスとプレフィックス長（例: 2001:db8:acad:1::/64）。ホスト部は指定せず ::/64 とします。 eui-64 macアドレスの中央に「fffe」を挿入し、先頭から7番目のビット（u/lビット）を反転させて64ビットidを自動生成するキーワード。 ipv6 eui-64 gua インターフェース"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ipv6 address &lt;prefix&gt;/64 eui-64</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">前半64ビットのネットワークプレフィックスだけを指定し、後半64ビットのインターフェースIDをポートのMACアドレス（48ビット）からEUI-64ルールで自動生成させます。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ipv6 address &lt;ipv6-prefix&gt;/&lt;prefix-length&gt; eui-64</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;ipv6-prefix&gt;/&lt;prefix-length&gt;</dt><dd class="param-desc">上位64ビットのプレフィックスとプレフィックス長（例: 2001:db8:acad:1::/64）。ホスト部は指定せず ::/64 とします。</dd></div><div class="param-item"><dt class="param-name">eui-64</dt><dd class="param-desc">MACアドレスの中央に「FFFE」を挿入し、先頭から7番目のビット（U/Lビット）を反転させて64ビットIDを自動生成するキーワード。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# interface g0/0/0
+R1(config-if)# ipv6 address 2001:db8:acad:1::/64 eui-64</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>例えばMACアドレスが fc99.4775.cee0 の場合、中央にfffeが入り7ビット目が反転され、最終的に「2001:db8:acad:1:fe99:47ff:fe75:cee0/64」というアドレスが自動割り当てされます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="IPv6">#IPv6</button><button type="button" class="tag-chip" data-tag="EUI-64">#EUI-64</button><button type="button" class="tag-chip" data-tag="GUA">#GUA</button><button type="button" class="tag-chip" data-tag="インターフェース">#インターフェース</button></div></article><article id="cmd-2" class="command-card" data-mode="Interface Config" data-search="ipv6 address fe80::1 link-local ipv6 address &lt;link-local-address&gt; link-local interface config router(config-if)# インターフェースに人間が覚えやすく管理しやすい固定のipv6リンクローカルアドレスを手動設定します。自動生成の長い fe80::... を置き換えてデフォルトゲートウェイを分かりやすくできます。 r1(config)# interface g0/0/0
+r1(config-if)# ipv6 address fe80::1 link-local ルータのすべてのlanポートに同じ「fe80::1」を設定することも可能（リンクローカルはリンク外へ出ないため）で、pcのデフォルトゲートウェイ設定が非常にシンプルになります。 &lt;link-local-address&gt; fe80::/10 の範囲内で指定する短いリンクローカルアドレス（例: fe80::1 や fe80::1:1）。プレフィックス長（/64）は付けません。 link-local このアドレスがグローバルアドレスではなく同一リンク内限定のリンクローカルアドレスであることを指定する必須キーワード。 ipv6 リンクローカル fe80 インターフェース"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ipv6 address fe80::1 link-local</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">インターフェースに人間が覚えやすく管理しやすい固定のIPv6リンクローカルアドレスを手動設定します。自動生成の長い fe80::... を置き換えてデフォルトゲートウェイを分かりやすくできます。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ipv6 address &lt;link-local-address&gt; link-local</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;link-local-address&gt;</dt><dd class="param-desc">FE80::/10 の範囲内で指定する短いリンクローカルアドレス（例: fe80::1 や fe80::1:1）。プレフィックス長（/64）は付けません。</dd></div><div class="param-item"><dt class="param-name">link-local</dt><dd class="param-desc">このアドレスがグローバルアドレスではなく同一リンク内限定のリンクローカルアドレスであることを指定する必須キーワード。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# interface g0/0/0
+R1(config-if)# ipv6 address fe80::1 link-local</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>ルータのすべてのLANポートに同じ「fe80::1」を設定することも可能（リンクローカルはリンク外へ出ないため）で、PCのデフォルトゲートウェイ設定が非常にシンプルになります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="IPv6">#IPv6</button><button type="button" class="tag-chip" data-tag="リンクローカル">#リンクローカル</button><button type="button" class="tag-chip" data-tag="fe80">#fe80</button><button type="button" class="tag-chip" data-tag="インターフェース">#インターフェース</button></div></article><article id="cmd-3" class="command-card" data-mode="Privileged EXEC" data-search="show ipv6 neighbors show ipv6 neighbors privileged exec router# ndp（近隣探索プロトコル：ipv4のarpに相当）で学習した隣接機器のipv6アドレスとmacアドレスの対応表を表示します。 r1# show ipv6 neighbors
+ipv6 address                              age link-layer addr state interface
+fe80::20c:29ff:fe6a:3b11                    2 000c.296a.3b11  reach gi0/0/0 state が「reach」は直近で到達確認済み、「stale」はしばらく通信がなく再確認待ち状態を表します。 ipv6 ndp ネイバー show"><div class="command-header"><div class="command-title-group"><h2 class="command-name">show ipv6 neighbors</h2><span class="prompt-badge" title="実行プロンプト例">Router#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">NDP（近隣探索プロトコル：IPv4のARPに相当）で学習した隣接機器のIPv6アドレスとMACアドレスの対応表を表示します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>show ipv6 neighbors</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1# show ipv6 neighbors
+IPv6 Address                              Age Link-layer Addr State Interface
+FE80::20C:29FF:FE6A:3B11                    2 000c.296a.3b11  REACH Gi0/0/0</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>State が「REACH」は直近で到達確認済み、「STALE」はしばらく通信がなく再確認待ち状態を表します。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="IPv6">#IPv6</button><button type="button" class="tag-chip" data-tag="NDP">#NDP</button><button type="button" class="tag-chip" data-tag="ネイバー">#ネイバー</button><button type="button" class="tag-chip" data-tag="show">#show</button></div></article></section><div id="empty-state" class="empty-state"><p>条件に一致するコマンドが見つかりませんでした。</p></div><nav class="module-nav" aria-label="前後モジュール移動"><a href="mod11.html" class="nav-card nav-card-prev"><span class="nav-dir">&larr; 前のモジュール</span><span class="nav-title">Module 11: IPv4アドレッシング</span></a><a href="../index.html" class="nav-card nav-card-home">コース・モジュール一覧へ</a><a href="mod16.html" class="nav-card nav-card-next"><span class="nav-dir">次のモジュール &rarr;</span><span class="nav-title">Module 16: ネットワークセキュリティの基礎</span></a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Cisco Networking Academy (ITN / SRWE) コマンドリファレンス — 静的HTML生成版</p>
+      <p class="footer-note">ショートカット: <kbd>/</kbd> で検索欄へ移動</p>
+    </div>
+  </footer>
+
+  <script>
+    // 共通機能：テーマ切替・クリップボードコピー・検索ショートカット
+    (function () {
+      var toggleBtn = document.getElementById('theme-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('cisco-ref-theme', next);
+          } catch (e) {}
+        });
+      }
+
+      // クリップボードコピー（Clipboard API + フォールバック）
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          textarea.style.top = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          try {
+            var ok = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            if (ok) {
+              resolve();
+            } else {
+              reject(new Error('execCommand failed'));
+            }
+          } catch (err) {
+            document.body.removeChild(textarea);
+            reject(err);
+          }
+        });
+      }
+
+      // イベント委譲で動的生成カードも含めコピーボタンに対応
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.copy-btn');
+        if (!btn) return;
+
+        var block = btn.closest('.code-block');
+        var codeEl = block ? block.querySelector('code') : null;
+        var text = btn.getAttribute('data-copy');
+        if (!text && codeEl) {
+          text = codeEl.textContent;
+        }
+        if (!text) return;
+
+        copyTextToClipboard(text).then(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          var origText = labelEl ? labelEl.textContent : 'コピー';
+          btn.classList.add('is-copied');
+          if (labelEl) labelEl.textContent = 'コピー完了!';
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () {
+            btn.classList.remove('is-copied');
+            if (labelEl) labelEl.textContent = origText;
+          }, 1800);
+        }).catch(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          if (labelEl) labelEl.textContent = '失敗';
+        });
+      });
+
+      // '/' キーでページ内の検索ボックスにフォーカスする
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          var activeTag = (document.activeElement && document.activeElement.tagName) || '';
+          if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+          var searchInput = document.getElementById('search-input');
+          if (searchInput) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        }
+      });
+    })();
+  </script>
+  <script>
+    // モジュール内コマンドのリアルタイムフィルタリング
+    (function () {
+      var searchInput = document.getElementById('search-input');
+      var clearBtn = document.getElementById('search-clear');
+      var countEl = document.getElementById('result-count');
+      var emptyEl = document.getElementById('empty-state');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.command-card'));
+      var modeButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+      var activeMode = 'all';
+
+      function applyFilter() {
+        var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var terms = query ? query.split(/\s+/) : [];
+        var visibleCount = 0;
+
+        if (clearBtn) {
+          clearBtn.classList.toggle('is-visible', query.length > 0);
+        }
+
+        cards.forEach(function (card) {
+          var cardMode = card.getAttribute('data-mode') || '';
+          var searchBlob = card.getAttribute('data-search') || '';
+          var modeMatch = activeMode === 'all' || cardMode === activeMode;
+          var textMatch = terms.every(function (term) {
+            return searchBlob.indexOf(term) !== -1;
+          });
+          var show = modeMatch && textMatch;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = visibleCount + ' / ' + cards.length + ' 件表示';
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('is-visible', visibleCount === 0);
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+      }
+
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          searchInput.focus();
+          applyFilter();
+        });
+      }
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMode = btn.getAttribute('data-filter-mode') || 'all';
+          modeButtons.forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          applyFilter();
+        });
+      });
+
+      // タグクリックで検索ボックスに反映
+      document.addEventListener('click', function (e) {
+        var chip = e.target.closest('.tag-chip');
+        if (!chip || !searchInput) return;
+        searchInput.value = chip.getAttribute('data-tag') || '';
+        applyFilter();
+        searchInput.focus();
+      });
+
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>

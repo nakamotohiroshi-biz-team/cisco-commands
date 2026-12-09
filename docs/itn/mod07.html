@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITN Module 07: Ethernet Switching | Cisco NetAcad コマンドリファレンス</title>
+  <meta name="description" content="レイヤ2スイッチのMACアドレステーブル学習・転送動作を確認およびクリアするコマンドを学びます。">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    // 画面描画時のちらつきを防ぐため、初期テーマを即時適用する
+    (function () {
+      try {
+        var saved = localStorage.getItem('cisco-ref-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="トップページへ戻る">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <polyline points="7 10 10 13 7 16"></polyline>
+            <line x1="12" y1="16" x2="17" y2="16"></line>
+          </svg>
+        </span>
+        <span class="brand-text">Cisco NetAcad コマンドリファレンス</span>
+      </a>
+      <nav class="header-actions" aria-label="サイトナビゲーション">
+        <a href="../index.html" class="header-link">トップ一覧</a><a href="../index.html#course-itn" class="header-link is-active">ITN</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="カラーテーマを切り替え">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span class="theme-label">テーマ</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="breadcrumb-sep">/</span><a href="../index.html#course-itn">ITN</a><span class="breadcrumb-sep">/</span><span>Module 07</span></nav><section class="page-hero"><div class="hero-badges"><span class="course-badge course-itn">ITN</span><span class="module-num-badge">Module 07 / Introduction to Networks</span></div><h1>Ethernet Switching</h1><p class="hero-subtitle">イーサネットスイッチング</p><p class="hero-desc">レイヤ2スイッチのMACアドレステーブル学習・転送動作を確認およびクリアするコマンドを学びます。</p></section><section class="search-panel" aria-label="モジュール内コマンド検索"><div class="search-row"><div class="search-input-wrap"><span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><input type="search" id="search-input" class="search-input" placeholder="モジュール内を検索（コマンド名・構文・解説・タグ）..." autocomplete="off"><button type="button" id="search-clear" class="search-clear" aria-label="検索語をクリア">&times;</button></div><span id="result-count" class="result-count">2 / 2 件表示</span></div><div class="filter-pills" role="group" aria-label="実行モード絞り込み"><button type="button" class="filter-pill is-active" data-filter-mode="all">すべて</button><button type="button" class="filter-pill" data-filter-mode="Privileged EXEC">Privileged EXEC</button></div></section><section class="commands-list" aria-label="コマンド一覧"><article id="cmd-1" class="command-card" data-mode="Privileged EXEC" data-search="show mac address-table show mac address-table [dynamic | static | vlan &lt;vlan-id&gt; | interface &lt;intf&gt;] privileged exec switch# スイッチが学習した端末のmacアドレス、所属vlan番号、接続されているスイッチポートの対応表（macアドレステーブル）を表示します。 s1# show mac address-table
+          mac address table
+-------------------------------------------
+vlan    mac address       type        ports
+----    -----------       --------    -----
+   1    000c.296a.3b11    dynamic     fa0/1
+   1    0050.56c0.0008    dynamic     gi0/1 「000c.296a.3b11 の端末は vlan 1 でポート fa0/1 の先に接続されている」ことが一目でわかります。動的エントリは通常300秒（5分）通信がないと自動消去されます。 dynamic | static 省略時はすべて表示。dynamic は自動学習されたエントリのみ、static は手動固定したエントリのみを表示します。 vlan &lt;vlan-id&gt; 特定のvlan番号（例: 10）に属するmacアドレスだけを絞り込んで表示したい場合に指定します。 interface &lt;intf&gt; 特定のポート（例: fa0/1）から学習したmacアドレスだけを表示したい場合に指定します。 macアドレス スイッチング show l2"><div class="command-header"><div class="command-title-group"><h2 class="command-name">show mac address-table</h2><span class="prompt-badge" title="実行プロンプト例">Switch#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">スイッチが学習した端末のMACアドレス、所属VLAN番号、接続されているスイッチポートの対応表（MACアドレステーブル）を表示します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>show mac address-table [dynamic | static | vlan &lt;vlan-id&gt; | interface &lt;intf&gt;]</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">dynamic | static</dt><dd class="param-desc">省略時はすべて表示。dynamic は自動学習されたエントリのみ、static は手動固定したエントリのみを表示します。</dd></div><div class="param-item"><dt class="param-name">vlan &lt;vlan-id&gt;</dt><dd class="param-desc">特定のVLAN番号（例: 10）に属するMACアドレスだけを絞り込んで表示したい場合に指定します。</dd></div><div class="param-item"><dt class="param-name">interface &lt;intf&gt;</dt><dd class="param-desc">特定のポート（例: fa0/1）から学習したMACアドレスだけを表示したい場合に指定します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1# show mac address-table
+          Mac Address Table
+-------------------------------------------
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+   1    000c.296a.3b11    DYNAMIC     Fa0/1
+   1    0050.56c0.0008    DYNAMIC     Gi0/1</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>「000c.296a.3b11 の端末は VLAN 1 でポート Fa0/1 の先に接続されている」ことが一目でわかります。動的エントリは通常300秒（5分）通信がないと自動消去されます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="MACアドレス">#MACアドレス</button><button type="button" class="tag-chip" data-tag="スイッチング">#スイッチング</button><button type="button" class="tag-chip" data-tag="show">#show</button><button type="button" class="tag-chip" data-tag="L2">#L2</button></div></article><article id="cmd-2" class="command-card" data-mode="Privileged EXEC" data-search="clear mac address-table dynamic clear mac address-table dynamic [address &lt;mac&gt; | interface &lt;intf&gt; | vlan &lt;vlan-id&gt;] privileged exec switch# スイッチのmacアドレステーブルに自動登録された動的（dynamic）エントリを手動で強制消去します。 s1# clear mac address-table dynamic
+s1# show mac address-table dynamic 配線替えや検証実験の前にいったんmacテーブルを空にしたいときに使います。静的設定（static）エントリは消えずに残ります。 address &lt;mac&gt; 省略時は全動的エントリを削除。特定のmacアドレス（例: 000c.296a.3b11）だけ削除したい場合に指定します。 interface &lt;intf&gt; 指定したポート（例: fa0/1）に紐づく動的エントリだけを削除します。 vlan &lt;vlan-id&gt; 指定したvlan番号に属する動的エントリだけを削除します。 macアドレス クリア トラブルシューティング"><div class="command-header"><div class="command-title-group"><h2 class="command-name">clear mac address-table dynamic</h2><span class="prompt-badge" title="実行プロンプト例">Switch#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">スイッチのMACアドレステーブルに自動登録された動的（DYNAMIC）エントリを手動で強制消去します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>clear mac address-table dynamic [address &lt;mac&gt; | interface &lt;intf&gt; | vlan &lt;vlan-id&gt;]</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">address &lt;mac&gt;</dt><dd class="param-desc">省略時は全動的エントリを削除。特定のMACアドレス（例: 000c.296a.3b11）だけ削除したい場合に指定します。</dd></div><div class="param-item"><dt class="param-name">interface &lt;intf&gt;</dt><dd class="param-desc">指定したポート（例: fa0/1）に紐づく動的エントリだけを削除します。</dd></div><div class="param-item"><dt class="param-name">vlan &lt;vlan-id&gt;</dt><dd class="param-desc">指定したVLAN番号に属する動的エントリだけを削除します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1# clear mac address-table dynamic
+S1# show mac address-table dynamic</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>配線替えや検証実験の前にいったんMACテーブルを空にしたいときに使います。静的設定（STATIC）エントリは消えずに残ります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="MACアドレス">#MACアドレス</button><button type="button" class="tag-chip" data-tag="クリア">#クリア</button><button type="button" class="tag-chip" data-tag="トラブルシューティング">#トラブルシューティング</button></div></article></section><div id="empty-state" class="empty-state"><p>条件に一致するコマンドが見つかりませんでした。</p></div><nav class="module-nav" aria-label="前後モジュール移動"><a href="mod02.html" class="nav-card nav-card-prev"><span class="nav-dir">&larr; 前のモジュール</span><span class="nav-title">Module 2: スイッチとエンドデバイスの基本設定</span></a><a href="../index.html" class="nav-card nav-card-home">コース・モジュール一覧へ</a><a href="mod10.html" class="nav-card nav-card-next"><span class="nav-dir">次のモジュール &rarr;</span><span class="nav-title">Module 10: ルータの基本設定</span></a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Cisco Networking Academy (ITN / SRWE) コマンドリファレンス — 静的HTML生成版</p>
+      <p class="footer-note">ショートカット: <kbd>/</kbd> で検索欄へ移動</p>
+    </div>
+  </footer>
+
+  <script>
+    // 共通機能：テーマ切替・クリップボードコピー・検索ショートカット
+    (function () {
+      var toggleBtn = document.getElementById('theme-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('cisco-ref-theme', next);
+          } catch (e) {}
+        });
+      }
+
+      // クリップボードコピー（Clipboard API + フォールバック）
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          textarea.style.top = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          try {
+            var ok = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            if (ok) {
+              resolve();
+            } else {
+              reject(new Error('execCommand failed'));
+            }
+          } catch (err) {
+            document.body.removeChild(textarea);
+            reject(err);
+          }
+        });
+      }
+
+      // イベント委譲で動的生成カードも含めコピーボタンに対応
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.copy-btn');
+        if (!btn) return;
+
+        var block = btn.closest('.code-block');
+        var codeEl = block ? block.querySelector('code') : null;
+        var text = btn.getAttribute('data-copy');
+        if (!text && codeEl) {
+          text = codeEl.textContent;
+        }
+        if (!text) return;
+
+        copyTextToClipboard(text).then(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          var origText = labelEl ? labelEl.textContent : 'コピー';
+          btn.classList.add('is-copied');
+          if (labelEl) labelEl.textContent = 'コピー完了!';
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () {
+            btn.classList.remove('is-copied');
+            if (labelEl) labelEl.textContent = origText;
+          }, 1800);
+        }).catch(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          if (labelEl) labelEl.textContent = '失敗';
+        });
+      });
+
+      // '/' キーでページ内の検索ボックスにフォーカスする
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          var activeTag = (document.activeElement && document.activeElement.tagName) || '';
+          if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+          var searchInput = document.getElementById('search-input');
+          if (searchInput) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        }
+      });
+    })();
+  </script>
+  <script>
+    // モジュール内コマンドのリアルタイムフィルタリング
+    (function () {
+      var searchInput = document.getElementById('search-input');
+      var clearBtn = document.getElementById('search-clear');
+      var countEl = document.getElementById('result-count');
+      var emptyEl = document.getElementById('empty-state');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.command-card'));
+      var modeButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+      var activeMode = 'all';
+
+      function applyFilter() {
+        var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var terms = query ? query.split(/\s+/) : [];
+        var visibleCount = 0;
+
+        if (clearBtn) {
+          clearBtn.classList.toggle('is-visible', query.length > 0);
+        }
+
+        cards.forEach(function (card) {
+          var cardMode = card.getAttribute('data-mode') || '';
+          var searchBlob = card.getAttribute('data-search') || '';
+          var modeMatch = activeMode === 'all' || cardMode === activeMode;
+          var textMatch = terms.every(function (term) {
+            return searchBlob.indexOf(term) !== -1;
+          });
+          var show = modeMatch && textMatch;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = visibleCount + ' / ' + cards.length + ' 件表示';
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('is-visible', visibleCount === 0);
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+      }
+
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          searchInput.focus();
+          applyFilter();
+        });
+      }
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMode = btn.getAttribute('data-filter-mode') || 'all';
+          modeButtons.forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          applyFilter();
+        });
+      });
+
+      // タグクリックで検索ボックスに反映
+      document.addEventListener('click', function (e) {
+        var chip = e.target.closest('.tag-chip');
+        if (!chip || !searchInput) return;
+        searchInput.value = chip.getAttribute('data-tag') || '';
+        applyFilter();
+        searchInput.focus();
+      });
+
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>

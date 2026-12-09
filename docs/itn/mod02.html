@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITN Module 02: Basic Switch and End Device Configuration | Cisco NetAcad コマンドリファレンス</title>
+  <meta name="description" content="Cisco IOSのCLI操作、モード移行、ホスト名・パスワード・バナーの設定、設定ファイルの保存・確認・初期化を行います。">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    // 画面描画時のちらつきを防ぐため、初期テーマを即時適用する
+    (function () {
+      try {
+        var saved = localStorage.getItem('cisco-ref-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="トップページへ戻る">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <polyline points="7 10 10 13 7 16"></polyline>
+            <line x1="12" y1="16" x2="17" y2="16"></line>
+          </svg>
+        </span>
+        <span class="brand-text">Cisco NetAcad コマンドリファレンス</span>
+      </a>
+      <nav class="header-actions" aria-label="サイトナビゲーション">
+        <a href="../index.html" class="header-link">トップ一覧</a><a href="../index.html#course-itn" class="header-link is-active">ITN</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="カラーテーマを切り替え">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span class="theme-label">テーマ</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="breadcrumb-sep">/</span><a href="../index.html#course-itn">ITN</a><span class="breadcrumb-sep">/</span><span>Module 02</span></nav><section class="page-hero"><div class="hero-badges"><span class="course-badge course-itn">ITN</span><span class="module-num-badge">Module 02 / Introduction to Networks</span></div><h1>Basic Switch and End Device Configuration</h1><p class="hero-subtitle">スイッチとエンドデバイスの基本設定</p><p class="hero-desc">Cisco IOSのCLI操作、モード移行、ホスト名・パスワード・バナーの設定、設定ファイルの保存・確認・初期化を行います。</p></section><section class="search-panel" aria-label="モジュール内コマンド検索"><div class="search-row"><div class="search-input-wrap"><span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><input type="search" id="search-input" class="search-input" placeholder="モジュール内を検索（コマンド名・構文・解説・タグ）..." autocomplete="off"><button type="button" id="search-clear" class="search-clear" aria-label="検索語をクリア">&times;</button></div><span id="result-count" class="result-count">14 / 14 件表示</span></div><div class="filter-pills" role="group" aria-label="実行モード絞り込み"><button type="button" class="filter-pill is-active" data-filter-mode="all">すべて</button><button type="button" class="filter-pill" data-filter-mode="User EXEC">User EXEC</button><button type="button" class="filter-pill" data-filter-mode="Privileged EXEC">Privileged EXEC</button><button type="button" class="filter-pill" data-filter-mode="Global Config">Global Config</button><button type="button" class="filter-pill" data-filter-mode="Line Config">Line Config</button></div></section><section class="commands-list" aria-label="コマンド一覧"><article id="cmd-1" class="command-card" data-mode="User EXEC" data-search="enable enable user exec switch&gt; ユーザーexecモード（&gt;）から特権execモード（#）へ昇格します。設定の確認（show running-config等）や設定変更モードへ入るための最初の操作です。 switch&gt; enable
+switch# 実行するとプロンプトの末尾が「&gt;」から「#」に変わります。enable secret が設定されている場合はパスワード入力を求められます。 モード移行 特権exec 基本操作"><div class="command-header"><div class="command-title-group"><h2 class="command-name">enable</h2><span class="prompt-badge" title="実行プロンプト例">Switch&gt;</span></div><div class="command-meta"><span class="mode-badge mode-user-exec">User EXEC</span></div></div><p class="command-desc">ユーザーEXECモード（&gt;）から特権EXECモード（#）へ昇格します。設定の確認（show running-config等）や設定変更モードへ入るための最初の操作です。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>enable</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>Switch&gt; enable
+Switch#</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>実行するとプロンプトの末尾が「&gt;」から「#」に変わります。enable secret が設定されている場合はパスワード入力を求められます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="モード移行">#モード移行</button><button type="button" class="tag-chip" data-tag="特権EXEC">#特権EXEC</button><button type="button" class="tag-chip" data-tag="基本操作">#基本操作</button></div></article><article id="cmd-2" class="command-card" data-mode="Privileged EXEC" data-search="configure terminal configure terminal privileged exec switch# 特権execモードからグローバルコンフィギュレーションモードへ移行します。ホスト名やip、パスワードなどの設定変更を行う際に必ず経由するモードです（短縮形: conf t）。 switch# configure terminal
+enter configuration commands, one per line. end with cntl/z.
+switch(config)# プロンプトが「(config)#」に変化し、デバイス全体の設定や各サブモードへの移動ができる状態になります。 モード移行 グローバル設定 基本操作"><div class="command-header"><div class="command-title-group"><h2 class="command-name">configure terminal</h2><span class="prompt-badge" title="実行プロンプト例">Switch#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">特権EXECモードからグローバルコンフィギュレーションモードへ移行します。ホスト名やIP、パスワードなどの設定変更を行う際に必ず経由するモードです（短縮形: conf t）。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>configure terminal</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>Switch# configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+Switch(config)#</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>プロンプトが「(config)#」に変化し、デバイス全体の設定や各サブモードへの移動ができる状態になります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="モード移行">#モード移行</button><button type="button" class="tag-chip" data-tag="グローバル設定">#グローバル設定</button><button type="button" class="tag-chip" data-tag="基本操作">#基本操作</button></div></article><article id="cmd-3" class="command-card" data-mode="Global Config" data-search="hostname hostname &lt;name&gt; global config switch(config)# ネットワーク機器の識別名（ホスト名）を設定します。設定すると即座にcliプロンプトの先頭が変更されます。 switch(config)# hostname s1
+s1(config)# 機器のホスト名が「s1」になり、プロンプトの表示も即座に「switch(config)#」から「s1(config)#」へ切り替わります。 &lt;name&gt; 機器に付けるホスト名。英字で始まり、空白を含まない英数字・ハイフン（最大63文字）を指定します（例: s1, sw-floor1）。 初期設定 ホスト名 識別"><div class="command-header"><div class="command-title-group"><h2 class="command-name">hostname</h2><span class="prompt-badge" title="実行プロンプト例">Switch(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">ネットワーク機器の識別名（ホスト名）を設定します。設定すると即座にCLIプロンプトの先頭が変更されます。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>hostname &lt;name&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;name&gt;</dt><dd class="param-desc">機器に付けるホスト名。英字で始まり、空白を含まない英数字・ハイフン（最大63文字）を指定します（例: S1, SW-Floor1）。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>Switch(config)# hostname S1
+S1(config)#</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>機器のホスト名が「S1」になり、プロンプトの表示も即座に「Switch(config)#」から「S1(config)#」へ切り替わります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="初期設定">#初期設定</button><button type="button" class="tag-chip" data-tag="ホスト名">#ホスト名</button><button type="button" class="tag-chip" data-tag="識別">#識別</button></div></article><article id="cmd-4" class="command-card" data-mode="Global Config" data-search="enable secret enable secret &lt;password&gt; global config switch(config)# 特権execモードへ移行（enable実行）する際に要求されるパスワードを、ハッシュ暗号化して設定します。 s1(config)# enable secret class 以降、ユーザーexecモードで enable を入力すると「class」の入力が必須になります。設定ファイル内では自動的に強力なハッシュ値として保存されます。 &lt;password&gt; 設定するパスワード文字列。大文字・小文字が区別され、空白を含む場合は動作が変わるため通常は空白なし（例: class や複雑な英数字記号）を指定します。 セキュリティ パスワード 特権exec"><div class="command-header"><div class="command-title-group"><h2 class="command-name">enable secret</h2><span class="prompt-badge" title="実行プロンプト例">Switch(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">特権EXECモードへ移行（enable実行）する際に要求されるパスワードを、ハッシュ暗号化して設定します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>enable secret &lt;password&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;password&gt;</dt><dd class="param-desc">設定するパスワード文字列。大文字・小文字が区別され、空白を含む場合は動作が変わるため通常は空白なし（例: class や複雑な英数字記号）を指定します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1(config)# enable secret class</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>以降、ユーザーEXECモードで enable を入力すると「class」の入力が必須になります。設定ファイル内では自動的に強力なハッシュ値として保存されます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="セキュリティ">#セキュリティ</button><button type="button" class="tag-chip" data-tag="パスワード">#パスワード</button><button type="button" class="tag-chip" data-tag="特権EXEC">#特権EXEC</button></div></article><article id="cmd-5" class="command-card" data-mode="Global Config" data-search="line console 0 line console 0 global config switch(config)# 機器背面の物理コンソールポート（シリアル/usbケーブル直結）に対する設定モードへ移行します。 s1(config)# line console 0
+s1(config-line)# プロンプトが「(config-line)#」になり、直後に password や login、exec-timeout などのコンソール用設定を入力できるようになります。 0 コンソールポートの番号。ciscoのスイッチやルータにはコンソール回線が1系統しかないため、常に「0」を指定します。 コンソール ライン設定 セキュリティ"><div class="command-header"><div class="command-title-group"><h2 class="command-name">line console 0</h2><span class="prompt-badge" title="実行プロンプト例">Switch(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">機器背面の物理コンソールポート（シリアル/USBケーブル直結）に対する設定モードへ移行します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>line console 0</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">0</dt><dd class="param-desc">コンソールポートの番号。Ciscoのスイッチやルータにはコンソール回線が1系統しかないため、常に「0」を指定します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1(config)# line console 0
+S1(config-line)#</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>プロンプトが「(config-line)#」になり、直後に password や login、exec-timeout などのコンソール用設定を入力できるようになります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="コンソール">#コンソール</button><button type="button" class="tag-chip" data-tag="ライン設定">#ライン設定</button><button type="button" class="tag-chip" data-tag="セキュリティ">#セキュリティ</button></div></article><article id="cmd-6" class="command-card" data-mode="Global Config" data-search="line vty 0 15 line vty &lt;first-line&gt; [&lt;last-line&gt;] global config switch(config)# telnetやsshでネットワーク越しにリモートログインするための仮想端末回線（vty）の設定モードへ移行します。 s1(config)# line vty 0 15
+s1(config-line)# 0番から15番まで合計16本の同時リモート接続回線すべてに対して、まとめてパスワードやssh許可設定を適用できる状態になります。 &lt;first-line&gt; 設定対象とする最初のvty番号（通常は「0」を指定）。 &lt;last-line&gt; 設定対象とする最後のvty番号。catalystスイッチは最大16本同時接続できるため「15」（0〜15）、ルータは通常「4」（0〜4）を指定します。 vty リモートアクセス ライン設定"><div class="command-header"><div class="command-title-group"><h2 class="command-name">line vty 0 15</h2><span class="prompt-badge" title="実行プロンプト例">Switch(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">TelnetやSSHでネットワーク越しにリモートログインするための仮想端末回線（VTY）の設定モードへ移行します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>line vty &lt;first-line&gt; [&lt;last-line&gt;]</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;first-line&gt;</dt><dd class="param-desc">設定対象とする最初のVTY番号（通常は「0」を指定）。</dd></div><div class="param-item"><dt class="param-name">&lt;last-line&gt;</dt><dd class="param-desc">設定対象とする最後のVTY番号。Catalystスイッチは最大16本同時接続できるため「15」（0〜15）、ルータは通常「4」（0〜4）を指定します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1(config)# line vty 0 15
+S1(config-line)#</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>0番から15番まで合計16本の同時リモート接続回線すべてに対して、まとめてパスワードやSSH許可設定を適用できる状態になります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="VTY">#VTY</button><button type="button" class="tag-chip" data-tag="リモートアクセス">#リモートアクセス</button><button type="button" class="tag-chip" data-tag="ライン設定">#ライン設定</button></div></article><article id="cmd-7" class="command-card" data-mode="Line Config" data-search="password password &lt;password&gt; line config switch(config-line)# 現在選択中のライン（console または vty）に接続するときに要求する共通パスワードを登録します。 s1(config-line)# password cisco
+s1(config-line)# login パスワードを「cisco」に設定し、次の login コマンドと組み合わせることでコンソール/vty接続時の認証が有効になります（password だけでは認証がオンになりません）。 &lt;password&gt; ログイン時にユーザーに入力させるパスワード文字列（例: cisco）。大文字・小文字が区別されます。 パスワード 認証 ライン設定"><div class="command-header"><div class="command-title-group"><h2 class="command-name">password</h2><span class="prompt-badge" title="実行プロンプト例">Switch(config-line)#</span></div><div class="command-meta"><span class="mode-badge mode-line-config">Line Config</span></div></div><p class="command-desc">現在選択中のライン（Console または VTY）に接続するときに要求する共通パスワードを登録します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>password &lt;password&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;password&gt;</dt><dd class="param-desc">ログイン時にユーザーに入力させるパスワード文字列（例: cisco）。大文字・小文字が区別されます。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1(config-line)# password cisco
+S1(config-line)# login</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>パスワードを「cisco」に設定し、次の login コマンドと組み合わせることでコンソール/VTY接続時の認証が有効になります（password だけでは認証がオンになりません）。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="パスワード">#パスワード</button><button type="button" class="tag-chip" data-tag="認証">#認証</button><button type="button" class="tag-chip" data-tag="ライン設定">#ライン設定</button></div></article><article id="cmd-8" class="command-card" data-mode="Line Config" data-search="login login line config switch(config-line)# ライン接続時に password コマンドで登録したパスワードによるログイン認証を有効化します。 s1(config-line)# password cisco
+s1(config-line)# login
+s1(config-line)# exit login を実行した後に接続すると、password: プロンプトが表示されるようになります（vtyラインでは password と login を両方設定しないとリモートログイン自体が拒否されます）。 ログイン 認証 ライン設定"><div class="command-header"><div class="command-title-group"><h2 class="command-name">login</h2><span class="prompt-badge" title="実行プロンプト例">Switch(config-line)#</span></div><div class="command-meta"><span class="mode-badge mode-line-config">Line Config</span></div></div><p class="command-desc">ライン接続時に password コマンドで登録したパスワードによるログイン認証を有効化します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>login</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1(config-line)# password cisco
+S1(config-line)# login
+S1(config-line)# exit</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>login を実行した後に接続すると、Password: プロンプトが表示されるようになります（VTYラインでは password と login を両方設定しないとリモートログイン自体が拒否されます）。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="ログイン">#ログイン</button><button type="button" class="tag-chip" data-tag="認証">#認証</button><button type="button" class="tag-chip" data-tag="ライン設定">#ライン設定</button></div></article><article id="cmd-9" class="command-card" data-mode="Global Config" data-search="service password-encryption service password-encryption global config switch(config)# 設定ファイル（show running-config）上で平文のまま表示されてしまう各種パスワード（console、vty、enable password等）をすべて簡易暗号化（type 7）します。 s1(config)# service password-encryption 実行後は show running-config を表示しても「password cisco」のような生の文字が見えなくなり、肩越しの覗き見（ショルダーハッキング）を防止できます。 セキュリティ 暗号化 パスワード"><div class="command-header"><div class="command-title-group"><h2 class="command-name">service password-encryption</h2><span class="prompt-badge" title="実行プロンプト例">Switch(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">設定ファイル（show running-config）上で平文のまま表示されてしまう各種パスワード（console、vty、enable password等）をすべて簡易暗号化（Type 7）します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>service password-encryption</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1(config)# service password-encryption</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>実行後は show running-config を表示しても「password cisco」のような生の文字が見えなくなり、肩越しの覗き見（ショルダーハッキング）を防止できます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="セキュリティ">#セキュリティ</button><button type="button" class="tag-chip" data-tag="暗号化">#暗号化</button><button type="button" class="tag-chip" data-tag="パスワード">#パスワード</button></div></article><article id="cmd-10" class="command-card" data-mode="Global Config" data-search="banner motd banner motd &lt;delimiter&gt; &lt;message&gt; &lt;delimiter&gt; global config switch(config)# スイッチやルータへログインする直前の画面に表示する警告メッセージ（motd: message of the day）を設定します。 s1(config)# banner motd #authorized access only!# 区切り文字「#」で囲んだ「authorized access only!」が、ログインプロンプトの直前に表示されます。不正アクセス者への法的警告に用います。 &lt;delimiter&gt; メッセージの始まりと終わりを示す区切り文字（#、$、% など1文字）。メッセージ本文の中に登場しない記号を選ぶ必要があります。 &lt;message&gt; 画面に表示する警告文（例: authorized access only!）。改行を含めることも可能です。 セキュリティ バナー 初期設定"><div class="command-header"><div class="command-title-group"><h2 class="command-name">banner motd</h2><span class="prompt-badge" title="実行プロンプト例">Switch(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">スイッチやルータへログインする直前の画面に表示する警告メッセージ（MOTD: Message of the Day）を設定します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>banner motd &lt;delimiter&gt; &lt;message&gt; &lt;delimiter&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;delimiter&gt;</dt><dd class="param-desc">メッセージの始まりと終わりを示す区切り文字（#、$、% など1文字）。メッセージ本文の中に登場しない記号を選ぶ必要があります。</dd></div><div class="param-item"><dt class="param-name">&lt;message&gt;</dt><dd class="param-desc">画面に表示する警告文（例: Authorized Access Only!）。改行を含めることも可能です。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1(config)# banner motd #Authorized Access Only!#</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>区切り文字「#」で囲んだ「Authorized Access Only!」が、ログインプロンプトの直前に表示されます。不正アクセス者への法的警告に用います。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="セキュリティ">#セキュリティ</button><button type="button" class="tag-chip" data-tag="バナー">#バナー</button><button type="button" class="tag-chip" data-tag="初期設定">#初期設定</button></div></article><article id="cmd-11" class="command-card" data-mode="Privileged EXEC" data-search="copy running-config startup-config copy running-config startup-config privileged exec switch# 現在動作中の設定（ram上の running-config）を、電源を切っても消えない不揮発メモリ（nvram上の startup-config）へ保存します（短縮形: copy run start または wr）。 s1# copy running-config startup-config
+destination filename [startup-config]? 
+building configuration...
+[ok] 「destination filename [startup-config]?」と聞かれたらそのまま enter キーを押します。「[ok]」が表示されれば再起動後も設定が保持されます。 保存 nvram 設定管理"><div class="command-header"><div class="command-title-group"><h2 class="command-name">copy running-config startup-config</h2><span class="prompt-badge" title="実行プロンプト例">Switch#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">現在動作中の設定（RAM上の running-config）を、電源を切っても消えない不揮発メモリ（NVRAM上の startup-config）へ保存します（短縮形: copy run start または wr）。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>copy running-config startup-config</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1# copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+[OK]</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>「Destination filename [startup-config]?」と聞かれたらそのまま Enter キーを押します。「[OK]」が表示されれば再起動後も設定が保持されます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="保存">#保存</button><button type="button" class="tag-chip" data-tag="NVRAM">#NVRAM</button><button type="button" class="tag-chip" data-tag="設定管理">#設定管理</button></div></article><article id="cmd-12" class="command-card" data-mode="Privileged EXEC" data-search="show running-config show running-config privileged exec switch# 現在ram上で有効になっているすべての設定内容を一覧表示します（短縮形: show run）。設定ミスの確認やトラブルシューティングの基本コマンドです。 s1# show running-config
+building configuration...
+current configuration : 1458 bytes スペースキーで1ページ送り、enterキーで1行送り、qキーで表示を中断できます。 確認 show 設定確認"><div class="command-header"><div class="command-title-group"><h2 class="command-name">show running-config</h2><span class="prompt-badge" title="実行プロンプト例">Switch#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">現在RAM上で有効になっているすべての設定内容を一覧表示します（短縮形: show run）。設定ミスの確認やトラブルシューティングの基本コマンドです。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>show running-config</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1# show running-config
+Building configuration...
+Current configuration : 1458 bytes</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>スペースキーで1ページ送り、Enterキーで1行送り、qキーで表示を中断できます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="確認">#確認</button><button type="button" class="tag-chip" data-tag="show">#show</button><button type="button" class="tag-chip" data-tag="設定確認">#設定確認</button></div></article><article id="cmd-13" class="command-card" data-mode="Privileged EXEC" data-search="erase startup-config erase startup-config privileged exec switch# nvramに保存されているスタートアップ設定（startup-config）を削除します。機器を工場出荷時状態へ初期化する際の前処理として使用します。 s1# erase startup-config
+erasing the nvram filesystem will remove all configuration files! continue? [confirm]
+[ok] 確認プロンプトで enter を押すと保存済み設定が消去されます。なお、動作中の running-config は残るため、完全に初期化するには続けて reload を実行します（スイッチは vlan.dat の削除も必要になる場合があります）。 初期化 nvram 削除"><div class="command-header"><div class="command-title-group"><h2 class="command-name">erase startup-config</h2><span class="prompt-badge" title="実行プロンプト例">Switch#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">NVRAMに保存されているスタートアップ設定（startup-config）を削除します。機器を工場出荷時状態へ初期化する際の前処理として使用します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>erase startup-config</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1# erase startup-config
+Erasing the nvram filesystem will remove all configuration files! Continue? [confirm]
+[OK]</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>確認プロンプトで Enter を押すと保存済み設定が消去されます。なお、動作中の running-config は残るため、完全に初期化するには続けて reload を実行します（スイッチは vlan.dat の削除も必要になる場合があります）。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="初期化">#初期化</button><button type="button" class="tag-chip" data-tag="NVRAM">#NVRAM</button><button type="button" class="tag-chip" data-tag="削除">#削除</button></div></article><article id="cmd-14" class="command-card" data-mode="Privileged EXEC" data-search="reload reload privileged exec switch# ciscoデバイスを再起動します。未保存の running-config がある場合は保存するか確認が表示されます。 s1# reload
+proceed with reload? [confirm] 「proceed with reload? [confirm]」に対して enter を押すと再起動が始まります。初期化目的なら「system configuration has been modified. save?」には「no」と答えます。 再起動 初期化 運用管理"><div class="command-header"><div class="command-title-group"><h2 class="command-name">reload</h2><span class="prompt-badge" title="実行プロンプト例">Switch#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">Ciscoデバイスを再起動します。未保存の running-config がある場合は保存するか確認が表示されます。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>reload</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>S1# reload
+Proceed with reload? [confirm]</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>「Proceed with reload? [confirm]」に対して Enter を押すと再起動が始まります。初期化目的なら「System configuration has been modified. Save?」には「no」と答えます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="再起動">#再起動</button><button type="button" class="tag-chip" data-tag="初期化">#初期化</button><button type="button" class="tag-chip" data-tag="運用管理">#運用管理</button></div></article></section><div id="empty-state" class="empty-state"><p>条件に一致するコマンドが見つかりませんでした。</p></div><nav class="module-nav" aria-label="前後モジュール移動"><div class="nav-card nav-card-prev is-disabled" aria-disabled="true"><span class="nav-dir">&larr; 前のモジュール</span><span class="nav-title">最初のモジュールです</span></div><a href="../index.html" class="nav-card nav-card-home">コース・モジュール一覧へ</a><a href="mod07.html" class="nav-card nav-card-next"><span class="nav-dir">次のモジュール &rarr;</span><span class="nav-title">Module 7: イーサネットスイッチング</span></a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Cisco Networking Academy (ITN / SRWE) コマンドリファレンス — 静的HTML生成版</p>
+      <p class="footer-note">ショートカット: <kbd>/</kbd> で検索欄へ移動</p>
+    </div>
+  </footer>
+
+  <script>
+    // 共通機能：テーマ切替・クリップボードコピー・検索ショートカット
+    (function () {
+      var toggleBtn = document.getElementById('theme-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('cisco-ref-theme', next);
+          } catch (e) {}
+        });
+      }
+
+      // クリップボードコピー（Clipboard API + フォールバック）
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          textarea.style.top = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          try {
+            var ok = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            if (ok) {
+              resolve();
+            } else {
+              reject(new Error('execCommand failed'));
+            }
+          } catch (err) {
+            document.body.removeChild(textarea);
+            reject(err);
+          }
+        });
+      }
+
+      // イベント委譲で動的生成カードも含めコピーボタンに対応
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.copy-btn');
+        if (!btn) return;
+
+        var block = btn.closest('.code-block');
+        var codeEl = block ? block.querySelector('code') : null;
+        var text = btn.getAttribute('data-copy');
+        if (!text && codeEl) {
+          text = codeEl.textContent;
+        }
+        if (!text) return;
+
+        copyTextToClipboard(text).then(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          var origText = labelEl ? labelEl.textContent : 'コピー';
+          btn.classList.add('is-copied');
+          if (labelEl) labelEl.textContent = 'コピー完了!';
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () {
+            btn.classList.remove('is-copied');
+            if (labelEl) labelEl.textContent = origText;
+          }, 1800);
+        }).catch(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          if (labelEl) labelEl.textContent = '失敗';
+        });
+      });
+
+      // '/' キーでページ内の検索ボックスにフォーカスする
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          var activeTag = (document.activeElement && document.activeElement.tagName) || '';
+          if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+          var searchInput = document.getElementById('search-input');
+          if (searchInput) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        }
+      });
+    })();
+  </script>
+  <script>
+    // モジュール内コマンドのリアルタイムフィルタリング
+    (function () {
+      var searchInput = document.getElementById('search-input');
+      var clearBtn = document.getElementById('search-clear');
+      var countEl = document.getElementById('result-count');
+      var emptyEl = document.getElementById('empty-state');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.command-card'));
+      var modeButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+      var activeMode = 'all';
+
+      function applyFilter() {
+        var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var terms = query ? query.split(/\s+/) : [];
+        var visibleCount = 0;
+
+        if (clearBtn) {
+          clearBtn.classList.toggle('is-visible', query.length > 0);
+        }
+
+        cards.forEach(function (card) {
+          var cardMode = card.getAttribute('data-mode') || '';
+          var searchBlob = card.getAttribute('data-search') || '';
+          var modeMatch = activeMode === 'all' || cardMode === activeMode;
+          var textMatch = terms.every(function (term) {
+            return searchBlob.indexOf(term) !== -1;
+          });
+          var show = modeMatch && textMatch;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = visibleCount + ' / ' + cards.length + ' 件表示';
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('is-visible', visibleCount === 0);
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+      }
+
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          searchInput.focus();
+          applyFilter();
+        });
+      }
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMode = btn.getAttribute('data-filter-mode') || 'all';
+          modeButtons.forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          applyFilter();
+        });
+      });
+
+      // タグクリックで検索ボックスに反映
+      document.addEventListener('click', function (e) {
+        var chip = e.target.closest('.tag-chip');
+        if (!chip || !searchInput) return;
+        searchInput.value = chip.getAttribute('data-tag') || '';
+        applyFilter();
+        searchInput.focus();
+      });
+
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>

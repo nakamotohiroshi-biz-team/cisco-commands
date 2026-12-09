@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRWE Module 04: Inter-VLAN Routing | Cisco NetAcad コマンドリファレンス</title>
+  <meta name="description" content="Router-on-a-Stick（サブインターフェース＋802.1Qカプセル化）およびレイヤ3スイッチ（SVI・ルーテッドポート）によるVLAN間ルーティングを設定します。">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    // 画面描画時のちらつきを防ぐため、初期テーマを即時適用する
+    (function () {
+      try {
+        var saved = localStorage.getItem('cisco-ref-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="トップページへ戻る">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <polyline points="7 10 10 13 7 16"></polyline>
+            <line x1="12" y1="16" x2="17" y2="16"></line>
+          </svg>
+        </span>
+        <span class="brand-text">Cisco NetAcad コマンドリファレンス</span>
+      </a>
+      <nav class="header-actions" aria-label="サイトナビゲーション">
+        <a href="../index.html" class="header-link">トップ一覧</a><a href="../index.html#course-srwe" class="header-link is-active">SRWE</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="カラーテーマを切り替え">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span class="theme-label">テーマ</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="breadcrumb-sep">/</span><a href="../index.html#course-srwe">SRWE</a><span class="breadcrumb-sep">/</span><span>Module 04</span></nav><section class="page-hero"><div class="hero-badges"><span class="course-badge course-srwe">SRWE</span><span class="module-num-badge">Module 04 / Switching, Routing, and Wireless Essentials</span></div><h1>Inter-VLAN Routing</h1><p class="hero-subtitle">VLAN間ルーティング</p><p class="hero-desc">Router-on-a-Stick（サブインターフェース＋802.1Qカプセル化）およびレイヤ3スイッチ（SVI・ルーテッドポート）によるVLAN間ルーティングを設定します。</p></section><section class="search-panel" aria-label="モジュール内コマンド検索"><div class="search-row"><div class="search-input-wrap"><span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><input type="search" id="search-input" class="search-input" placeholder="モジュール内を検索（コマンド名・構文・解説・タグ）..." autocomplete="off"><button type="button" id="search-clear" class="search-clear" aria-label="検索語をクリア">&times;</button></div><span id="result-count" class="result-count">4 / 4 件表示</span></div><div class="filter-pills" role="group" aria-label="実行モード絞り込み"><button type="button" class="filter-pill is-active" data-filter-mode="all">すべて</button><button type="button" class="filter-pill" data-filter-mode="Global Config">Global Config</button><button type="button" class="filter-pill" data-filter-mode="Interface Config">Interface Config</button></div></section><section class="commands-list" aria-label="コマンド一覧"><article id="cmd-1" class="command-card" data-mode="Global Config" data-search="interface g0/0/1.&lt;subif&gt; interface &lt;intf&gt;.&lt;subinterface-id&gt; global config router(config)# 1本の物理ケーブル（トランク接続）上で複数vlanのゲートウェイを同時に処理するため、物理インターフェース上に論理的な「サブインターフェース」を作成します。 r1(config)# interface g0/0/1.10
+r1(config-subif)# プロンプトが「(config-subif)#」に変わります。サブインターフェースには個別の no shutdown は不要ですが、親の物理インターフェース（g0/0/1）側で必ず no shutdown を実行しておく必要があります。 &lt;intf&gt; スイッチのトランクポートに接続されているルータ側の物理インターフェース名（例: g0/0/1）。 &lt;subinterface-id&gt; サブインターフェース番号（1〜4294967295）。任意ですが、管理を分かりやすくするため対象となるvlan番号と一致させるのが通例です（例: .10）。 vlan間ルーティング サブインターフェース router-on-a-stick"><div class="command-header"><div class="command-title-group"><h2 class="command-name">interface g0/0/1.&lt;subif&gt;</h2><span class="prompt-badge" title="実行プロンプト例">Router(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">1本の物理ケーブル（トランク接続）上で複数VLANのゲートウェイを同時に処理するため、物理インターフェース上に論理的な「サブインターフェース」を作成します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>interface &lt;intf&gt;.&lt;subinterface-id&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;intf&gt;</dt><dd class="param-desc">スイッチのトランクポートに接続されているルータ側の物理インターフェース名（例: g0/0/1）。</dd></div><div class="param-item"><dt class="param-name">&lt;subinterface-id&gt;</dt><dd class="param-desc">サブインターフェース番号（1〜4294967295）。任意ですが、管理を分かりやすくするため対象となるVLAN番号と一致させるのが通例です（例: .10）。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# interface g0/0/1.10
+R1(config-subif)#</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>プロンプトが「(config-subif)#」に変わります。サブインターフェースには個別の no shutdown は不要ですが、親の物理インターフェース（g0/0/1）側で必ず no shutdown を実行しておく必要があります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="VLAN間ルーティング">#VLAN間ルーティング</button><button type="button" class="tag-chip" data-tag="サブインターフェース">#サブインターフェース</button><button type="button" class="tag-chip" data-tag="Router-on-a-Stick">#Router-on-a-Stick</button></div></article><article id="cmd-2" class="command-card" data-mode="Interface Config" data-search="encapsulation dot1q &lt;vlan-id&gt; [native] encapsulation dot1q &lt;vlan-id&gt; [native] interface config router(config-subif)# 作成したサブインターフェースに、どのvlanのieee 802.1qタグ付きフレームを処理させるかを紐付けます（ip address を設定する前に必ず実行します）。 r1(config)# interface g0/0/1.10
+r1(config-subif)# encapsulation dot1q 10
+r1(config-subif)# ip address 192.168.10.1 255.255.255.0 先に encapsulation dot1q 10 を設定しないと ip address がエラーになります。これにより g0/0/1.10 が vlan 10 のデフォルトゲートウェイとして機能します。 &lt;vlan-id&gt; このサブインターフェースで受け持つvlan番号（1〜4094）。 native 省略可能。タグなしフレーム（ネイティブvlan）を受信するサブインターフェースに指定します（例: encapsulation dot1q 99 native）。 802.1q サブインターフェース vlan間ルーティング"><div class="command-header"><div class="command-title-group"><h2 class="command-name">encapsulation dot1Q &lt;vlan-id&gt; [native]</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-subif)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">作成したサブインターフェースに、どのVLANのIEEE 802.1Qタグ付きフレームを処理させるかを紐付けます（ip address を設定する前に必ず実行します）。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>encapsulation dot1Q &lt;vlan-id&gt; [native]</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;vlan-id&gt;</dt><dd class="param-desc">このサブインターフェースで受け持つVLAN番号（1〜4094）。</dd></div><div class="param-item"><dt class="param-name">native</dt><dd class="param-desc">省略可能。タグなしフレーム（ネイティブVLAN）を受信するサブインターフェースに指定します（例: encapsulation dot1Q 99 native）。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# interface g0/0/1.10
+R1(config-subif)# encapsulation dot1Q 10
+R1(config-subif)# ip address 192.168.10.1 255.255.255.0</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>先に encapsulation dot1Q 10 を設定しないと ip address がエラーになります。これにより g0/0/1.10 が VLAN 10 のデフォルトゲートウェイとして機能します。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="802.1Q">#802.1Q</button><button type="button" class="tag-chip" data-tag="サブインターフェース">#サブインターフェース</button><button type="button" class="tag-chip" data-tag="VLAN間ルーティング">#VLAN間ルーティング</button></div></article><article id="cmd-3" class="command-card" data-mode="Global Config" data-search="ip routing ip routing global config mls(config)# レイヤ3スイッチ（マルチレイヤスイッチ：catalyst 3560/3650等）でipv4ルーティングエンジンを有効化し、異なるvlan（svi）間やルーテッドポート間での高速l3転送を可能にします。 mls(config)# ip routing l3スイッチは初期状態で ip routing が無効な場合があるため、各svi（interface vlan 10 等）にipを設定した上で必ずこのコマンドを実行します。 l3スイッチ vlan間ルーティング ルーティング"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ip routing</h2><span class="prompt-badge" title="実行プロンプト例">MLS(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">レイヤ3スイッチ（マルチレイヤスイッチ：Catalyst 3560/3650等）でIPv4ルーティングエンジンを有効化し、異なるVLAN（SVI）間やルーテッドポート間での高速L3転送を可能にします。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ip routing</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>MLS(config)# ip routing</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>L3スイッチは初期状態で ip routing が無効な場合があるため、各SVI（interface vlan 10 等）にIPを設定した上で必ずこのコマンドを実行します。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="L3スイッチ">#L3スイッチ</button><button type="button" class="tag-chip" data-tag="VLAN間ルーティング">#VLAN間ルーティング</button><button type="button" class="tag-chip" data-tag="ルーティング">#ルーティング</button></div></article><article id="cmd-4" class="command-card" data-mode="Interface Config" data-search="switchport / no switchport [no] switchport interface config mls(config-if)# l3スイッチの物理ポートを、通常のレイヤ2スイッチポートとして使うか、ルータのポートのように直接ipアドレスを持てる「レイヤ3ルーテッドポート」に切り替えるかを指定します。 mls(config)# interface g0/1
+mls(config-if)# no switchport
+mls(config-if)# ip address 10.0.0.1 255.255.255.252
+mls(config-if)# no shutdown g0/1 がvlanに属さない純粋なl3ポートとなり、10.0.0.1/30 のipアドレスで対向ルータと直接ip通信・ルーティングできるようになります。 no switchport ポートをl3ルーテッドポートへ変換し、直接 ip address を設定できるようにします（上流ルータ等とのポイントツーポイント接続向け）。 switchport l3ルーテッドポートを元のl2スイッチポート（アクセス/トランク動作）へ戻します。 l3スイッチ ルーテッドポート インターフェース"><div class="command-header"><div class="command-title-group"><h2 class="command-name">switchport / no switchport</h2><span class="prompt-badge" title="実行プロンプト例">MLS(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">L3スイッチの物理ポートを、通常のレイヤ2スイッチポートとして使うか、ルータのポートのように直接IPアドレスを持てる「レイヤ3ルーテッドポート」に切り替えるかを指定します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>[no] switchport</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">no switchport</dt><dd class="param-desc">ポートをL3ルーテッドポートへ変換し、直接 ip address を設定できるようにします（上流ルータ等とのポイントツーポイント接続向け）。</dd></div><div class="param-item"><dt class="param-name">switchport</dt><dd class="param-desc">L3ルーテッドポートを元のL2スイッチポート（アクセス/トランク動作）へ戻します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>MLS(config)# interface g0/1
+MLS(config-if)# no switchport
+MLS(config-if)# ip address 10.0.0.1 255.255.255.252
+MLS(config-if)# no shutdown</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>g0/1 がVLANに属さない純粋なL3ポートとなり、10.0.0.1/30 のIPアドレスで対向ルータと直接IP通信・ルーティングできるようになります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="L3スイッチ">#L3スイッチ</button><button type="button" class="tag-chip" data-tag="ルーテッドポート">#ルーテッドポート</button><button type="button" class="tag-chip" data-tag="インターフェース">#インターフェース</button></div></article></section><div id="empty-state" class="empty-state"><p>条件に一致するコマンドが見つかりませんでした。</p></div><nav class="module-nav" aria-label="前後モジュール移動"><a href="mod03.html" class="nav-card nav-card-prev"><span class="nav-dir">&larr; 前のモジュール</span><span class="nav-title">Module 3: VLAN</span></a><a href="../index.html" class="nav-card nav-card-home">コース・モジュール一覧へ</a><a href="mod05.html" class="nav-card nav-card-next"><span class="nav-dir">次のモジュール &rarr;</span><span class="nav-title">Module 5: STPの概念</span></a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Cisco Networking Academy (ITN / SRWE) コマンドリファレンス — 静的HTML生成版</p>
+      <p class="footer-note">ショートカット: <kbd>/</kbd> で検索欄へ移動</p>
+    </div>
+  </footer>
+
+  <script>
+    // 共通機能：テーマ切替・クリップボードコピー・検索ショートカット
+    (function () {
+      var toggleBtn = document.getElementById('theme-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('cisco-ref-theme', next);
+          } catch (e) {}
+        });
+      }
+
+      // クリップボードコピー（Clipboard API + フォールバック）
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          textarea.style.top = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          try {
+            var ok = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            if (ok) {
+              resolve();
+            } else {
+              reject(new Error('execCommand failed'));
+            }
+          } catch (err) {
+            document.body.removeChild(textarea);
+            reject(err);
+          }
+        });
+      }
+
+      // イベント委譲で動的生成カードも含めコピーボタンに対応
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.copy-btn');
+        if (!btn) return;
+
+        var block = btn.closest('.code-block');
+        var codeEl = block ? block.querySelector('code') : null;
+        var text = btn.getAttribute('data-copy');
+        if (!text && codeEl) {
+          text = codeEl.textContent;
+        }
+        if (!text) return;
+
+        copyTextToClipboard(text).then(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          var origText = labelEl ? labelEl.textContent : 'コピー';
+          btn.classList.add('is-copied');
+          if (labelEl) labelEl.textContent = 'コピー完了!';
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () {
+            btn.classList.remove('is-copied');
+            if (labelEl) labelEl.textContent = origText;
+          }, 1800);
+        }).catch(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          if (labelEl) labelEl.textContent = '失敗';
+        });
+      });
+
+      // '/' キーでページ内の検索ボックスにフォーカスする
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          var activeTag = (document.activeElement && document.activeElement.tagName) || '';
+          if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+          var searchInput = document.getElementById('search-input');
+          if (searchInput) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        }
+      });
+    })();
+  </script>
+  <script>
+    // モジュール内コマンドのリアルタイムフィルタリング
+    (function () {
+      var searchInput = document.getElementById('search-input');
+      var clearBtn = document.getElementById('search-clear');
+      var countEl = document.getElementById('result-count');
+      var emptyEl = document.getElementById('empty-state');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.command-card'));
+      var modeButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+      var activeMode = 'all';
+
+      function applyFilter() {
+        var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var terms = query ? query.split(/\s+/) : [];
+        var visibleCount = 0;
+
+        if (clearBtn) {
+          clearBtn.classList.toggle('is-visible', query.length > 0);
+        }
+
+        cards.forEach(function (card) {
+          var cardMode = card.getAttribute('data-mode') || '';
+          var searchBlob = card.getAttribute('data-search') || '';
+          var modeMatch = activeMode === 'all' || cardMode === activeMode;
+          var textMatch = terms.every(function (term) {
+            return searchBlob.indexOf(term) !== -1;
+          });
+          var show = modeMatch && textMatch;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = visibleCount + ' / ' + cards.length + ' 件表示';
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('is-visible', visibleCount === 0);
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+      }
+
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          searchInput.focus();
+          applyFilter();
+        });
+      }
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMode = btn.getAttribute('data-filter-mode') || 'all';
+          modeButtons.forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          applyFilter();
+        });
+      });
+
+      // タグクリックで検索ボックスに反映
+      document.addEventListener('click', function (e) {
+        var chip = e.target.closest('.tag-chip');
+        if (!chip || !searchInput) return;
+        searchInput.value = chip.getAttribute('data-tag') || '';
+        applyFilter();
+        searchInput.focus();
+      });
+
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>

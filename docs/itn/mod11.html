@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITN Module 11: IPv4 Addressing | Cisco NetAcad コマンドリファレンス</title>
+  <meta name="description" content="IPv4ネットワークにおける疎通確認（ICMP Echo）、経路追跡、およびARPテーブルの確認コマンドを学びます。">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    // 画面描画時のちらつきを防ぐため、初期テーマを即時適用する
+    (function () {
+      try {
+        var saved = localStorage.getItem('cisco-ref-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="トップページへ戻る">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <polyline points="7 10 10 13 7 16"></polyline>
+            <line x1="12" y1="16" x2="17" y2="16"></line>
+          </svg>
+        </span>
+        <span class="brand-text">Cisco NetAcad コマンドリファレンス</span>
+      </a>
+      <nav class="header-actions" aria-label="サイトナビゲーション">
+        <a href="../index.html" class="header-link">トップ一覧</a><a href="../index.html#course-itn" class="header-link is-active">ITN</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="カラーテーマを切り替え">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span class="theme-label">テーマ</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="breadcrumb-sep">/</span><a href="../index.html#course-itn">ITN</a><span class="breadcrumb-sep">/</span><span>Module 11</span></nav><section class="page-hero"><div class="hero-badges"><span class="course-badge course-itn">ITN</span><span class="module-num-badge">Module 11 / Introduction to Networks</span></div><h1>IPv4 Addressing</h1><p class="hero-subtitle">IPv4アドレッシング</p><p class="hero-desc">IPv4ネットワークにおける疎通確認（ICMP Echo）、経路追跡、およびARPテーブルの確認コマンドを学びます。</p></section><section class="search-panel" aria-label="モジュール内コマンド検索"><div class="search-row"><div class="search-input-wrap"><span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><input type="search" id="search-input" class="search-input" placeholder="モジュール内を検索（コマンド名・構文・解説・タグ）..." autocomplete="off"><button type="button" id="search-clear" class="search-clear" aria-label="検索語をクリア">&times;</button></div><span id="result-count" class="result-count">5 / 5 件表示</span></div><div class="filter-pills" role="group" aria-label="実行モード絞り込み"><button type="button" class="filter-pill is-active" data-filter-mode="all">すべて</button><button type="button" class="filter-pill" data-filter-mode="User EXEC">User EXEC</button><button type="button" class="filter-pill" data-filter-mode="Privileged EXEC">Privileged EXEC</button></div></section><section class="commands-list" aria-label="コマンド一覧"><article id="cmd-1" class="command-card" data-mode="Privileged EXEC" data-search="ping ping &lt;ip-address | hostname&gt; privileged exec router# 宛先ホストへicmpエコー要求パケットを送信し、レイヤ3レベルで通信が往復できるか（到達性）と応答速度を確認します。 r1# ping 192.168.10.10
+type escape sequence to abort.
+sending 5, 100-byte icmp echos to 192.168.10.10, timeout is 2 seconds:
+!!!!!
+success rate is 100 percent (5/5) iosでは5回送信され、「!」が成功、「.」がタイムアウト（応答なし）を意味します。最初の1回だけarp解決のため「.!!!!」（80%）になることは正常動作としてよく起こります。 &lt;ip-address | hostname&gt; 疎通確認したい相手のipv4/ipv6アドレス、または名前解決可能なホスト名を指定します。 icmp 疎通確認 トラブルシューティング ipv4"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ping</h2><span class="prompt-badge" title="実行プロンプト例">Router#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">宛先ホストへICMPエコー要求パケットを送信し、レイヤ3レベルで通信が往復できるか（到達性）と応答速度を確認します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ping &lt;ip-address | hostname&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;ip-address | hostname&gt;</dt><dd class="param-desc">疎通確認したい相手のIPv4/IPv6アドレス、または名前解決可能なホスト名を指定します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1# ping 192.168.10.10
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 192.168.10.10, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5)</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>IOSでは5回送信され、「!」が成功、「.」がタイムアウト（応答なし）を意味します。最初の1回だけARP解決のため「.!!!!」（80%）になることは正常動作としてよく起こります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="ICMP">#ICMP</button><button type="button" class="tag-chip" data-tag="疎通確認">#疎通確認</button><button type="button" class="tag-chip" data-tag="トラブルシューティング">#トラブルシューティング</button><button type="button" class="tag-chip" data-tag="IPv4">#IPv4</button></div></article><article id="cmd-2" class="command-card" data-mode="User EXEC" data-search="tracert tracert [-d] &lt;ip-address | hostname&gt; user exec c:\&gt; windowsエンドデバイス（コマンドプロンプト）から、宛先までに経由する各ルータ（ホップ）の一覧と遅延時間を表示します。 c:\&gt; tracert -d 10.1.1.10
+tracing route to 10.1.1.10 over a maximum of 30 hops:
+  1     1 ms     1 ms     1 ms  192.168.10.1
+  2     3 ms     2 ms     2 ms  10.1.1.10 1番目のホップ（192.168.10.1）がpcのデフォルトゲートウェイ、2番目が宛先端末です。途中で「* * *」が続く場合は、その先のルータ以降で遮断または経路欠落が発生しています。 -d 省略可能。途中のルータipに対するdns逆引き名前解決をスキップし、結果を高速に表示させます。 &lt;ip-address | hostname&gt; 経路を追跡したい最終宛先のipアドレスまたはホスト名。 経路追跡 windows icmp トラブルシューティング"><div class="command-header"><div class="command-title-group"><h2 class="command-name">tracert</h2><span class="prompt-badge" title="実行プロンプト例">C:\&gt;</span></div><div class="command-meta"><span class="mode-badge mode-user-exec">User EXEC</span></div></div><p class="command-desc">Windowsエンドデバイス（コマンドプロンプト）から、宛先までに経由する各ルータ（ホップ）の一覧と遅延時間を表示します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>tracert [-d] &lt;ip-address | hostname&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">-d</dt><dd class="param-desc">省略可能。途中のルータIPに対するDNS逆引き名前解決をスキップし、結果を高速に表示させます。</dd></div><div class="param-item"><dt class="param-name">&lt;ip-address | hostname&gt;</dt><dd class="param-desc">経路を追跡したい最終宛先のIPアドレスまたはホスト名。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>C:\&gt; tracert -d 10.1.1.10
+Tracing route to 10.1.1.10 over a maximum of 30 hops:
+  1     1 ms     1 ms     1 ms  192.168.10.1
+  2     3 ms     2 ms     2 ms  10.1.1.10</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>1番目のホップ（192.168.10.1）がPCのデフォルトゲートウェイ、2番目が宛先端末です。途中で「* * *」が続く場合は、その先のルータ以降で遮断または経路欠落が発生しています。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="経路追跡">#経路追跡</button><button type="button" class="tag-chip" data-tag="Windows">#Windows</button><button type="button" class="tag-chip" data-tag="ICMP">#ICMP</button><button type="button" class="tag-chip" data-tag="トラブルシューティング">#トラブルシューティング</button></div></article><article id="cmd-3" class="command-card" data-mode="Privileged EXEC" data-search="traceroute traceroute &lt;ip-address | hostname&gt; privileged exec router# cisco iosデバイス（ルータやl3スイッチ）上から宛先までの各ホップ経路を追跡し、通信がどこまで届いてどこで止まっているかを特定します。 r1# traceroute 10.1.1.10
+type escape sequence to abort.
+tracing the route to 10.1.1.10
+  1 192.168.12.2 4 msec 2 msec 2 msec
+  2 10.1.1.10 5 msec 4 msec * 各ホップに3回ずつパケットを送って往復時間（msec）を表示します。windowsの tracert と違い、iosやlinux系ではコマンド名が「traceroute」になります。 &lt;ip-address | hostname&gt; 経路を追跡したい宛先のipアドレスまたはホスト名。 経路追跡 ios トラブルシューティング ipv4"><div class="command-header"><div class="command-title-group"><h2 class="command-name">traceroute</h2><span class="prompt-badge" title="実行プロンプト例">Router#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">Cisco IOSデバイス（ルータやL3スイッチ）上から宛先までの各ホップ経路を追跡し、通信がどこまで届いてどこで止まっているかを特定します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>traceroute &lt;ip-address | hostname&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;ip-address | hostname&gt;</dt><dd class="param-desc">経路を追跡したい宛先のIPアドレスまたはホスト名。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1# traceroute 10.1.1.10
+Type escape sequence to abort.
+Tracing the route to 10.1.1.10
+  1 192.168.12.2 4 msec 2 msec 2 msec
+  2 10.1.1.10 5 msec 4 msec *</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>各ホップに3回ずつパケットを送って往復時間（msec）を表示します。Windowsの tracert と違い、IOSやLinux系ではコマンド名が「traceroute」になります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="経路追跡">#経路追跡</button><button type="button" class="tag-chip" data-tag="IOS">#IOS</button><button type="button" class="tag-chip" data-tag="トラブルシューティング">#トラブルシューティング</button><button type="button" class="tag-chip" data-tag="IPv4">#IPv4</button></div></article><article id="cmd-4" class="command-card" data-mode="User EXEC" data-search="arp -a arp -a [&lt;ip-address&gt;] user exec c:\&gt; windows/macos/linuxなどのエンドデバイス上で、現在pcが記憶している「ipv4アドレスとmacアドレスの対応表（arpキャッシュ）」を確認します。 c:\&gt; arp -a
+interface: 192.168.10.10 --- 0x6
+  internet address      physical address      type
+  192.168.10.1          a0-e0-af-0d-11-20     dynamic pcが同じサブネット内のルータ（192.168.10.1）のmacアドレス（a0-e0-af-0d-11-20）をarpで自動解決して保持していることが確認できます。 &lt;ip-address&gt; 省略時はすべてのarpキャッシュを表示。特定のipアドレスのみ確認したい場合に指定します。 arp macアドレス ホスト確認 windows"><div class="command-header"><div class="command-title-group"><h2 class="command-name">arp -a</h2><span class="prompt-badge" title="実行プロンプト例">C:\&gt;</span></div><div class="command-meta"><span class="mode-badge mode-user-exec">User EXEC</span></div></div><p class="command-desc">Windows/macOS/Linuxなどのエンドデバイス上で、現在PCが記憶している「IPv4アドレスとMACアドレスの対応表（ARPキャッシュ）」を確認します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>arp -a [&lt;ip-address&gt;]</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;ip-address&gt;</dt><dd class="param-desc">省略時はすべてのARPキャッシュを表示。特定のIPアドレスのみ確認したい場合に指定します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>C:\&gt; arp -a
+Interface: 192.168.10.10 --- 0x6
+  Internet Address      Physical Address      Type
+  192.168.10.1          a0-e0-af-0d-11-20     dynamic</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>PCが同じサブネット内のルータ（192.168.10.1）のMACアドレス（a0-e0-af-0d-11-20）をARPで自動解決して保持していることが確認できます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="ARP">#ARP</button><button type="button" class="tag-chip" data-tag="MACアドレス">#MACアドレス</button><button type="button" class="tag-chip" data-tag="ホスト確認">#ホスト確認</button><button type="button" class="tag-chip" data-tag="Windows">#Windows</button></div></article><article id="cmd-5" class="command-card" data-mode="Privileged EXEC" data-search="show arp show arp privileged exec router# ciscoルータやl3スイッチが保持しているarpテーブル（ipv4アドレス、経過時間age、macアドレス、対応インターフェース）を表示します。 r1# show arp
+protocol  address          age (min)  hardware addr   type   interface
+internet  192.168.10.1            -   a0e0.af0d.1120  arpa   gigabitethernet0/0/0
+internet  192.168.10.10           5   000c.296a.3b11  arpa   gigabitethernet0/0/0 age欄が「-」の行はルータ自身のインターフェース、「5」などの数値は他機器からarpで学習してから経過した分数（分）を表します。 arp show l2/l3解決 ipv4"><div class="command-header"><div class="command-title-group"><h2 class="command-name">show arp</h2><span class="prompt-badge" title="実行プロンプト例">Router#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">CiscoルータやL3スイッチが保持しているARPテーブル（IPv4アドレス、経過時間Age、MACアドレス、対応インターフェース）を表示します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>show arp</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1# show arp
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  192.168.10.1            -   a0e0.af0d.1120  ARPA   GigabitEthernet0/0/0
+Internet  192.168.10.10           5   000c.296a.3b11  ARPA   GigabitEthernet0/0/0</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>Age欄が「-」の行はルータ自身のインターフェース、「5」などの数値は他機器からARPで学習してから経過した分数（分）を表します。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="ARP">#ARP</button><button type="button" class="tag-chip" data-tag="show">#show</button><button type="button" class="tag-chip" data-tag="L2/L3解決">#L2/L3解決</button><button type="button" class="tag-chip" data-tag="IPv4">#IPv4</button></div></article></section><div id="empty-state" class="empty-state"><p>条件に一致するコマンドが見つかりませんでした。</p></div><nav class="module-nav" aria-label="前後モジュール移動"><a href="mod10.html" class="nav-card nav-card-prev"><span class="nav-dir">&larr; 前のモジュール</span><span class="nav-title">Module 10: ルータの基本設定</span></a><a href="../index.html" class="nav-card nav-card-home">コース・モジュール一覧へ</a><a href="mod12.html" class="nav-card nav-card-next"><span class="nav-dir">次のモジュール &rarr;</span><span class="nav-title">Module 12: IPv6アドレッシング</span></a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Cisco Networking Academy (ITN / SRWE) コマンドリファレンス — 静的HTML生成版</p>
+      <p class="footer-note">ショートカット: <kbd>/</kbd> で検索欄へ移動</p>
+    </div>
+  </footer>
+
+  <script>
+    // 共通機能：テーマ切替・クリップボードコピー・検索ショートカット
+    (function () {
+      var toggleBtn = document.getElementById('theme-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('cisco-ref-theme', next);
+          } catch (e) {}
+        });
+      }
+
+      // クリップボードコピー（Clipboard API + フォールバック）
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          textarea.style.top = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          try {
+            var ok = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            if (ok) {
+              resolve();
+            } else {
+              reject(new Error('execCommand failed'));
+            }
+          } catch (err) {
+            document.body.removeChild(textarea);
+            reject(err);
+          }
+        });
+      }
+
+      // イベント委譲で動的生成カードも含めコピーボタンに対応
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.copy-btn');
+        if (!btn) return;
+
+        var block = btn.closest('.code-block');
+        var codeEl = block ? block.querySelector('code') : null;
+        var text = btn.getAttribute('data-copy');
+        if (!text && codeEl) {
+          text = codeEl.textContent;
+        }
+        if (!text) return;
+
+        copyTextToClipboard(text).then(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          var origText = labelEl ? labelEl.textContent : 'コピー';
+          btn.classList.add('is-copied');
+          if (labelEl) labelEl.textContent = 'コピー完了!';
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () {
+            btn.classList.remove('is-copied');
+            if (labelEl) labelEl.textContent = origText;
+          }, 1800);
+        }).catch(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          if (labelEl) labelEl.textContent = '失敗';
+        });
+      });
+
+      // '/' キーでページ内の検索ボックスにフォーカスする
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          var activeTag = (document.activeElement && document.activeElement.tagName) || '';
+          if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+          var searchInput = document.getElementById('search-input');
+          if (searchInput) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        }
+      });
+    })();
+  </script>
+  <script>
+    // モジュール内コマンドのリアルタイムフィルタリング
+    (function () {
+      var searchInput = document.getElementById('search-input');
+      var clearBtn = document.getElementById('search-clear');
+      var countEl = document.getElementById('result-count');
+      var emptyEl = document.getElementById('empty-state');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.command-card'));
+      var modeButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+      var activeMode = 'all';
+
+      function applyFilter() {
+        var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var terms = query ? query.split(/\s+/) : [];
+        var visibleCount = 0;
+
+        if (clearBtn) {
+          clearBtn.classList.toggle('is-visible', query.length > 0);
+        }
+
+        cards.forEach(function (card) {
+          var cardMode = card.getAttribute('data-mode') || '';
+          var searchBlob = card.getAttribute('data-search') || '';
+          var modeMatch = activeMode === 'all' || cardMode === activeMode;
+          var textMatch = terms.every(function (term) {
+            return searchBlob.indexOf(term) !== -1;
+          });
+          var show = modeMatch && textMatch;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = visibleCount + ' / ' + cards.length + ' 件表示';
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('is-visible', visibleCount === 0);
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+      }
+
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          searchInput.focus();
+          applyFilter();
+        });
+      }
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMode = btn.getAttribute('data-filter-mode') || 'all';
+          modeButtons.forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          applyFilter();
+        });
+      });
+
+      // タグクリックで検索ボックスに反映
+      document.addEventListener('click', function (e) {
+        var chip = e.target.closest('.tag-chip');
+        if (!chip || !searchInput) return;
+        searchInput.value = chip.getAttribute('data-tag') || '';
+        applyFilter();
+        searchInput.focus();
+      });
+
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>

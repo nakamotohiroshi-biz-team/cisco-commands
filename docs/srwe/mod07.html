@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRWE Module 07: DHCPv4 | Cisco NetAcad コマンドリファレンス</title>
+  <meta name="description" content="CiscoルータをDHCPv4サーバー・リレーエージェント・DHCPクライアントとして設定し、リース状況を確認します。">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    // 画面描画時のちらつきを防ぐため、初期テーマを即時適用する
+    (function () {
+      try {
+        var saved = localStorage.getItem('cisco-ref-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="トップページへ戻る">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <polyline points="7 10 10 13 7 16"></polyline>
+            <line x1="12" y1="16" x2="17" y2="16"></line>
+          </svg>
+        </span>
+        <span class="brand-text">Cisco NetAcad コマンドリファレンス</span>
+      </a>
+      <nav class="header-actions" aria-label="サイトナビゲーション">
+        <a href="../index.html" class="header-link">トップ一覧</a><a href="../index.html#course-srwe" class="header-link is-active">SRWE</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="カラーテーマを切り替え">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span class="theme-label">テーマ</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="breadcrumb-sep">/</span><a href="../index.html#course-srwe">SRWE</a><span class="breadcrumb-sep">/</span><span>Module 07</span></nav><section class="page-hero"><div class="hero-badges"><span class="course-badge course-srwe">SRWE</span><span class="module-num-badge">Module 07 / Switching, Routing, and Wireless Essentials</span></div><h1>DHCPv4</h1><p class="hero-subtitle">DHCPv4</p><p class="hero-desc">CiscoルータをDHCPv4サーバー・リレーエージェント・DHCPクライアントとして設定し、リース状況を確認します。</p></section><section class="search-panel" aria-label="モジュール内コマンド検索"><div class="search-row"><div class="search-input-wrap"><span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><input type="search" id="search-input" class="search-input" placeholder="モジュール内を検索（コマンド名・構文・解説・タグ）..." autocomplete="off"><button type="button" id="search-clear" class="search-clear" aria-label="検索語をクリア">&times;</button></div><span id="result-count" class="result-count">10 / 10 件表示</span></div><div class="filter-pills" role="group" aria-label="実行モード絞り込み"><button type="button" class="filter-pill is-active" data-filter-mode="all">すべて</button><button type="button" class="filter-pill" data-filter-mode="Privileged EXEC">Privileged EXEC</button><button type="button" class="filter-pill" data-filter-mode="Global Config">Global Config</button><button type="button" class="filter-pill" data-filter-mode="Interface Config">Interface Config</button><button type="button" class="filter-pill" data-filter-mode="DHCP Config">DHCP Config</button></div></section><section class="commands-list" aria-label="コマンド一覧"><article id="cmd-1" class="command-card" data-mode="Global Config" data-search="ip dhcp excluded-address ip dhcp excluded-address &lt;low-address&gt; [&lt;high-address&gt;] global config router(config)# dhcpプールからクライアントへ自動配布しない（予約・除外する）静的ipv4アドレスを指定します。ルータ自身のipやサーバー・プリンタ用ipが重複配布されるのを防ぎます。 r1(config)# ip dhcp excluded-address 192.168.10.1 192.168.10.9 192.168.10.1 から 192.168.10.9 までの9個のアドレスはdhcpから貸し出されなくなり、クライアントには 192.168.10.10 以降が割り当てられます（プール作成の前に設定するのが定番です）。 &lt;low-address&gt; 除外するipアドレス範囲の開始アドレス（1つだけ除外する場合はこのipのみ指定）。 &lt;high-address&gt; 省略可能。範囲でまとめて除外する場合の終了ipアドレス。 dhcpv4 除外アドレス ipv4"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ip dhcp excluded-address</h2><span class="prompt-badge" title="実行プロンプト例">Router(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">DHCPプールからクライアントへ自動配布しない（予約・除外する）静的IPv4アドレスを指定します。ルータ自身のIPやサーバー・プリンタ用IPが重複配布されるのを防ぎます。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ip dhcp excluded-address &lt;low-address&gt; [&lt;high-address&gt;]</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;low-address&gt;</dt><dd class="param-desc">除外するIPアドレス範囲の開始アドレス（1つだけ除外する場合はこのIPのみ指定）。</dd></div><div class="param-item"><dt class="param-name">&lt;high-address&gt;</dt><dd class="param-desc">省略可能。範囲でまとめて除外する場合の終了IPアドレス。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# ip dhcp excluded-address 192.168.10.1 192.168.10.9</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>192.168.10.1 から 192.168.10.9 までの9個のアドレスはDHCPから貸し出されなくなり、クライアントには 192.168.10.10 以降が割り当てられます（プール作成の前に設定するのが定番です）。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="DHCPv4">#DHCPv4</button><button type="button" class="tag-chip" data-tag="除外アドレス">#除外アドレス</button><button type="button" class="tag-chip" data-tag="IPv4">#IPv4</button></div></article><article id="cmd-2" class="command-card" data-mode="Global Config" data-search="ip dhcp pool &lt;name&gt; ip dhcp pool &lt;pool-name&gt; global config router(config)# クライアントへ配布するip設定一式をまとめるdhcpv4プールを作成（または既存プールを選択）し、dhcpプール設定モードへ移動します。 r1(config)# ip dhcp pool lan_pool
+r1(dhcp-config)# プロンプトが「(dhcp-config)#」に変わり、このプールに所属する network、default-router、dns-server などを設定できるようになります。 &lt;pool-name&gt; 管理用の任意のプール名（大文字・小文字が区別されます。例: lan_pool, vlan10-pool）。 dhcpv4 プール作成 モード移行"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ip dhcp pool &lt;name&gt;</h2><span class="prompt-badge" title="実行プロンプト例">Router(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">クライアントへ配布するIP設定一式をまとめるDHCPv4プールを作成（または既存プールを選択）し、DHCPプール設定モードへ移動します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ip dhcp pool &lt;pool-name&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;pool-name&gt;</dt><dd class="param-desc">管理用の任意のプール名（大文字・小文字が区別されます。例: LAN_POOL, VLAN10-POOL）。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# ip dhcp pool LAN_POOL
+R1(dhcp-config)#</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>プロンプトが「(dhcp-config)#」に変わり、このプールに所属する network、default-router、dns-server などを設定できるようになります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="DHCPv4">#DHCPv4</button><button type="button" class="tag-chip" data-tag="プール作成">#プール作成</button><button type="button" class="tag-chip" data-tag="モード移行">#モード移行</button></div></article><article id="cmd-3" class="command-card" data-mode="DHCP Config" data-search="network &lt;net&gt; &lt;mask&gt; network &lt;network-number&gt; &lt;subnet-mask&gt; dhcp config router(dhcp-config)# dhcpプールから割り当てるipv4アドレスの範囲（ネットワークアドレスとサブネットマスク）を定義します。 r1(dhcp-config)# network 192.168.10.0 255.255.255.0 192.168.10.1〜192.168.10.254（除外アドレスを除く）の範囲から空きipがクライアントへ配布されます。 &lt;network-number&gt; 払い出し対象となるサブネットのネットワークアドレス（例: 192.168.10.0）。 &lt;subnet-mask&gt; そのサブネットのサブネットマスク（例: 255.255.255.0、または /24 のようにプレフィックス表記できるiosもあります）。 dhcpv4 ネットワーク範囲 dhcp config"><div class="command-header"><div class="command-title-group"><h2 class="command-name">network &lt;net&gt; &lt;mask&gt;</h2><span class="prompt-badge" title="実行プロンプト例">Router(dhcp-config)#</span></div><div class="command-meta"><span class="mode-badge mode-dhcp-config">DHCP Config</span></div></div><p class="command-desc">DHCPプールから割り当てるIPv4アドレスの範囲（ネットワークアドレスとサブネットマスク）を定義します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>network &lt;network-number&gt; &lt;subnet-mask&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;network-number&gt;</dt><dd class="param-desc">払い出し対象となるサブネットのネットワークアドレス（例: 192.168.10.0）。</dd></div><div class="param-item"><dt class="param-name">&lt;subnet-mask&gt;</dt><dd class="param-desc">そのサブネットのサブネットマスク（例: 255.255.255.0、または /24 のようにプレフィックス表記できるIOSもあります）。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(dhcp-config)# network 192.168.10.0 255.255.255.0</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>192.168.10.1〜192.168.10.254（除外アドレスを除く）の範囲から空きIPがクライアントへ配布されます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="DHCPv4">#DHCPv4</button><button type="button" class="tag-chip" data-tag="ネットワーク範囲">#ネットワーク範囲</button><button type="button" class="tag-chip" data-tag="DHCP Config">#DHCP Config</button></div></article><article id="cmd-4" class="command-card" data-mode="DHCP Config" data-search="default-router default-router &lt;address&gt; [&lt;address2&gt;...] dhcp config router(dhcp-config)# dhcpクライアントに自動設定させる「デフォルトゲートウェイ（dhcpオプション3）」のipv4アドレスを指定します。 r1(dhcp-config)# default-router 192.168.10.1 ipアドレスを取得したpcのデフォルトゲートウェイ欄に「192.168.10.1」が自動セットされ、別ネットワークへ通信できるようになります。 &lt;address&gt; [&lt;address2&gt;...] クライアントのlan側にあるルータインターフェース（またはhsrp仮想ip）のipアドレス。スペース区切りで最大8個まで指定できます。 dhcpv4 ゲートウェイ dhcp config"><div class="command-header"><div class="command-title-group"><h2 class="command-name">default-router</h2><span class="prompt-badge" title="実行プロンプト例">Router(dhcp-config)#</span></div><div class="command-meta"><span class="mode-badge mode-dhcp-config">DHCP Config</span></div></div><p class="command-desc">DHCPクライアントに自動設定させる「デフォルトゲートウェイ（DHCPオプション3）」のIPv4アドレスを指定します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>default-router &lt;address&gt; [&lt;address2&gt;...]</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;address&gt; [&lt;address2&gt;...]</dt><dd class="param-desc">クライアントのLAN側にあるルータインターフェース（またはHSRP仮想IP）のIPアドレス。スペース区切りで最大8個まで指定できます。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(dhcp-config)# default-router 192.168.10.1</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>IPアドレスを取得したPCのデフォルトゲートウェイ欄に「192.168.10.1」が自動セットされ、別ネットワークへ通信できるようになります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="DHCPv4">#DHCPv4</button><button type="button" class="tag-chip" data-tag="ゲートウェイ">#ゲートウェイ</button><button type="button" class="tag-chip" data-tag="DHCP Config">#DHCP Config</button></div></article><article id="cmd-5" class="command-card" data-mode="DHCP Config" data-search="dns-server dns-server &lt;address&gt; [&lt;address2&gt;...] dhcp config router(dhcp-config)# dhcpクライアントに配布するdnsサーバー（dhcpオプション6）のipv4アドレスを指定します。 r1(dhcp-config)# dns-server 192.168.11.5 pcがip取得と同時に「優先dnsサーバー: 192.168.11.5」を自動設定するため、ドメイン名でのwebアクセス等が可能になります。 &lt;address&gt; [&lt;address2&gt;...] 名前解決に使うdnsサーバーのipアドレス（最大8個まで、先頭がプライマリdns、2番目がセカンダリdnsになります）。 dhcpv4 dns dhcp config"><div class="command-header"><div class="command-title-group"><h2 class="command-name">dns-server</h2><span class="prompt-badge" title="実行プロンプト例">Router(dhcp-config)#</span></div><div class="command-meta"><span class="mode-badge mode-dhcp-config">DHCP Config</span></div></div><p class="command-desc">DHCPクライアントに配布するDNSサーバー（DHCPオプション6）のIPv4アドレスを指定します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>dns-server &lt;address&gt; [&lt;address2&gt;...]</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;address&gt; [&lt;address2&gt;...]</dt><dd class="param-desc">名前解決に使うDNSサーバーのIPアドレス（最大8個まで、先頭がプライマリDNS、2番目がセカンダリDNSになります）。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(dhcp-config)# dns-server 192.168.11.5</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>PCがIP取得と同時に「優先DNSサーバー: 192.168.11.5」を自動設定するため、ドメイン名でのWebアクセス等が可能になります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="DHCPv4">#DHCPv4</button><button type="button" class="tag-chip" data-tag="DNS">#DNS</button><button type="button" class="tag-chip" data-tag="DHCP Config">#DHCP Config</button></div></article><article id="cmd-6" class="command-card" data-mode="DHCP Config" data-search="domain-name domain-name &lt;domain&gt; dhcp config router(dhcp-config)# dhcpクライアントに配布する接続固有のdnsサフィックス（ドメイン名：dhcpオプション15）を設定します。 r1(dhcp-config)# domain-name example.local クライアントpc上でホスト名のみ（例: server1）で検索した際、自動的に「server1.example.local」として補完・名前解決されるようになります。 &lt;domain&gt; 社内やラボ環境のドメイン名文字列（例: example.local, corp.jp）。 dhcpv4 ドメイン名 dhcp config"><div class="command-header"><div class="command-title-group"><h2 class="command-name">domain-name</h2><span class="prompt-badge" title="実行プロンプト例">Router(dhcp-config)#</span></div><div class="command-meta"><span class="mode-badge mode-dhcp-config">DHCP Config</span></div></div><p class="command-desc">DHCPクライアントに配布する接続固有のDNSサフィックス（ドメイン名：DHCPオプション15）を設定します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>domain-name &lt;domain&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;domain&gt;</dt><dd class="param-desc">社内やラボ環境のドメイン名文字列（例: example.local, corp.jp）。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(dhcp-config)# domain-name example.local</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>クライアントPC上でホスト名のみ（例: server1）で検索した際、自動的に「server1.example.local」として補完・名前解決されるようになります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="DHCPv4">#DHCPv4</button><button type="button" class="tag-chip" data-tag="ドメイン名">#ドメイン名</button><button type="button" class="tag-chip" data-tag="DHCP Config">#DHCP Config</button></div></article><article id="cmd-7" class="command-card" data-mode="Interface Config" data-search="ip helper-address ip helper-address &lt;server-ip-address&gt; interface config router(config-if)# ルータは通常ブロードキャストを通過させないため、別サブネットにあるdhcpサーバーへpcからのdhcp discoverブロードキャストをユニキャスト変換して中継（dhcpリレー）します。 r1(config)# interface g0/0/0
+r1(config-if)# ip helper-address 192.168.11.6 g0/0/0 配下のpcが発したdhcpブロードキャストをr1が受け取り、送信先を 192.168.11.6 に書き換えてユニキャスト転送します（tftpやdns等、計8種のudpブロードキャストも標準で転送対象になります）。 &lt;server-ip-address&gt; 転送先となる外部dhcpサーバーのipv4アドレス（例: 192.168.11.6）。クライアントのゲートウェイ側（dhcp要求を受信する側）のインターフェースに設定します。 dhcpリレー ブロードキャスト転送 dhcpv4"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ip helper-address</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">ルータは通常ブロードキャストを通過させないため、別サブネットにあるDHCPサーバーへPCからのDHCP Discoverブロードキャストをユニキャスト変換して中継（DHCPリレー）します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ip helper-address &lt;server-ip-address&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;server-ip-address&gt;</dt><dd class="param-desc">転送先となる外部DHCPサーバーのIPv4アドレス（例: 192.168.11.6）。クライアントのゲートウェイ側（DHCP要求を受信する側）のインターフェースに設定します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# interface g0/0/0
+R1(config-if)# ip helper-address 192.168.11.6</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>g0/0/0 配下のPCが発したDHCPブロードキャストをR1が受け取り、送信先を 192.168.11.6 に書き換えてユニキャスト転送します（TFTPやDNS等、計8種のUDPブロードキャストも標準で転送対象になります）。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="DHCPリレー">#DHCPリレー</button><button type="button" class="tag-chip" data-tag="ブロードキャスト転送">#ブロードキャスト転送</button><button type="button" class="tag-chip" data-tag="DHCPv4">#DHCPv4</button></div></article><article id="cmd-8" class="command-card" data-mode="Interface Config" data-search="ip address dhcp ip address dhcp interface config router(config-if)# ルータ自身のインターフェース（主にisp側のwanポートなど）をdhcpクライアントとして動作させ、上流dhcpサーバーからipアドレスとデフォルトルートを自動取得します。 r1(config)# interface g0/0/1
+r1(config-if)# ip address dhcp
+r1(config-if)# no shutdown 固定ipを手動設定せず、プロバイダや上流ルータから動的にipv4アドレスを受け取ります。確認は「show ip interface brief」で行います（method列が dhcp になります）。 dhcpクライアント ipv4 wan"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ip address dhcp</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">ルータ自身のインターフェース（主にISP側のWANポートなど）をDHCPクライアントとして動作させ、上流DHCPサーバーからIPアドレスとデフォルトルートを自動取得します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ip address dhcp</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# interface g0/0/1
+R1(config-if)# ip address dhcp
+R1(config-if)# no shutdown</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>固定IPを手動設定せず、プロバイダや上流ルータから動的にIPv4アドレスを受け取ります。確認は「show ip interface brief」で行います（Method列が DHCP になります）。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="DHCPクライアント">#DHCPクライアント</button><button type="button" class="tag-chip" data-tag="IPv4">#IPv4</button><button type="button" class="tag-chip" data-tag="WAN">#WAN</button></div></article><article id="cmd-9" class="command-card" data-mode="Privileged EXEC" data-search="show ip dhcp binding show ip dhcp binding [&lt;ip-address&gt;] privileged exec router# dhcpサーバーとして稼働中のルータが、現在どの端末（macアドレス/client-id）にどのipv4アドレスをいつまで貸し出しているか（リース一覧）を表示します。 r1# show ip dhcp binding
+ip address       client-id/              lease expiration        type
+                 hardware address
+192.168.10.10    0100.0c29.6a3b.11       mar 02 2026 12:00 am    automatic 192.168.10.10 が client-id「0100.0c29.6a3b.11」（先頭の01はイーサネット種別、後ろがmacアドレス）のpcへ自動貸出中であることが確認できます。 &lt;ip-address&gt; 省略時は全リース情報を表示。特定のipの貸出先だけ調べたい場合に指定します。 dhcpv4 show リース確認"><div class="command-header"><div class="command-title-group"><h2 class="command-name">show ip dhcp binding</h2><span class="prompt-badge" title="実行プロンプト例">Router#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">DHCPサーバーとして稼働中のルータが、現在どの端末（MACアドレス/Client-ID）にどのIPv4アドレスをいつまで貸し出しているか（リース一覧）を表示します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>show ip dhcp binding [&lt;ip-address&gt;]</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;ip-address&gt;</dt><dd class="param-desc">省略時は全リース情報を表示。特定のIPの貸出先だけ調べたい場合に指定します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1# show ip dhcp binding
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
+192.168.10.10    0100.0c29.6a3b.11       Mar 02 2026 12:00 AM    Automatic</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>192.168.10.10 が Client-ID「0100.0c29.6a3b.11」（先頭の01はイーサネット種別、後ろがMACアドレス）のPCへ自動貸出中であることが確認できます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="DHCPv4">#DHCPv4</button><button type="button" class="tag-chip" data-tag="show">#show</button><button type="button" class="tag-chip" data-tag="リース確認">#リース確認</button></div></article><article id="cmd-10" class="command-card" data-mode="Privileged EXEC" data-search="show ip dhcp pool show ip dhcp pool [&lt;pool-name&gt;] privileged exec router# 設定されているdhcpプールの利用統計（総アドレス数、現在リース中の数、除外数、サブネット範囲）を表示します。 r1# show ip dhcp pool lan_pool
+pool lan_pool :
+ utilization mark (high/low)    : 100 / 0
+ leased addresses               : 1 leased addresses の数値を見ることで、プール内のipアドレスが枯渇しかけていないか、想定どおり貸し出されているかを把握できます。 &lt;pool-name&gt; 省略時は全プールを表示。特定のプール名を指定するとそのプールのみ表示されます。 dhcpv4 show プール確認"><div class="command-header"><div class="command-title-group"><h2 class="command-name">show ip dhcp pool</h2><span class="prompt-badge" title="実行プロンプト例">Router#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">設定されているDHCPプールの利用統計（総アドレス数、現在リース中の数、除外数、サブネット範囲）を表示します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>show ip dhcp pool [&lt;pool-name&gt;]</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;pool-name&gt;</dt><dd class="param-desc">省略時は全プールを表示。特定のプール名を指定するとそのプールのみ表示されます。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1# show ip dhcp pool LAN_POOL
+Pool LAN_POOL :
+ Utilization mark (high/low)    : 100 / 0
+ Leased addresses               : 1</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>Leased addresses の数値を見ることで、プール内のIPアドレスが枯渇しかけていないか、想定どおり貸し出されているかを把握できます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="DHCPv4">#DHCPv4</button><button type="button" class="tag-chip" data-tag="show">#show</button><button type="button" class="tag-chip" data-tag="プール確認">#プール確認</button></div></article></section><div id="empty-state" class="empty-state"><p>条件に一致するコマンドが見つかりませんでした。</p></div><nav class="module-nav" aria-label="前後モジュール移動"><a href="mod06.html" class="nav-card nav-card-prev"><span class="nav-dir">&larr; 前のモジュール</span><span class="nav-title">Module 6: EtherChannel</span></a><a href="../index.html" class="nav-card nav-card-home">コース・モジュール一覧へ</a><a href="mod08.html" class="nav-card nav-card-next"><span class="nav-dir">次のモジュール &rarr;</span><span class="nav-title">Module 8: SLAACとDHCPv6</span></a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Cisco Networking Academy (ITN / SRWE) コマンドリファレンス — 静的HTML生成版</p>
+      <p class="footer-note">ショートカット: <kbd>/</kbd> で検索欄へ移動</p>
+    </div>
+  </footer>
+
+  <script>
+    // 共通機能：テーマ切替・クリップボードコピー・検索ショートカット
+    (function () {
+      var toggleBtn = document.getElementById('theme-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('cisco-ref-theme', next);
+          } catch (e) {}
+        });
+      }
+
+      // クリップボードコピー（Clipboard API + フォールバック）
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          textarea.style.top = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          try {
+            var ok = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            if (ok) {
+              resolve();
+            } else {
+              reject(new Error('execCommand failed'));
+            }
+          } catch (err) {
+            document.body.removeChild(textarea);
+            reject(err);
+          }
+        });
+      }
+
+      // イベント委譲で動的生成カードも含めコピーボタンに対応
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.copy-btn');
+        if (!btn) return;
+
+        var block = btn.closest('.code-block');
+        var codeEl = block ? block.querySelector('code') : null;
+        var text = btn.getAttribute('data-copy');
+        if (!text && codeEl) {
+          text = codeEl.textContent;
+        }
+        if (!text) return;
+
+        copyTextToClipboard(text).then(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          var origText = labelEl ? labelEl.textContent : 'コピー';
+          btn.classList.add('is-copied');
+          if (labelEl) labelEl.textContent = 'コピー完了!';
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () {
+            btn.classList.remove('is-copied');
+            if (labelEl) labelEl.textContent = origText;
+          }, 1800);
+        }).catch(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          if (labelEl) labelEl.textContent = '失敗';
+        });
+      });
+
+      // '/' キーでページ内の検索ボックスにフォーカスする
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          var activeTag = (document.activeElement && document.activeElement.tagName) || '';
+          if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+          var searchInput = document.getElementById('search-input');
+          if (searchInput) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        }
+      });
+    })();
+  </script>
+  <script>
+    // モジュール内コマンドのリアルタイムフィルタリング
+    (function () {
+      var searchInput = document.getElementById('search-input');
+      var clearBtn = document.getElementById('search-clear');
+      var countEl = document.getElementById('result-count');
+      var emptyEl = document.getElementById('empty-state');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.command-card'));
+      var modeButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+      var activeMode = 'all';
+
+      function applyFilter() {
+        var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var terms = query ? query.split(/\s+/) : [];
+        var visibleCount = 0;
+
+        if (clearBtn) {
+          clearBtn.classList.toggle('is-visible', query.length > 0);
+        }
+
+        cards.forEach(function (card) {
+          var cardMode = card.getAttribute('data-mode') || '';
+          var searchBlob = card.getAttribute('data-search') || '';
+          var modeMatch = activeMode === 'all' || cardMode === activeMode;
+          var textMatch = terms.every(function (term) {
+            return searchBlob.indexOf(term) !== -1;
+          });
+          var show = modeMatch && textMatch;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = visibleCount + ' / ' + cards.length + ' 件表示';
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('is-visible', visibleCount === 0);
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+      }
+
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          searchInput.focus();
+          applyFilter();
+        });
+      }
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMode = btn.getAttribute('data-filter-mode') || 'all';
+          modeButtons.forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          applyFilter();
+        });
+      });
+
+      // タグクリックで検索ボックスに反映
+      document.addEventListener('click', function (e) {
+        var chip = e.target.closest('.tag-chip');
+        if (!chip || !searchInput) return;
+        searchInput.value = chip.getAttribute('data-tag') || '';
+        applyFilter();
+        searchInput.focus();
+      });
+
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2190 @@
+{
+  "site_title": "Cisco NetAcad コマンドリファレンス",
+  "site_description": "Cisco Networking Academy（ITN / SRWE）モジュール別 IOS コマンドリファレンス",
+  "courses": {
+    "itn": {
+      "code": "ITN",
+      "name": "Introduction to Networks",
+      "description": "ネットワークの基礎、スイッチとエンドデバイスの初期設定、イーサネットスイッチング、ルータ設定、IPv4/IPv6アドレッシング、基本セキュリティを学ぶコースです。",
+      "modules": [
+        {
+          "module": 2,
+          "title": "Basic Switch and End Device Configuration",
+          "title_ja": "スイッチとエンドデバイスの基本設定",
+          "summary": "Cisco IOSのCLI操作、モード移行、ホスト名・パスワード・バナーの設定、設定ファイルの保存・確認・初期化を行います。",
+          "commands": [
+            {
+              "command": "enable",
+              "syntax": "enable",
+              "mode": "User EXEC",
+              "prompt": "Switch>",
+              "description": "ユーザーEXECモード（>）から特権EXECモード（#）へ昇格します。設定の確認（show running-config等）や設定変更モードへ入るための最初の操作です。",
+              "parameters": [],
+              "example": "Switch> enable\nSwitch#",
+              "example_note": "実行するとプロンプトの末尾が「>」から「#」に変わります。enable secret が設定されている場合はパスワード入力を求められます。",
+              "tags": ["モード移行", "特権EXEC", "基本操作"]
+            },
+            {
+              "command": "configure terminal",
+              "syntax": "configure terminal",
+              "mode": "Privileged EXEC",
+              "prompt": "Switch#",
+              "description": "特権EXECモードからグローバルコンフィギュレーションモードへ移行します。ホスト名やIP、パスワードなどの設定変更を行う際に必ず経由するモードです（短縮形: conf t）。",
+              "parameters": [],
+              "example": "Switch# configure terminal\nEnter configuration commands, one per line. End with CNTL/Z.\nSwitch(config)#",
+              "example_note": "プロンプトが「(config)#」に変化し、デバイス全体の設定や各サブモードへの移動ができる状態になります。",
+              "tags": ["モード移行", "グローバル設定", "基本操作"]
+            },
+            {
+              "command": "hostname",
+              "syntax": "hostname <name>",
+              "mode": "Global Config",
+              "prompt": "Switch(config)#",
+              "description": "ネットワーク機器の識別名（ホスト名）を設定します。設定すると即座にCLIプロンプトの先頭が変更されます。",
+              "parameters": [
+                {
+                  "name": "<name>",
+                  "desc": "機器に付けるホスト名。英字で始まり、空白を含まない英数字・ハイフン（最大63文字）を指定します（例: S1, SW-Floor1）。"
+                }
+              ],
+              "example": "Switch(config)# hostname S1\nS1(config)#",
+              "example_note": "機器のホスト名が「S1」になり、プロンプトの表示も即座に「Switch(config)#」から「S1(config)#」へ切り替わります。",
+              "tags": ["初期設定", "ホスト名", "識別"]
+            },
+            {
+              "command": "enable secret",
+              "syntax": "enable secret <password>",
+              "mode": "Global Config",
+              "prompt": "Switch(config)#",
+              "description": "特権EXECモードへ移行（enable実行）する際に要求されるパスワードを、ハッシュ暗号化して設定します。",
+              "parameters": [
+                {
+                  "name": "<password>",
+                  "desc": "設定するパスワード文字列。大文字・小文字が区別され、空白を含む場合は動作が変わるため通常は空白なし（例: class や複雑な英数字記号）を指定します。"
+                }
+              ],
+              "example": "S1(config)# enable secret class",
+              "example_note": "以降、ユーザーEXECモードで enable を入力すると「class」の入力が必須になります。設定ファイル内では自動的に強力なハッシュ値として保存されます。",
+              "tags": ["セキュリティ", "パスワード", "特権EXEC"]
+            },
+            {
+              "command": "line console 0",
+              "syntax": "line console 0",
+              "mode": "Global Config",
+              "prompt": "Switch(config)#",
+              "description": "機器背面の物理コンソールポート（シリアル/USBケーブル直結）に対する設定モードへ移行します。",
+              "parameters": [
+                {
+                  "name": "0",
+                  "desc": "コンソールポートの番号。Ciscoのスイッチやルータにはコンソール回線が1系統しかないため、常に「0」を指定します。"
+                }
+              ],
+              "example": "S1(config)# line console 0\nS1(config-line)#",
+              "example_note": "プロンプトが「(config-line)#」になり、直後に password や login、exec-timeout などのコンソール用設定を入力できるようになります。",
+              "tags": ["コンソール", "ライン設定", "セキュリティ"]
+            },
+            {
+              "command": "line vty 0 15",
+              "syntax": "line vty <first-line> [<last-line>]",
+              "mode": "Global Config",
+              "prompt": "Switch(config)#",
+              "description": "TelnetやSSHでネットワーク越しにリモートログインするための仮想端末回線（VTY）の設定モードへ移行します。",
+              "parameters": [
+                {
+                  "name": "<first-line>",
+                  "desc": "設定対象とする最初のVTY番号（通常は「0」を指定）。"
+                },
+                {
+                  "name": "<last-line>",
+                  "desc": "設定対象とする最後のVTY番号。Catalystスイッチは最大16本同時接続できるため「15」（0〜15）、ルータは通常「4」（0〜4）を指定します。"
+                }
+              ],
+              "example": "S1(config)# line vty 0 15\nS1(config-line)#",
+              "example_note": "0番から15番まで合計16本の同時リモート接続回線すべてに対して、まとめてパスワードやSSH許可設定を適用できる状態になります。",
+              "tags": ["VTY", "リモートアクセス", "ライン設定"]
+            },
+            {
+              "command": "password",
+              "syntax": "password <password>",
+              "mode": "Line Config",
+              "prompt": "Switch(config-line)#",
+              "description": "現在選択中のライン（Console または VTY）に接続するときに要求する共通パスワードを登録します。",
+              "parameters": [
+                {
+                  "name": "<password>",
+                  "desc": "ログイン時にユーザーに入力させるパスワード文字列（例: cisco）。大文字・小文字が区別されます。"
+                }
+              ],
+              "example": "S1(config-line)# password cisco\nS1(config-line)# login",
+              "example_note": "パスワードを「cisco」に設定し、次の login コマンドと組み合わせることでコンソール/VTY接続時の認証が有効になります（password だけでは認証がオンになりません）。",
+              "tags": ["パスワード", "認証", "ライン設定"]
+            },
+            {
+              "command": "login",
+              "syntax": "login",
+              "mode": "Line Config",
+              "prompt": "Switch(config-line)#",
+              "description": "ライン接続時に password コマンドで登録したパスワードによるログイン認証を有効化します。",
+              "parameters": [],
+              "example": "S1(config-line)# password cisco\nS1(config-line)# login\nS1(config-line)# exit",
+              "example_note": "login を実行した後に接続すると、Password: プロンプトが表示されるようになります（VTYラインでは password と login を両方設定しないとリモートログイン自体が拒否されます）。",
+              "tags": ["ログイン", "認証", "ライン設定"]
+            },
+            {
+              "command": "service password-encryption",
+              "syntax": "service password-encryption",
+              "mode": "Global Config",
+              "prompt": "Switch(config)#",
+              "description": "設定ファイル（show running-config）上で平文のまま表示されてしまう各種パスワード（console、vty、enable password等）をすべて簡易暗号化（Type 7）します。",
+              "parameters": [],
+              "example": "S1(config)# service password-encryption",
+              "example_note": "実行後は show running-config を表示しても「password cisco」のような生の文字が見えなくなり、肩越しの覗き見（ショルダーハッキング）を防止できます。",
+              "tags": ["セキュリティ", "暗号化", "パスワード"]
+            },
+            {
+              "command": "banner motd",
+              "syntax": "banner motd <delimiter> <message> <delimiter>",
+              "mode": "Global Config",
+              "prompt": "Switch(config)#",
+              "description": "スイッチやルータへログインする直前の画面に表示する警告メッセージ（MOTD: Message of the Day）を設定します。",
+              "parameters": [
+                {
+                  "name": "<delimiter>",
+                  "desc": "メッセージの始まりと終わりを示す区切り文字（#、$、% など1文字）。メッセージ本文の中に登場しない記号を選ぶ必要があります。"
+                },
+                {
+                  "name": "<message>",
+                  "desc": "画面に表示する警告文（例: Authorized Access Only!）。改行を含めることも可能です。"
+                }
+              ],
+              "example": "S1(config)# banner motd #Authorized Access Only!#",
+              "example_note": "区切り文字「#」で囲んだ「Authorized Access Only!」が、ログインプロンプトの直前に表示されます。不正アクセス者への法的警告に用います。",
+              "tags": ["セキュリティ", "バナー", "初期設定"]
+            },
+            {
+              "command": "copy running-config startup-config",
+              "syntax": "copy running-config startup-config",
+              "mode": "Privileged EXEC",
+              "prompt": "Switch#",
+              "description": "現在動作中の設定（RAM上の running-config）を、電源を切っても消えない不揮発メモリ（NVRAM上の startup-config）へ保存します（短縮形: copy run start または wr）。",
+              "parameters": [],
+              "example": "S1# copy running-config startup-config\nDestination filename [startup-config]? \nBuilding configuration...\n[OK]",
+              "example_note": "「Destination filename [startup-config]?」と聞かれたらそのまま Enter キーを押します。「[OK]」が表示されれば再起動後も設定が保持されます。",
+              "tags": ["保存", "NVRAM", "設定管理"]
+            },
+            {
+              "command": "show running-config",
+              "syntax": "show running-config",
+              "mode": "Privileged EXEC",
+              "prompt": "Switch#",
+              "description": "現在RAM上で有効になっているすべての設定内容を一覧表示します（短縮形: show run）。設定ミスの確認やトラブルシューティングの基本コマンドです。",
+              "parameters": [],
+              "example": "S1# show running-config\nBuilding configuration...\nCurrent configuration : 1458 bytes",
+              "example_note": "スペースキーで1ページ送り、Enterキーで1行送り、qキーで表示を中断できます。",
+              "tags": ["確認", "show", "設定確認"]
+            },
+            {
+              "command": "erase startup-config",
+              "syntax": "erase startup-config",
+              "mode": "Privileged EXEC",
+              "prompt": "Switch#",
+              "description": "NVRAMに保存されているスタートアップ設定（startup-config）を削除します。機器を工場出荷時状態へ初期化する際の前処理として使用します。",
+              "parameters": [],
+              "example": "S1# erase startup-config\nErasing the nvram filesystem will remove all configuration files! Continue? [confirm]\n[OK]",
+              "example_note": "確認プロンプトで Enter を押すと保存済み設定が消去されます。なお、動作中の running-config は残るため、完全に初期化するには続けて reload を実行します（スイッチは vlan.dat の削除も必要になる場合があります）。",
+              "tags": ["初期化", "NVRAM", "削除"]
+            },
+            {
+              "command": "reload",
+              "syntax": "reload",
+              "mode": "Privileged EXEC",
+              "prompt": "Switch#",
+              "description": "Ciscoデバイスを再起動します。未保存の running-config がある場合は保存するか確認が表示されます。",
+              "parameters": [],
+              "example": "S1# reload\nProceed with reload? [confirm]",
+              "example_note": "「Proceed with reload? [confirm]」に対して Enter を押すと再起動が始まります。初期化目的なら「System configuration has been modified. Save?」には「no」と答えます。",
+              "tags": ["再起動", "初期化", "運用管理"]
+            }
+          ]
+        },
+        {
+          "module": 7,
+          "title": "Ethernet Switching",
+          "title_ja": "イーサネットスイッチング",
+          "summary": "レイヤ2スイッチのMACアドレステーブル学習・転送動作を確認およびクリアするコマンドを学びます。",
+          "commands": [
+            {
+              "command": "show mac address-table",
+              "syntax": "show mac address-table [dynamic | static | vlan <vlan-id> | interface <intf>]",
+              "mode": "Privileged EXEC",
+              "prompt": "Switch#",
+              "description": "スイッチが学習した端末のMACアドレス、所属VLAN番号、接続されているスイッチポートの対応表（MACアドレステーブル）を表示します。",
+              "parameters": [
+                {
+                  "name": "dynamic | static",
+                  "desc": "省略時はすべて表示。dynamic は自動学習されたエントリのみ、static は手動固定したエントリのみを表示します。"
+                },
+                {
+                  "name": "vlan <vlan-id>",
+                  "desc": "特定のVLAN番号（例: 10）に属するMACアドレスだけを絞り込んで表示したい場合に指定します。"
+                },
+                {
+                  "name": "interface <intf>",
+                  "desc": "特定のポート（例: fa0/1）から学習したMACアドレスだけを表示したい場合に指定します。"
+                }
+              ],
+              "example": "S1# show mac address-table\n          Mac Address Table\n-------------------------------------------\nVlan    Mac Address       Type        Ports\n----    -----------       --------    -----\n   1    000c.296a.3b11    DYNAMIC     Fa0/1\n   1    0050.56c0.0008    DYNAMIC     Gi0/1",
+              "example_note": "「000c.296a.3b11 の端末は VLAN 1 でポート Fa0/1 の先に接続されている」ことが一目でわかります。動的エントリは通常300秒（5分）通信がないと自動消去されます。",
+              "tags": ["MACアドレス", "スイッチング", "show", "L2"]
+            },
+            {
+              "command": "clear mac address-table dynamic",
+              "syntax": "clear mac address-table dynamic [address <mac> | interface <intf> | vlan <vlan-id>]",
+              "mode": "Privileged EXEC",
+              "prompt": "Switch#",
+              "description": "スイッチのMACアドレステーブルに自動登録された動的（DYNAMIC）エントリを手動で強制消去します。",
+              "parameters": [
+                {
+                  "name": "address <mac>",
+                  "desc": "省略時は全動的エントリを削除。特定のMACアドレス（例: 000c.296a.3b11）だけ削除したい場合に指定します。"
+                },
+                {
+                  "name": "interface <intf>",
+                  "desc": "指定したポート（例: fa0/1）に紐づく動的エントリだけを削除します。"
+                },
+                {
+                  "name": "vlan <vlan-id>",
+                  "desc": "指定したVLAN番号に属する動的エントリだけを削除します。"
+                }
+              ],
+              "example": "S1# clear mac address-table dynamic\nS1# show mac address-table dynamic",
+              "example_note": "配線替えや検証実験の前にいったんMACテーブルを空にしたいときに使います。静的設定（STATIC）エントリは消えずに残ります。",
+              "tags": ["MACアドレス", "クリア", "トラブルシューティング"]
+            }
+          ]
+        },
+        {
+          "module": 10,
+          "title": "Basic Router Configuration",
+          "title_ja": "ルータの基本設定",
+          "summary": "ルータの物理インターフェースにIPv4/IPv6アドレスと説明を設定し、ルーティング有効化や各種showコマンドで状態を検証します。",
+          "commands": [
+            {
+              "command": "interface gigabitethernet",
+              "syntax": "interface gigabitethernet <slot>/<port>",
+              "mode": "Global Config",
+              "prompt": "Router(config)#",
+              "description": "IPアドレスや有効化設定を行うため、指定したギガビットイーサネット物理ポートの設定モードへ移動します（短縮形: int g0/0/0 など）。",
+              "parameters": [
+                {
+                  "name": "<slot>/<port>",
+                  "desc": "ルータのモジュールスロットとポート番号の組み合わせ。機器の機種により「0/0/0」（ISR 4321等）または「0/0」（2911/1941等）のように表記が異なります。"
+                }
+              ],
+              "example": "R1(config)# interface gigabitethernet 0/0/0\nR1(config-if)#",
+              "example_note": "プロンプトが「(config-if)#」に切り替わり、この後に設定する ip address や no shutdown が GigabitEthernet0/0/0 に対して適用されます。",
+              "tags": ["インターフェース", "ルータ", "モード移行"]
+            },
+            {
+              "command": "ip address",
+              "syntax": "ip address <ip-address> <subnet-mask>",
+              "mode": "Interface Config",
+              "prompt": "Router(config-if)#",
+              "description": "ルータのインターフェース（またはスイッチのSVI）にIPv4アドレスとサブネットマスクを割り当てます。",
+              "parameters": [
+                {
+                  "name": "<ip-address>",
+                  "desc": "インターフェースに割り当てるIPv4アドレス（例: 192.168.10.1）。LAN側ポートの場合はそのサブネットのデフォルトゲートウェイとなるIPを指定します。"
+                },
+                {
+                  "name": "<subnet-mask>",
+                  "desc": "ネットワーク部とホスト部を区切るサブネットマスクをドット区切り10進数で指定します（例: /24 なら 255.255.255.0）。"
+                }
+              ],
+              "example": "R1(config)# interface g0/0/0\nR1(config-if)# ip address 192.168.10.1 255.255.255.0",
+              "example_note": "g0/0/0 に「192.168.10.1/24」が設定されます。ルータのポートは初期状態で停止しているため、通信させるには no shutdown の実行が必要です。",
+              "tags": ["IPv4", "インターフェース", "初期設定"]
+            },
+            {
+              "command": "ipv6 address",
+              "syntax": "ipv6 address <ipv6-address>/<prefix-length>",
+              "mode": "Interface Config",
+              "prompt": "Router(config-if)#",
+              "description": "インターフェースにIPv6グローバルユニキャストアドレス（GUA）またはユニークローカルアドレスを割り当てます。1つのポートにIPv4とIPv6の両方を共存（デュアルスタック）させることも可能です。",
+              "parameters": [
+                {
+                  "name": "<ipv6-address>",
+                  "desc": "割り当てるIPv6アドレス（例: 2001:db8:acad:10::1）。ゼロの連続部分は「::」で省略表記できます。"
+                },
+                {
+                  "name": "/<prefix-length>",
+                  "desc": "IPv6のネットワーク部のビット長をスラッシュ付きで指定します（通常のLANサブネットでは /64 を使用）。"
+                }
+              ],
+              "example": "R1(config)# interface g0/0/0\nR1(config-if)# ipv6 address 2001:db8:acad:10::1/64",
+              "example_note": "g0/0/0 にグローバルIPv6アドレスが設定され、さらに自動生成されたリンクローカルアドレス（fe80::...）も同時に有効になります。",
+              "tags": ["IPv6", "インターフェース", "GUA"]
+            },
+            {
+              "command": "no shutdown",
+              "syntax": "no shutdown",
+              "mode": "Interface Config",
+              "prompt": "Router(config-if)#",
+              "description": "管理上停止（administratively down）状態になっているインターフェースを起動（有効化）します。ルータの全ポートおよびスイッチのSVI（interface vlan 1等）は初期状態で停止しているため必須です。",
+              "parameters": [],
+              "example": "R1(config-if)# no shutdown\n%LINK-3-UPDOWN: Interface GigabitEthernet0/0/0, changed state to up",
+              "example_note": "対向機器と正しくケーブル接続されていれば Status / Protocol が両方「up」になり、直結ネットワークがルーティングテーブルへ登録されます。",
+              "tags": ["インターフェース", "有効化", "リンクアップ"]
+            },
+            {
+              "command": "description",
+              "syntax": "description <text>",
+              "mode": "Interface Config",
+              "prompt": "Router(config-if)#",
+              "description": "インターフェースの接続先機器名や回線番号など、運用管理上のメモ（説明文）を記録します。通信動作自体には影響しません。",
+              "parameters": [
+                {
+                  "name": "<text>",
+                  "desc": "記録する説明文字列（最大240文字程度、空白を含めることが可能。例: Link to LAN-10 Switch S1）。"
+                }
+              ],
+              "example": "R1(config-if)# description Link to LAN-10 Switch S1",
+              "example_note": "show interfaces や show running-config を実行した際に説明文が表示されるため、障害切り分け時に「どのケーブルがどこへ繋がっているか」を素早く判別できます。",
+              "tags": ["インターフェース", "ドキュメント", "運用管理"]
+            },
+            {
+              "command": "ipv6 unicast-routing",
+              "syntax": "ipv6 unicast-routing",
+              "mode": "Global Config",
+              "prompt": "Router(config)#",
+              "description": "Ciscoルータ上でIPv6パケットの転送（ルーティング）機能を有効化します。初期状態ではIPv6ルーティングは無効になっています。",
+              "parameters": [],
+              "example": "R1(config)# ipv6 unicast-routing",
+              "example_note": "このコマンドを入力して初めて、別ネットワーク宛てのIPv6パケット転送や、LAN内端末向けのRA（ルータ広告）メッセージ送信が開始されます。",
+              "tags": ["IPv6", "ルーティング", "グローバル設定"]
+            },
+            {
+              "command": "show ip interface brief",
+              "syntax": "show ip interface brief",
+              "mode": "Privileged EXEC",
+              "prompt": "Router#",
+              "description": "全インターフェースのIPv4アドレス設定状況とリンク状態（Layer 1のStatusとLayer 2のProtocol）を1行ずつコンパクトに確認します（短縮形: sh ip int br）。",
+              "parameters": [],
+              "example": "R1# show ip interface brief\nInterface              IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0/0   192.168.10.1    YES manual up                    up",
+              "example_note": "Status が「administratively down」なら no shutdown 忘れ、Status「down」ならケーブル未接続や対向機器停止、Status「up」Protocol「down」ならL2設定不一致を疑います。",
+              "tags": ["show", "IPv4", "インターフェース", "確認"]
+            },
+            {
+              "command": "show ipv6 interface brief",
+              "syntax": "show ipv6 interface brief",
+              "mode": "Privileged EXEC",
+              "prompt": "Router#",
+              "description": "全インターフェースに設定されているIPv6アドレス（リンクローカルおよびグローバルアドレス）と動作状態（[up/up]等）を一覧表示します。",
+              "parameters": [],
+              "example": "R1# show ipv6 interface brief\nGigabitEthernet0/0/0   [up/up]\n    FE80::1\n    2001:DB8:ACAD:10::1",
+              "example_note": "ポートごとにリンクローカルアドレス（FE80::...）と設定済みGUAが正しく割り当てられ、[up/up] になっているかを一目で確認できます。",
+              "tags": ["show", "IPv6", "インターフェース", "確認"]
+            },
+            {
+              "command": "show ip route",
+              "syntax": "show ip route",
+              "mode": "Privileged EXEC",
+              "prompt": "Router#",
+              "description": "ルータが現在知っているIPv4経路情報の一覧（ルーティングテーブル）を表示します。",
+              "parameters": [],
+              "example": "R1# show ip route\nC    192.168.10.0/24 is directly connected, GigabitEthernet0/0/0\nL    192.168.10.1/32 is directly connected, GigabitEthernet0/0/0",
+              "example_note": "左端のコード「C」はそのポートに直結しているネットワーク、「L」はポート自身のIPアドレス、「S」は手動設定したスタティックルートを意味します。",
+              "tags": ["show", "IPv4", "ルーティングテーブル"]
+            },
+            {
+              "command": "show ipv6 route",
+              "syntax": "show ipv6 route",
+              "mode": "Privileged EXEC",
+              "prompt": "Router#",
+              "description": "ルータが保持しているIPv6ルーティングテーブルの内容を表示します。",
+              "parameters": [],
+              "example": "R1# show ipv6 route\nC   2001:DB8:ACAD:10::/64 [0/0]\n     via GigabitEthernet0/0/0, directly connected",
+              "example_note": "直結ネットワーク「C」、ローカルホストルート「L（/128）」、スタティックルート「S」などのIPv6経路が正しく登録されているか確認できます。",
+              "tags": ["show", "IPv6", "ルーティングテーブル"]
+            },
+            {
+              "command": "show interfaces",
+              "syntax": "show interfaces [<interface-id>]",
+              "mode": "Privileged EXEC",
+              "prompt": "Router#",
+              "description": "インターフェースのMACアドレス、帯域幅、MTU、デュプレックス、通信速度、送受信パケット数、CRCエラー数などの詳細ステータスを表示します。",
+              "parameters": [
+                {
+                  "name": "<interface-id>",
+                  "desc": "省略時は全インターフェースを表示。特定のポートだけ確認したい場合は「g0/0/0」や「f0/1」などを指定します。"
+                }
+              ],
+              "example": "R1# show interfaces g0/0/0\nGigabitEthernet0/0/0 is up, line protocol is up\n  Hardware is ISR4321-2x1GE, address is a0e0.af0d.1120 (bia a0e0.af0d.1120)",
+              "example_note": "description で設定した説明文や、物理的な回線エラー（input errors / CRC / collisions）の有無を確認したいときに使用します。",
+              "tags": ["show", "インターフェース", "統計情報"]
+            }
+          ]
+        },
+        {
+          "module": 11,
+          "title": "IPv4 Addressing",
+          "title_ja": "IPv4アドレッシング",
+          "summary": "IPv4ネットワークにおける疎通確認（ICMP Echo）、経路追跡、およびARPテーブルの確認コマンドを学びます。",
+          "commands": [
+            {
+              "command": "ping",
+              "syntax": "ping <ip-address | hostname>",
+              "mode": "Privileged EXEC",
+              "prompt": "Router#",
+              "description": "宛先ホストへICMPエコー要求パケットを送信し、レイヤ3レベルで通信が往復できるか（到達性）と応答速度を確認します。",
+              "parameters": [
+                {
+                  "name": "<ip-address | hostname>",
+                  "desc": "疎通確認したい相手のIPv4/IPv6アドレス、または名前解決可能なホスト名を指定します。"
+                }
+              ],
+              "example": "R1# ping 192.168.10.10\nType escape sequence to abort.\nSending 5, 100-byte ICMP Echos to 192.168.10.10, timeout is 2 seconds:\n!!!!!\nSuccess rate is 100 percent (5/5)",
+              "example_note": "IOSでは5回送信され、「!」が成功、「.」がタイムアウト（応答なし）を意味します。最初の1回だけARP解決のため「.!!!!」（80%）になることは正常動作としてよく起こります。",
+              "tags": ["ICMP", "疎通確認", "トラブルシューティング", "IPv4"]
+            },
+            {
+              "command": "tracert",
+              "syntax": "tracert [-d] <ip-address | hostname>",
+              "mode": "User EXEC",
+              "prompt": "C:\\>",
+              "description": "Windowsエンドデバイス（コマンドプロンプト）から、宛先までに経由する各ルータ（ホップ）の一覧と遅延時間を表示します。",
+              "parameters": [
+                {
+                  "name": "-d",
+                  "desc": "省略可能。途中のルータIPに対するDNS逆引き名前解決をスキップし、結果を高速に表示させます。"
+                },
+                {
+                  "name": "<ip-address | hostname>",
+                  "desc": "経路を追跡したい最終宛先のIPアドレスまたはホスト名。"
+                }
+              ],
+              "example": "C:\\> tracert -d 10.1.1.10\nTracing route to 10.1.1.10 over a maximum of 30 hops:\n  1     1 ms     1 ms     1 ms  192.168.10.1\n  2     3 ms     2 ms     2 ms  10.1.1.10",
+              "example_note": "1番目のホップ（192.168.10.1）がPCのデフォルトゲートウェイ、2番目が宛先端末です。途中で「* * *」が続く場合は、その先のルータ以降で遮断または経路欠落が発生しています。",
+              "tags": ["経路追跡", "Windows", "ICMP", "トラブルシューティング"]
+            },
+            {
+              "command": "traceroute",
+              "syntax": "traceroute <ip-address | hostname>",
+              "mode": "Privileged EXEC",
+              "prompt": "Router#",
+              "description": "Cisco IOSデバイス（ルータやL3スイッチ）上から宛先までの各ホップ経路を追跡し、通信がどこまで届いてどこで止まっているかを特定します。",
+              "parameters": [
+                {
+                  "name": "<ip-address | hostname>",
+                  "desc": "経路を追跡したい宛先のIPアドレスまたはホスト名。"
+                }
+              ],
+              "example": "R1# traceroute 10.1.1.10\nType escape sequence to abort.\nTracing the route to 10.1.1.10\n  1 192.168.12.2 4 msec 2 msec 2 msec\n  2 10.1.1.10 5 msec 4 msec *",
+              "example_note": "各ホップに3回ずつパケットを送って往復時間（msec）を表示します。Windowsの tracert と違い、IOSやLinux系ではコマンド名が「traceroute」になります。",
+              "tags": ["経路追跡", "IOS", "トラブルシューティング", "IPv4"]
+            },
+            {
+              "command": "arp -a",
+              "syntax": "arp -a [<ip-address>]",
+              "mode": "User EXEC",
+              "prompt": "C:\\>",
+              "description": "Windows/macOS/Linuxなどのエンドデバイス上で、現在PCが記憶している「IPv4アドレスとMACアドレスの対応表（ARPキャッシュ）」を確認します。",
+              "parameters": [
+                {
+                  "name": "<ip-address>",
+                  "desc": "省略時はすべてのARPキャッシュを表示。特定のIPアドレスのみ確認したい場合に指定します。"
+                }
+              ],
+              "example": "C:\\> arp -a\nInterface: 192.168.10.10 --- 0x6\n  Internet Address      Physical Address      Type\n  192.168.10.1          a0-e0-af-0d-11-20     dynamic",
+              "example_note": "PCが同じサブネット内のルータ（192.168.10.1）のMACアドレス（a0-e0-af-0d-11-20）をARPで自動解決して保持していることが確認できます。",
+              "tags": ["ARP", "MACアドレス", "ホスト確認", "Windows"]
+            },
+            {
+              "command": "show arp",
+              "syntax": "show arp",
+              "mode": "Privileged EXEC",
+              "prompt": "Router#",
+              "description": "CiscoルータやL3スイッチが保持しているARPテーブル（IPv4アドレス、経過時間Age、MACアドレス、対応インターフェース）を表示します。",
+              "parameters": [],
+              "example": "R1# show arp\nProtocol  Address          Age (min)  Hardware Addr   Type   Interface\nInternet  192.168.10.1            -   a0e0.af0d.1120  ARPA   GigabitEthernet0/0/0\nInternet  192.168.10.10           5   000c.296a.3b11  ARPA   GigabitEthernet0/0/0",
+              "example_note": "Age欄が「-」の行はルータ自身のインターフェース、「5」などの数値は他機器からARPで学習してから経過した分数（分）を表します。",
+              "tags": ["ARP", "show", "L2/L3解決", "IPv4"]
+            }
+          ]
+        },
+        {
+          "module": 12,
+          "title": "IPv6 Addressing",
+          "title_ja": "IPv6アドレッシング",
+          "summary": "EUI-64によるインタフェースID自動生成、リンクローカルアドレスの手動設定、およびNDPネイバーキャッシュの確認を行います。",
+          "commands": [
+            {
+              "command": "ipv6 address <prefix>/64 eui-64",
+              "syntax": "ipv6 address <ipv6-prefix>/<prefix-length> eui-64",
+              "mode": "Interface Config",
+              "prompt": "Router(config-if)#",
+              "description": "前半64ビットのネットワークプレフィックスだけを指定し、後半64ビットのインターフェースIDをポートのMACアドレス（48ビット）からEUI-64ルールで自動生成させます。",
+              "parameters": [
+                {
+                  "name": "<ipv6-prefix>/<prefix-length>",
+                  "desc": "上位64ビットのプレフィックスとプレフィックス長（例: 2001:db8:acad:1::/64）。ホスト部は指定せず ::/64 とします。"
+                },
+                {
+                  "name": "eui-64",
+                  "desc": "MACアドレスの中央に「FFFE」を挿入し、先頭から7番目のビット（U/Lビット）を反転させて64ビットIDを自動生成するキーワード。"
+                }
+              ],
+              "example": "R1(config)# interface g0/0/0\nR1(config-if)# ipv6 address 2001:db8:acad:1::/64 eui-64",
+              "example_note": "例えばMACアドレスが fc99.4775.cee0 の場合、中央にfffeが入り7ビット目が反転され、最終的に「2001:db8:acad:1:fe99:47ff:fe75:cee0/64」というアドレスが自動割り当てされます。",
+              "tags": ["IPv6", "EUI-64", "GUA", "インターフェース"]
+            },
+            {
+              "command": "ipv6 address fe80::1 link-local",
+              "syntax": "ipv6 address <link-local-address> link-local",
+              "mode": "Interface Config",
+              "prompt": "Router(config-if)#",
+              "description": "インターフェースに人間が覚えやすく管理しやすい固定のIPv6リンクローカルアドレスを手動設定します。自動生成の長い fe80::... を置き換えてデフォルトゲートウェイを分かりやすくできます。",
+              "parameters": [
+                {
+                  "name": "<link-local-address>",
+                  "desc": "FE80::/10 の範囲内で指定する短いリンクローカルアドレス（例: fe80::1 や fe80::1:1）。プレフィックス長（/64）は付けません。"
+                },
+                {
+                  "name": "link-local",
+                  "desc": "このアドレスがグローバルアドレスではなく同一リンク内限定のリンクローカルアドレスであることを指定する必須キーワード。"
+                }
+              ],
+              "example": "R1(config)# interface g0/0/0\nR1(config-if)# ipv6 address fe80::1 link-local",
+              "example_note": "ルータのすべてのLANポートに同じ「fe80::1」を設定することも可能（リンクローカルはリンク外へ出ないため）で、PCのデフォルトゲートウェイ設定が非常にシンプルになります。",
+              "tags": ["IPv6", "リンクローカル", "fe80", "インターフェース"]
+            },
+            {
+              "command": "show ipv6 neighbors",
+              "syntax": "show ipv6 neighbors",
+              "mode": "Privileged EXEC",
+              "prompt": "Router#",
+              "description": "NDP（近隣探索プロトコル：IPv4のARPに相当）で学習した隣接機器のIPv6アドレスとMACアドレスの対応表を表示します。",
+              "parameters": [],
+              "example": "R1# show ipv6 neighbors\nIPv6 Address                              Age Link-layer Addr State Interface\nFE80::20C:29FF:FE6A:3B11                    2 000c.296a.3b11  REACH Gi0/0/0",
+              "example_note": "State が「REACH」は直近で到達確認済み、「STALE」はしばらく通信がなく再確認待ち状態を表します。",
+              "tags": ["IPv6", "NDP", "ネイバー", "show"]
+            }
+          ]
+        },
+        {
+          "module": 16,
+          "title": "Network Security Fundamentals",
+          "title_ja": "ネットワークセキュリティの基礎",
+          "summary": "パスワード最小文字数制限、ブルートフォース攻撃対策（ログインブロック）、タイムアウト設定、およびSSHリモートアクセスの強化を行います。",
+          "commands": [
+            {
+              "command": "security passwords min-length",
+              "syntax": "security passwords min-length <length>",
+              "mode": "Global Config",
+              "prompt": "Router(config)#",
+              "description": "ルータ上でこれ以降に新規設定するすべてのパスワード（enable secret、line password、username secret 等）に対して最小文字数ポリシーを強制します。",
+              "parameters": [
+                {
+                  "name": "<length>",
+                  "desc": "許可するパスワードの最小文字数（0〜16文字、Cisco推奨は10文字以上）。指定文字数未満のパスワードを入力するとエラーで拒否されます。"
+                }
+              ],
+              "example": "R1(config)# security passwords min-length 10",
+              "example_note": "設定後は「cisco」（5文字）のような短いパスワードを設定しようとしても「% Password too short」となり登録できなくなります。なお、設定済みの既存パスワードには遡って適用されません。",
+              "tags": ["セキュリティ", "パスワードポリシー", "ルータ強化"]
+            },
+            {
+              "command": "login block-for",
+              "syntax": "login block-for <seconds> attempts <tries> within <seconds>",
+              "mode": "Global Config",
+              "prompt": "Router(config)#",
+              "description": "総当たり攻撃（ブルートフォース攻撃）を防ぐため、一定時間内に指定回数以上ログインに失敗した場合、一定時間すべてのログイン試行（Telnet/SSH等）を一時遮断します。",
+              "parameters": [
+                {
+                  "name": "block-for <seconds>",
+                  "desc": "ブロックを発動した際にログインを拒否し続ける時間（1〜65535秒）。数値を大きくすると、攻撃を受けた後のロック時間が長くなります。"
+                },
+                {
+                  "name": "attempts <tries>",
+                  "desc": "ブロックが発動するまでの連続ログイン失敗回数（1〜65535回）。数値を小さくすると少ないミスでロックされます。"
+                },
+                {
+                  "name": "within <seconds>",
+                  "desc": "失敗回数をカウントする監視時間枠（1〜65535秒）。この秒数以内に指定回数失敗するとブロック状態（Quiet Period）に入ります。"
+                }
+              ],
+              "example": "R1(config)# login block-for 120 attempts 3 within 60",
+              "example_note": "この設定例では「60秒以内に3回ログインに失敗したら、120秒間（2分間）ログインを受け付けない」動作になります。コンソールや login quiet-mode access-class で許可した端末以外のログインが拒否されます。",
+              "tags": ["セキュリティ", "ブルートフォース対策", "ログイン制限"]
+            },
+            {
+              "command": "exec-timeout",
+              "syntax": "exec-timeout <minutes> [<seconds>]",
+              "mode": "Line Config",
+              "prompt": "Router(config-line)#",
+              "description": "コンソールやVTY回線でキーボード入力がないまま一定時間が経過した際、不正利用を防ぐためにセッションを自動的に切断（ログアウト）します。",
+              "parameters": [
+                {
+                  "name": "<minutes>",
+                  "desc": "無操作で切断されるまでの時間（分：0〜35791）。「0 0」にするとタイムアウト無効（切断されない）になります。"
+                },
+                {
+                  "name": "<seconds>",
+                  "desc": "省略可能。分に加えて指定する端数の秒数（0〜59秒）。"
+                }
+              ],
+              "example": "R1(config)# line vty 0 4\nR1(config-line)# exec-timeout 5 0",
+              "example_note": "VTY回線上で5分0秒間操作が行われない場合、自動的にセッションが閉じられます。ラボ演習では切断を防ぐため「0 0」にすることもありますが、実務では5〜10分程度に設定します。",
+              "tags": ["タイムアウト", "ライン設定", "セキュリティ"]
+            },
+            {
+              "command": "ip domain-name",
+              "syntax": "ip domain-name <name>",
+              "mode": "Global Config",
+              "prompt": "Router(config)#",
+              "description": "デバイスのDNSドメイン名を設定します。SSHサーバー用のRSA暗号鍵を生成する際、「ホスト名.ドメイン名」を鍵の名前として使うため事前設定が必須です。",
+              "parameters": [
+                {
+                  "name": "<name>",
+                  "desc": "機器が所属するドメイン名（例: ccna-lab.com や cisco.local）。"
+                }
+              ],
+              "example": "R1(config)# ip domain-name ccna-lab.com",
+              "example_note": "ホスト名 R1 と組み合わせることで FQDN が「R1.ccna-lab.com」となり、次の crypto key generate rsa コマンドを実行できる前提条件が満たされます。",
+              "tags": ["SSH", "ドメイン名", "セキュリティ"]
+            },
+            {
+              "command": "crypto key generate rsa",
+              "syntax": "crypto key generate rsa [general-keys] [modulus <size>]",
+              "mode": "Global Config",
+              "prompt": "Router(config)#",
+              "description": "SSHサーバー機能を有効化するために必要なRSA公開鍵・秘密鍵ペアを生成します（事前に hostname と ip domain-name の設定が必要）。",
+              "parameters": [
+                {
+                  "name": "general-keys",
+                  "desc": "省略可能（対話式で聞かれるのを省略しワンラインで実行する場合に指定）。汎用RSA鍵ペアを生成します。"
+                },
+                {
+                  "name": "modulus <size>",
+                  "desc": "鍵のビット長（360〜4096、Cisco推奨は1024以上、SSHv2動作には最低768以上が必要）。数値が大きいほど安全性が高まりますが生成に数秒かかります。"
+                }
+              ],
+              "example": "R1(config)# crypto key generate rsa general-keys modulus 1024\nThe name for the keys will be: R1.ccna-lab.com",
+              "example_note": "1024ビットのRSA鍵が生成され、自動的にSSHサーバーが起動します。既存の鍵を作り直す場合もこのコマンドを再実行します。",
+              "tags": ["SSH", "RSA", "暗号鍵", "セキュリティ"]
+            },
+            {
+              "command": "transport input ssh",
+              "syntax": "transport input {ssh | telnet | all | none}",
+              "mode": "Line Config",
+              "prompt": "Router(config-line)#",
+              "description": "VTYライン経由でのリモートログインにおいて、許可する接続プロトコルを指定します。",
+              "parameters": [
+                {
+                  "name": "ssh",
+                  "desc": "暗号化通信であるSSHのみを許可し、平文のTelnetを拒否します（推奨）。"
+                },
+                {
+                  "name": "telnet | all | none",
+                  "desc": "telnet はTelnetのみ許可、all は両方許可、none はVTY接続を全面禁止します。"
+                }
+              ],
+              "example": "R1(config)# line vty 0 4\nR1(config-line)# transport input ssh",
+              "example_note": "デフォルトでは機種により Telnet が許可されているため、ssh のみを指定することで通信経路上のパスワード盗聴リスクを排除できます。",
+              "tags": ["SSH", "VTY", "ライン設定", "セキュリティ"]
+            },
+            {
+              "command": "ip ssh version 2",
+              "syntax": "ip ssh version 2",
+              "mode": "Global Config",
+              "prompt": "Router(config)#",
+              "description": "脆弱性が指摘されているSSHv1との後方互換モードを無効にし、より強固なSSHバージョン2での接続のみを許可します。",
+              "parameters": [
+                {
+                  "name": "2",
+                  "desc": "使用するSSHプロトコルバージョン（1 または 2）。セキュリティ確保のため「2」を指定します。"
+                }
+              ],
+              "example": "R1(config)# ip ssh version 2",
+              "example_note": "未設定時は SSHv1.99（v1/v2両対応）になる場合がありますが、このコマンドによりSSHv2専用になり安全性が向上します（768ビット以上のRSA鍵が必要）。",
+              "tags": ["SSH", "SSHv2", "セキュリティ"]
+            },
+            {
+              "command": "username <name> secret <pass>",
+              "syntax": "username <name> secret <password>",
+              "mode": "Global Config",
+              "prompt": "Router(config)#",
+              "description": "SSH接続などで個人ごとのID・パスワード認証（ローカル認証）を行うためのユーザーアカウントを機器内のローカルデータベースに登録します。",
+              "parameters": [
+                {
+                  "name": "<name>",
+                  "desc": "作成するログイン用ユーザー名（例: netadmin）。"
+                },
+                {
+                  "name": "secret <password>",
+                  "desc": "ユーザーに設定するパスワード。password ではなく secret を使うことで自動的にハッシュ暗号化されて保存されます。"
+                }
+              ],
+              "example": "R1(config)# username netadmin secret CiscoLab2026!",
+              "example_note": "ユーザー「netadmin」が作成されます。SSHクライアントから接続する際は「ssh -l netadmin <ルータIP>」のようにユーザー名を指定します。",
+              "tags": ["ユーザー認証", "ローカルDB", "SSH", "セキュリティ"]
+            },
+            {
+              "command": "login local",
+              "syntax": "login local",
+              "mode": "Line Config",
+              "prompt": "Router(config-line)#",
+              "description": "VTY（またはConsole）ラインでのログイン認証方式を「共通パスワード（password + login）」から「ローカルデータベース（username + secret）によるユーザー別認証」に切り替えます。",
+              "parameters": [],
+              "example": "R1(config)# line vty 0 4\nR1(config-line)# login local\nR1(config-line)# transport input ssh",
+              "example_note": "SSH接続にはユーザー名が必須のため、SSHを有効化する際はVTYラインで必ず login ではなく「login local」を設定します。",
+              "tags": ["SSH", "ローカル認証", "ライン設定"]
+            }
+          ]
+        }
+      ]
+    },
+    "srwe": {
+      "code": "SRWE",
+      "name": "Switching, Routing, and Wireless Essentials",
+      "description": "VLAN、VLAN間ルーティング、STP、EtherChannel、DHCPv4/v6、FHRP(HSRP)、LAN・スイッチセキュリティ、IPスタティックルーティングを学ぶコースです。",
+      "modules": [
+        {
+          "module": 1,
+          "title": "Basic Device Configuration",
+          "title_ja": "デバイスの基本設定",
+          "summary": "スイッチの管理用SVI・デフォルトゲートウェイ設定、物理ポートのデュプレックス・速度・MDIX設定、ハードウェア・IOS情報確認を行います。",
+          "commands": [
+            {
+              "command": "interface vlan 1",
+              "syntax": "interface vlan <vlan-id>",
+              "mode": "Global Config",
+              "prompt": "Switch(config)#",
+              "description": "レイヤ2スイッチをTelnetやSSHでリモート管理するための仮想インターフェース（SVI: Switch Virtual Interface）の設定モードへ移行します。",
+              "parameters": [
+                {
+                  "name": "<vlan-id>",
+                  "desc": "管理用SVIとして使用するVLAN番号（初期設定では「1」だが、セキュリティ上は管理用VLAN 99等に変更することも多い）。"
+                }
+              ],
+              "example": "S1(config)# interface vlan 1\nS1(config-if)# ip address 192.168.1.2 255.255.255.0\nS1(config-if)# no shutdown",
+              "example_note": "VLAN 1 に管理IPアドレス「192.168.1.2/24」を割り当てて有効化（no shutdown）します。SVIは初期状態でシャットダウンしているため no shutdown が必須です。",
+              "tags": ["SVI", "VLAN", "管理IP", "スイッチ"]
+            },
+            {
+              "command": "ip default-gateway",
+              "syntax": "ip default-gateway <ip-address>",
+              "mode": "Global Config",
+              "prompt": "Switch(config)#",
+              "description": "レイヤ2スイッチ自身が異なるネットワーク（別サブネット）の管理PCとSSH/Telnet/SNMP等で通信できるよう、ルータ側のゲートウェイIPを設定します。",
+              "parameters": [
+                {
+                  "name": "<ip-address>",
+                  "desc": "管理用SVIと同じサブネットに属するデフォルトゲートウェイ（ルータまたはL3スイッチのポート）のIPv4アドレス。"
+                }
+              ],
+              "example": "S1(config)# ip default-gateway 192.168.1.1",
+              "example_note": "この設定がないと、スイッチと同じ192.168.1.0/24内からは管理接続できても、別サブネットからの接続に対して返答パケットを返せなくなります。",
+              "tags": ["ゲートウェイ", "スイッチ管理", "IPv4"]
+            },
+            {
+              "command": "duplex",
+              "syntax": "duplex {auto | full | half}",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if)#",
+              "description": "スイッチポートの送受信方式（全二重 / 半二重 / 自動ネゴシエーション）を設定します。",
+              "parameters": [
+                {
+                  "name": "auto",
+                  "desc": "対向機器と自動交渉（オートネゴシエーション）して決定します（推奨デフォルト）。"
+                },
+                {
+                  "name": "full",
+                  "desc": "送信と受信を同時に行える全二重（Full-Duplex）に固定します（スイッチ間や現代のPC接続では通常こちら）。"
+                },
+                {
+                  "name": "half",
+                  "desc": "送信と受信を交互に行う半二重（Half-Duplex）に固定します（旧式ハブ等との接続時のみ使用）。"
+                }
+              ],
+              "example": "S1(config)# interface f0/1\nS1(config-if)# duplex full",
+              "example_note": "片方を full 固定、もう片方を auto にすると「デュプレックス不一致」が起きて大量のコリジョンや通信遅延の原因になるため、両端の設定を揃えます。",
+              "tags": ["インターフェース", "デュプレックス", "物理層"]
+            },
+            {
+              "command": "speed",
+              "syntax": "speed {10 | 100 | 1000 | auto}",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if)#",
+              "description": "スイッチポートの伝送速度（Mbps単位）を指定します。",
+              "parameters": [
+                {
+                  "name": "10 | 100 | 1000",
+                  "desc": "それぞれ 10Mbps / 100Mbps（FastEthernet上限） / 1000Mbps（GigabitEthernet上限）に速度を固定します。"
+                },
+                {
+                  "name": "auto",
+                  "desc": "対向機器と自動交渉して対応する最大速度に合わせます（推奨デフォルト）。"
+                }
+              ],
+              "example": "S1(config)# interface f0/1\nS1(config-if)# speed 100",
+              "example_note": "FastEthernet ポートを 100Mbps に固定します。1000BASE-T（ギガビット）では規格上オートネゴシエーションが必須のため auto のまま運用するのが一般的です。",
+              "tags": ["インターフェース", "速度設定", "物理層"]
+            },
+            {
+              "command": "mdix auto",
+              "syntax": "mdix auto",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if)#",
+              "description": "ストレートケーブルとクロスケーブルの配線違いをポート側で自動補正する「Auto-MDIX」機能を有効にします。",
+              "parameters": [],
+              "example": "S1(config)# interface g0/1\nS1(config-if)# speed auto\nS1(config-if)# duplex auto\nS1(config-if)# mdix auto",
+              "example_note": "Auto-MDIXを動作させるには speed と duplex の両方が「auto」に設定されている必要があります。これによりスイッチ同士をストレートケーブルで繋いでもリンクアップします。",
+              "tags": ["Auto-MDIX", "ケーブル", "インターフェース"]
+            },
+            {
+              "command": "show controllers",
+              "syntax": "show controllers [<interface-type> <num>]",
+              "mode": "Privileged EXEC",
+              "prompt": "Router#",
+              "description": "ポートを駆動しているハードウェアコントローラチップの状態や、シリアルインターフェースにおけるDCE/DTEケーブルの種別を確認します。",
+              "parameters": [
+                {
+                  "name": "<interface-type> <num>",
+                  "desc": "確認したいポート種別と番号（例: serial 0/1/0）。省略すると全コントローラ情報が出力されます。"
+                }
+              ],
+              "example": "R1# show controllers serial 0/1/0\nInterface Serial0/1/0\nHardware is PowerQUICC MPC860\nDCE V.35, clock rate 128000",
+              "example_note": "「DCE V.35」と表示されていれば、こちら側のルータに DCE ケーブルが接続されているため、clock rate コマンドの設定が必要側であることが判別できます。",
+              "tags": ["show", "ハードウェア", "シリアル", "トラブルシューティング"]
+            },
+            {
+              "command": "show version",
+              "syntax": "show version",
+              "mode": "Privileged EXEC",
+              "prompt": "Switch#",
+              "description": "稼働中のIOSソフトウェアのバージョン、システム起動からの連続稼働時間、搭載メモリ容量、モデル名、コンフィギュレーションレジスタ値などを表示します。",
+              "parameters": [],
+              "example": "S1# show version\nCisco IOS Software, C2960 Software (C2960-LANBASEK9-M), Version 15.0(2)SE",
+              "example_note": "パスワードリカバリ時に重要となる「Configuration register（通常は 0x2102）」の確認や、IOSライセンス機能の確認に使います。",
+              "tags": ["show", "IOSバージョン", "ハードウェア確認"]
+            }
+          ]
+        },
+        {
+          "module": 3,
+          "title": "VLANs",
+          "title_ja": "VLAN",
+          "summary": "VLANの作成と命名、アクセスポート・音声VLAN・トランクポートの設定、DTPの無効化、VLANおよびトランクの確認を行います。",
+          "commands": [
+            {
+              "command": "vlan <id>",
+              "syntax": "vlan <vlan-id>",
+              "mode": "Global Config",
+              "prompt": "Switch(config)#",
+              "description": "指定した番号のVLANを新しく作成（既に存在する場合は編集対象として選択）し、VLANコンフィギュレーションモードへ移行します。",
+              "parameters": [
+                {
+                  "name": "<vlan-id>",
+                  "desc": "作成するVLAN番号（1〜4094。通常範囲は 2〜1001、1002〜1005は予約済み、1006〜4094は拡張範囲）。"
+                }
+              ],
+              "example": "S1(config)# vlan 10\nS1(config-vlan)#",
+              "example_note": "VLAN 10 が作成され、プロンプトが「(config-vlan)#」に変わります。続く name コマンドで名前を設定したあと exit すると vlan.dat データベースへ反映されます。",
+              "tags": ["VLAN", "作成", "スイッチ"]
+            },
+            {
+              "command": "name <vlan-name>",
+              "syntax": "name <vlan-name>",
+              "mode": "VLAN Config",
+              "prompt": "Switch(config-vlan)#",
+              "description": "現在編集中のVLANに、用途や部署がわかる名前を付けます。",
+              "parameters": [
+                {
+                  "name": "<vlan-name>",
+                  "desc": "VLANに付ける識別名（最大32文字、空白不可。例: Staff, Sales, Guest）。省略時は VLAN0010 のような自動名になります。"
+                }
+              ],
+              "example": "S1(config)# vlan 10\nS1(config-vlan)# name Staff\nS1(config-vlan)# exit",
+              "example_note": "VLAN 10 の名前が「Staff」になります。show vlan brief で確認した際にどの部署のVLANか一目でわかるようになります。",
+              "tags": ["VLAN", "命名", "VLAN Config"]
+            },
+            {
+              "command": "switchport mode access",
+              "syntax": "switchport mode access",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if)#",
+              "description": "スイッチポートをトランクではなく、PCやプリンタなど1つのVLANに属する端末専用の「静的アクセスポート」に固定します。",
+              "parameters": [],
+              "example": "S1(config)# interface f0/6\nS1(config-if)# switchport mode access",
+              "example_note": "初期状態の「dynamic auto/desirable」からアクセス固定に切り替えることで、外部端末からDTPで勝手にトランク接続される攻撃を防げます。",
+              "tags": ["VLAN", "アクセスポート", "DTP無効化"]
+            },
+            {
+              "command": "switchport access vlan <id>",
+              "syntax": "switchport access vlan <vlan-id>",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if)#",
+              "description": "アクセスポートを指定したVLAN番号に所属させます（デフォルトでは全ポートが VLAN 1 に所属）。",
+              "parameters": [
+                {
+                  "name": "<vlan-id>",
+                  "desc": "このポートを所属させるVLAN番号（例: 10）。まだ存在しないVLAN番号を指定すると「% Access VLAN does not exist. Creating vlan ...」と表示され自動作成されます。"
+                }
+              ],
+              "example": "S1(config-if)# switchport mode access\nS1(config-if)# switchport access vlan 10",
+              "example_note": "Fa0/6 の先に接続されたPCは VLAN 10 の通信に参加し、同じ VLAN 10 内の機器とのみL2通信できるようになります。",
+              "tags": ["VLAN", "アクセスポート", "ポート割り当て"]
+            },
+            {
+              "command": "switchport voice vlan <id>",
+              "syntax": "switchport voice vlan <vlan-id>",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if)#",
+              "description": "IP電話機（その先にPCをデイジーチェーン接続する場合を含む）を繋ぐポートに、音声専用のVLANを設定します。",
+              "parameters": [
+                {
+                  "name": "<vlan-id>",
+                  "desc": "IP電話機の音声トラフィックに割り当てるVLAN番号（例: 150）。データ用アクセスVLANとは別の番号を指定します。"
+                }
+              ],
+              "example": "S1(config-if)# switchport mode access\nS1(config-if)# switchport access vlan 20\nS1(config-if)# switchport voice vlan 150",
+              "example_note": "PCのデータ通信はタグなしで VLAN 20 へ、IP電話の音声通信は 802.1Q タグ付きで優先制御されながら VLAN 150 へ分離されて流れます。",
+              "tags": ["VLAN", "音声VLAN", "IP電話", "QoS"]
+            },
+            {
+              "command": "switchport mode trunk",
+              "syntax": "switchport mode trunk",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if)#",
+              "description": "スイッチ同士やルータ（Router-on-a-Stick）を接続するポートを、複数VLANのフレームにIEEE 802.1Qタグを付けて同時に流せる「静的トランクポート」に固定します。",
+              "parameters": [],
+              "example": "S1(config)# interface g0/1\nS1(config-if)# switchport mode trunk",
+              "example_note": "2960等のL2専用スイッチではデフォルトで 802.1Q が選ばれます。L3スイッチ（3560等）では先に「switchport trunk encapsulation dot1q」の入力が必要です。",
+              "tags": ["VLAN", "トランク", "802.1Q"]
+            },
+            {
+              "command": "switchport trunk native vlan <id>",
+              "syntax": "switchport trunk native vlan <vlan-id>",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if)#",
+              "description": "トランクポートを通過する際に802.1Qタグを付けずに流す「ネイティブVLAN」を、デフォルトの VLAN 1 から別のVLANに変更します。",
+              "parameters": [
+                {
+                  "name": "<vlan-id>",
+                  "desc": "ネイティブVLANとして使用する未使用のVLAN番号（例: 99）。トランクの両端スイッチで必ず同じ番号に揃える必要があります。"
+                }
+              ],
+              "example": "S1(config-if)# switchport trunk native vlan 99",
+              "example_note": "ネイティブVLANが両端で食い違うと「%CDP-4-NATIVE_VLAN_MISMATCH」警告が出てVLAN間の通信漏れやループが起きるため、対向スイッチも同じ 99 に合わせます。",
+              "tags": ["VLAN", "トランク", "ネイティブVLAN", "セキュリティ"]
+            },
+            {
+              "command": "switchport trunk allowed vlan",
+              "syntax": "switchport trunk allowed vlan {<vlan-list> | add <list> | remove <list> | all | none}",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if)#",
+              "description": "トランクポートを通過することを許可するVLANを指定・制限します（初期状態ではすべてのVLAN「1-4094」が通過可能）。",
+              "parameters": [
+                {
+                  "name": "<vlan-list>",
+                  "desc": "許可するVLAN番号のカンマ区切りまたはハイフン指定（例: 10,20,99 や 10-30）。これ単体で打つと既存リストが上書きされます。"
+                },
+                {
+                  "name": "add | remove <list>",
+                  "desc": "既存の許可VLANリストを維持したまま、指定VLANを追加（add）または除外（remove）します。"
+                },
+                {
+                  "name": "all | none",
+                  "desc": "all は全VLAN許可（初期状態へ戻す）、none はすべてのVLAN通過を拒否します。"
+                }
+              ],
+              "example": "S1(config-if)# switchport trunk allowed vlan 10,20,99",
+              "example_note": "VLAN 10, 20, 99 のフレームだけがこのトランクを通過でき、それ以外の不要なブロードキャストトラフィックは遮断されます。",
+              "tags": ["VLAN", "トランク", "フィルタリング"]
+            },
+            {
+              "command": "switchport nonegotiate",
+              "syntax": "switchport nonegotiate",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if)#",
+              "description": "DTP（Dynamic Trunking Protocol）による自動トランク交渉フレームの送信を完全に停止します。",
+              "parameters": [],
+              "example": "S1(config-if)# switchport mode trunk\nS1(config-if)# switchport nonegotiate",
+              "example_note": "先に switchport mode trunk（または access）で静的モードへ固定してから実行します。セキュリティ強化のためトランク設定時は必ず併用が推奨されます。",
+              "tags": ["DTP", "トランク", "セキュリティ"]
+            },
+            {
+              "command": "show vlan brief",
+              "syntax": "show vlan brief",
+              "mode": "Privileged EXEC",
+              "prompt": "Switch#",
+              "description": "スイッチに登録されているVLAN番号、VLAN名、状態（active）、および各VLANに所属しているアクセスポートの一覧を表示します。",
+              "parameters": [],
+              "example": "S1# show vlan brief\nVLAN Name                             Status    Ports\n---- -------------------------------- --------- -------------------------------\n1    default                          active    Fa0/1, Fa0/2\n10   Staff                            active    Fa0/6",
+              "example_note": "なお、トランクポートに設定されたポート（例: Gi0/1）はこの一覧の Ports 列には表示されなくなるため、トランク確認には show interfaces trunk を使います。",
+              "tags": ["VLAN", "show", "確認"]
+            },
+            {
+              "command": "show interfaces trunk",
+              "syntax": "show interfaces trunk",
+              "mode": "Privileged EXEC",
+              "prompt": "Switch#",
+              "description": "現在トランクとして稼働しているポート、Mode（on/desirable等）、カプセル化（802.1q）、Status（trunking）、Native VLAN、許可VLANリストを表示します。",
+              "parameters": [],
+              "example": "S1# show interfaces trunk\nPort        Mode             Encapsulation  Status        Native vlan\nGi0/1       on               802.1q         trunking      99",
+              "example_note": "トランクが成立していない場合（対向がaccessなど）は何も表示されません。Mode が「on」なら静的トランク、「n-802.1q」ならDTP交渉結果です。",
+              "tags": ["トランク", "show", "確認"]
+            },
+            {
+              "command": "show interfaces switchport",
+              "syntax": "show interfaces [<intf>] switchport",
+              "mode": "Privileged EXEC",
+              "prompt": "Switch#",
+              "description": "ポートのSwitchport有効状態、管理モード（Administrative Mode）、実際の動作モード（Operational Mode）、DTPネゴシエーション状態、アクセス/音声/ネイティブVLANの詳細を表示します。",
+              "parameters": [
+                {
+                  "name": "<intf>",
+                  "desc": "省略時は全ポートを表示。特定ポートのみ調べる場合は「f0/6」や「g0/1」を指定します。"
+                }
+              ],
+              "example": "S1# show interfaces f0/6 switchport\nName: Fa0/6\nSwitchport: Enabled\nAdministrative Mode: static access",
+              "example_note": "Administrative Mode（設定上のモード）と Operational Mode（実際の動作）が食い違っているかなど、トランク/アクセス不整合の原因究明に非常に有効です。",
+              "tags": ["スイッチポート", "VLAN", "show", "トラブルシューティング"]
+            }
+          ]
+        },
+        {
+          "module": 4,
+          "title": "Inter-VLAN Routing",
+          "title_ja": "VLAN間ルーティング",
+          "summary": "Router-on-a-Stick（サブインターフェース＋802.1Qカプセル化）およびレイヤ3スイッチ（SVI・ルーテッドポート）によるVLAN間ルーティングを設定します。",
+          "commands": [
+            {
+              "command": "interface g0/0/1.<subif>",
+              "syntax": "interface <intf>.<subinterface-id>",
+              "mode": "Global Config",
+              "prompt": "Router(config)#",
+              "description": "1本の物理ケーブル（トランク接続）上で複数VLANのゲートウェイを同時に処理するため、物理インターフェース上に論理的な「サブインターフェース」を作成します。",
+              "parameters": [
+                {
+                  "name": "<intf>",
+                  "desc": "スイッチのトランクポートに接続されているルータ側の物理インターフェース名（例: g0/0/1）。"
+                },
+                {
+                  "name": "<subinterface-id>",
+                  "desc": "サブインターフェース番号（1〜4294967295）。任意ですが、管理を分かりやすくするため対象となるVLAN番号と一致させるのが通例です（例: .10）。"
+                }
+              ],
+              "example": "R1(config)# interface g0/0/1.10\nR1(config-subif)#",
+              "example_note": "プロンプトが「(config-subif)#」に変わります。サブインターフェースには個別の no shutdown は不要ですが、親の物理インターフェース（g0/0/1）側で必ず no shutdown を実行しておく必要があります。",
+              "tags": ["VLAN間ルーティング", "サブインターフェース", "Router-on-a-Stick"]
+            },
+            {
+              "command": "encapsulation dot1Q <vlan-id> [native]",
+              "syntax": "encapsulation dot1Q <vlan-id> [native]",
+              "mode": "Interface Config",
+              "prompt": "Router(config-subif)#",
+              "description": "作成したサブインターフェースに、どのVLANのIEEE 802.1Qタグ付きフレームを処理させるかを紐付けます（ip address を設定する前に必ず実行します）。",
+              "parameters": [
+                {
+                  "name": "<vlan-id>",
+                  "desc": "このサブインターフェースで受け持つVLAN番号（1〜4094）。"
+                },
+                {
+                  "name": "native",
+                  "desc": "省略可能。タグなしフレーム（ネイティブVLAN）を受信するサブインターフェースに指定します（例: encapsulation dot1Q 99 native）。"
+                }
+              ],
+              "example": "R1(config)# interface g0/0/1.10\nR1(config-subif)# encapsulation dot1Q 10\nR1(config-subif)# ip address 192.168.10.1 255.255.255.0",
+              "example_note": "先に encapsulation dot1Q 10 を設定しないと ip address がエラーになります。これにより g0/0/1.10 が VLAN 10 のデフォルトゲートウェイとして機能します。",
+              "tags": ["802.1Q", "サブインターフェース", "VLAN間ルーティング"]
+            },
+            {
+              "command": "ip routing",
+              "syntax": "ip routing",
+              "mode": "Global Config",
+              "prompt": "MLS(config)#",
+              "description": "レイヤ3スイッチ（マルチレイヤスイッチ：Catalyst 3560/3650等）でIPv4ルーティングエンジンを有効化し、異なるVLAN（SVI）間やルーテッドポート間での高速L3転送を可能にします。",
+              "parameters": [],
+              "example": "MLS(config)# ip routing",
+              "example_note": "L3スイッチは初期状態で ip routing が無効な場合があるため、各SVI（interface vlan 10 等）にIPを設定した上で必ずこのコマンドを実行します。",
+              "tags": ["L3スイッチ", "VLAN間ルーティング", "ルーティング"]
+            },
+            {
+              "command": "switchport / no switchport",
+              "syntax": "[no] switchport",
+              "mode": "Interface Config",
+              "prompt": "MLS(config-if)#",
+              "description": "L3スイッチの物理ポートを、通常のレイヤ2スイッチポートとして使うか、ルータのポートのように直接IPアドレスを持てる「レイヤ3ルーテッドポート」に切り替えるかを指定します。",
+              "parameters": [
+                {
+                  "name": "no switchport",
+                  "desc": "ポートをL3ルーテッドポートへ変換し、直接 ip address を設定できるようにします（上流ルータ等とのポイントツーポイント接続向け）。"
+                },
+                {
+                  "name": "switchport",
+                  "desc": "L3ルーテッドポートを元のL2スイッチポート（アクセス/トランク動作）へ戻します。"
+                }
+              ],
+              "example": "MLS(config)# interface g0/1\nMLS(config-if)# no switchport\nMLS(config-if)# ip address 10.0.0.1 255.255.255.252\nMLS(config-if)# no shutdown",
+              "example_note": "g0/1 がVLANに属さない純粋なL3ポートとなり、10.0.0.1/30 のIPアドレスで対向ルータと直接IP通信・ルーティングできるようになります。",
+              "tags": ["L3スイッチ", "ルーテッドポート", "インターフェース"]
+            }
+          ]
+        },
+        {
+          "module": 5,
+          "title": "STP Concepts",
+          "title_ja": "STPの概念",
+          "summary": "スパニングツリープロトコル（Rapid PVST+）のモード選択、ルートブリッジ制御、PortFast・BPDUガード、および状態確認コマンドを学びます。",
+          "commands": [
+            {
+              "command": "spanning-tree mode rapid-pvst",
+              "syntax": "spanning-tree mode rapid-pvst",
+              "mode": "Global Config",
+              "prompt": "Switch(config)#",
+              "description": "障害発生時の経路切り替えに30〜50秒かかる従来型PVST+（802.1Dベース）から、数秒以内に収束する高速なRapid PVST+（802.1wベース）へSTPモードを変更します。",
+              "parameters": [],
+              "example": "S1(config)# spanning-tree mode rapid-pvst",
+              "example_note": "すべてのスイッチで rapid-pvst を設定すると、ポート役割の交渉が高速化されます（従来のPVST+スイッチと混在するとそのリンクのみ従来速度にフォールバックします）。",
+              "tags": ["STP", "Rapid PVST+", "L2ループ防止"]
+            },
+            {
+              "command": "spanning-tree vlan <id> root primary",
+              "syntax": "spanning-tree vlan <vlan-id> root {primary | secondary}",
+              "mode": "Global Config",
+              "prompt": "Switch(config)#",
+              "description": "現在のネットワーク上の既存ルートブリッジより小さいプライオリティ値を自動計算して設定し、このスイッチをプライマリ（または予備のセカンダリ）ルートブリッジにします。",
+              "parameters": [
+                {
+                  "name": "<vlan-id>",
+                  "desc": "ルートブリッジを指定する対象のVLAN番号（カンマやハイフンで複数指定も可、例: 10 または 10,20）。"
+                },
+                {
+                  "name": "primary | secondary",
+                  "desc": "primary は現在のルートより小さい値（通常24576など）へ自動設定し主ルートに、secondary は 28672 へ設定し障害時の第2候補にします。"
+                }
+              ],
+              "example": "S1(config)# spanning-tree vlan 10 root primary",
+              "example_note": "もし現在すべてのスイッチがデフォルト値（32768）ならプライオリティを「24576」へ変更し、S1が確実に VLAN 10 のルートブリッジになります（実行結果は running-config 上では数値の priority として記録されます）。",
+              "tags": ["STP", "ルートブリッジ", "VLAN"]
+            },
+            {
+              "command": "spanning-tree vlan <id> priority",
+              "syntax": "spanning-tree vlan <vlan-id> priority <value>",
+              "mode": "Global Config",
+              "prompt": "Switch(config)#",
+              "description": "指定VLANのSTPブリッジプライオリティを数値で直接指定します。ルートブリッジ選出では「値が小さいほど優先」されます。",
+              "parameters": [
+                {
+                  "name": "<vlan-id>",
+                  "desc": "プライオリティを変更するVLAN番号。"
+                },
+                {
+                  "name": "<value>",
+                  "desc": "0〜61440 の範囲で「4096の倍数」（0, 4096, 8192, ..., 32768, ..., 61440）を指定します。デフォルトは 32768 です。"
+                }
+              ],
+              "example": "S1(config)# spanning-tree vlan 10 priority 4096",
+              "example_note": "4096 を指定すると（他のスイッチがデフォルト32768や24576のとき）、S1が確実に最小プライオリティとなりルートブリッジに選ばれます。",
+              "tags": ["STP", "プライオリティ", "ルートブリッジ"]
+            },
+            {
+              "command": "spanning-tree portfast",
+              "syntax": "spanning-tree portfast",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if)#",
+              "description": "PCやサーバーなどループの原因にならない端末接続用アクセスポートで、STPの30秒間の状態遷移（Listening/Learning）をスキップし、接続直後から即座に通信可能（Forwarding）にします。",
+              "parameters": [],
+              "example": "S1(config)# interface f0/6\nS1(config-if)# switchport mode access\nS1(config-if)# spanning-tree portfast",
+              "example_note": "PC起動時のDHCPアドレス取得タイムアウト等を防げます。ただし、スイッチ同士を繋ぐトランクポートに設定すると一時的なL2ループが発生するため絶対にエンドデバイス側ポートにのみ使用します。",
+              "tags": ["STP", "PortFast", "アクセスポート"]
+            },
+            {
+              "command": "spanning-tree bpduguard enable",
+              "syntax": "spanning-tree bpduguard enable",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if)#",
+              "description": "PortFastを有効にしたアクセスポートに誤って（または悪意で）別のスイッチが接続されBPDUフレームを受信した際、即座にそのポートをシャットダウン（err-disabled）してSTPループを防ぎます。",
+              "parameters": [],
+              "example": "S1(config-if)# spanning-tree portfast\nS1(config-if)# spanning-tree bpduguard enable",
+              "example_note": "BPDUを受信して err-disabled で停止したポートを復旧させるには、不正スイッチを外した後に「shutdown」してから「no shutdown」を実行します。",
+              "tags": ["STP", "BPDUガード", "セキュリティ"]
+            },
+            {
+              "command": "show spanning-tree",
+              "syntax": "show spanning-tree [vlan <vlan-id>]",
+              "mode": "Privileged EXEC",
+              "prompt": "Switch#",
+              "description": "VLANごとのSTP動作モード、ルートブリッジのID（Root ID）、自スイッチのID（Bridge ID）、各ポートの役割（Root/Desg/Altn）と状態（FWD/BLK）を確認します。",
+              "parameters": [
+                {
+                  "name": "vlan <vlan-id>",
+                  "desc": "省略時は全VLANを順番に表示。特定のVLANだけ見たい場合に指定します（例: vlan 10）。"
+                }
+              ],
+              "example": "S1# show spanning-tree vlan 10\nVLAN0010\n  Spanning tree enabled protocol rstp\n  Root ID    Priority    4106",
+              "example_note": "Root ID欄に「This bridge is the root」と出ていれば自スイッチがルートブリッジです。なお、Priority 4106 は設定値4096に拡張システムID（VLAN 10）を足した値です。",
+              "tags": ["STP", "show", "確認"]
+            }
+          ]
+        },
+        {
+          "module": 6,
+          "title": "EtherChannel",
+          "title_ja": "EtherChannel",
+          "summary": "複数物理リンクを1本の論理リンクに束ねるEtherChannel（LACP / PAgP / 静的On）の設定と状態確認を行います。",
+          "commands": [
+            {
+              "command": "interface range",
+              "syntax": "interface range <type> <slot>/<start-port> - <end-port>",
+              "mode": "Global Config",
+              "prompt": "Switch(config)#",
+              "description": "連続したポート範囲やカンマ区切りの複数ポートをまとめて選択し、同じ設定コマンドを全ポートへ同時に一括適用します。",
+              "parameters": [
+                {
+                  "name": "<type> <slot>/<start-port> - <end-port>",
+                  "desc": "対象ポートの範囲指定（例: f0/1 - 2、または f0/1 - 5 , g0/1 - 2 のようにカンマで複数範囲を結合することも可能）。ハイフンの前後にスペースを入れるのが無難です。"
+                }
+              ],
+              "example": "S1(config)# interface range f0/1 - 2\nS1(config-if-range)#",
+              "example_note": "プロンプトが「(config-if-range)#」になり、この後に入力した channel-group や switchport 等の設定が Fa0/1 と Fa0/2 の両方に同時設定されます。",
+              "tags": ["EtherChannel", "一括設定", "インターフェース"]
+            },
+            {
+              "command": "channel-group <num> mode active|passive|on",
+              "syntax": "channel-group <group-num> mode {active | passive | desirable | auto | on}",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if-range)#",
+              "description": "複数の物理ポートを1つの論理EtherChannelグループへ束ね、リンク集約プロトコル（LACP / PAgP / 静的On）の動作モードを指定します。",
+              "parameters": [
+                {
+                  "name": "<group-num>",
+                  "desc": "作成するPort-Channel番号（1〜6 や 1〜48 等、機種依存。対向スイッチと番号が一致している必要はありませんが揃えると管理しやすいです）。"
+                },
+                {
+                  "name": "active | passive",
+                  "desc": "IEEE標準LACPを使用。active は積極的にLACP交渉を開始、passive は相手からのLACP要求を待機します（active同士 または active-passive で成立）。"
+                },
+                {
+                  "name": "desirable | auto",
+                  "desc": "Cisco独自PAgPを使用。desirable が積極交渉、auto が待機です。"
+                },
+                {
+                  "name": "on",
+                  "desc": "交渉プロトコル（LACP/PAgP）を使わず強制的にEtherChannelを組みます（対向も必ず on にする必要あり）。"
+                }
+              ],
+              "example": "S1(config)# interface range f0/1 - 2\nS1(config-if-range)# channel-group 1 mode active\nCreating a port-channel interface Port-channel 1",
+              "example_note": "Fa0/1 と Fa0/2 が LACP（active）で Port-channel 1 に束ねられます。なお、束ねるすべての物理ポートは速度・デュプレックス・トランク/アクセス・許可VLAN設定を完全に一致させる必要があります。",
+              "tags": ["EtherChannel", "LACP", "リンク集約"]
+            },
+            {
+              "command": "interface port-channel <num>",
+              "syntax": "interface port-channel <number>",
+              "mode": "Global Config",
+              "prompt": "Switch(config)#",
+              "description": "channel-group で作成した論理インターフェース「Port-channel」の設定モードへ移行し、トランク化や許可VLANなどの設定を束ねたリンク全体へ適用します。",
+              "parameters": [
+                {
+                  "name": "<number>",
+                  "desc": "channel-group で指定したものと同じグループ番号（例: 1）。"
+                }
+              ],
+              "example": "S1(config)# interface port-channel 1\nS1(config-if)# switchport mode trunk",
+              "example_note": "Port-channel 1 に対して switchport mode trunk を設定すると、メンバーである物理ポート側にも論理設定が反映され、STPからも1本の高速リンクとして扱われます。",
+              "tags": ["EtherChannel", "Port-Channel", "トランク"]
+            },
+            {
+              "command": "show etherchannel summary",
+              "syntax": "show etherchannel summary",
+              "mode": "Privileged EXEC",
+              "prompt": "Switch#",
+              "description": "EtherChannelの稼働状態、使用プロトコル（LACP/PAgP/-）、所属する各物理ポートのバンドル状態を一覧表示します。",
+              "parameters": [],
+              "example": "S1# show etherchannel summary\nGroup  Port-channel  Protocol    Ports\n------+-------------+-----------+-----------------------------------------------\n1      Po1(SU)         LACP      Fa0/1(P)    Fa0/2(P)",
+              "example_note": "「Po1(SU)」の S はレイヤ2、U は使用中（稼働中）を意味し、各ポートの「(P)」は正常にPort-channelへ束ねられていることを表します。「(SD)」や「(I)」(standalone) なら設定不一致等を疑います。",
+              "tags": ["EtherChannel", "show", "トラブルシューティング"]
+            },
+            {
+              "command": "show interfaces port-channel",
+              "syntax": "show interfaces port-channel <number>",
+              "mode": "Privileged EXEC",
+              "prompt": "Switch#",
+              "description": "論理Port-Channelインターフェースの合計帯域幅（BW）やリンク状態、負荷分散後の合計トラフィック統計を確認します。",
+              "parameters": [
+                {
+                  "name": "<number>",
+                  "desc": "確認したいPort-Channel番号（例: 1）。"
+                }
+              ],
+              "example": "S1# show interfaces port-channel 1\nPort-channel1 is up, line protocol is up (connected)\n  BW 200000 Kbit/sec, DLY 100 usec",
+              "example_note": "100MbpsのFaポート2本を束ねた場合、BW欄が合計の「200000 Kbit/sec（200Mbps）」になっていることが確認できます。",
+              "tags": ["EtherChannel", "show", "統計情報"]
+            }
+          ]
+        },
+        {
+          "module": 7,
+          "title": "DHCPv4",
+          "title_ja": "DHCPv4",
+          "summary": "CiscoルータをDHCPv4サーバー・リレーエージェント・DHCPクライアントとして設定し、リース状況を確認します。",
+          "commands": [
+            {
+              "command": "ip dhcp excluded-address",
+              "syntax": "ip dhcp excluded-address <low-address> [<high-address>]",
+              "mode": "Global Config",
+              "prompt": "Router(config)#",
+              "description": "DHCPプールからクライアントへ自動配布しない（予約・除外する）静的IPv4アドレスを指定します。ルータ自身のIPやサーバー・プリンタ用IPが重複配布されるのを防ぎます。",
+              "parameters": [
+                {
+                  "name": "<low-address>",
+                  "desc": "除外するIPアドレス範囲の開始アドレス（1つだけ除外する場合はこのIPのみ指定）。"
+                },
+                {
+                  "name": "<high-address>",
+                  "desc": "省略可能。範囲でまとめて除外する場合の終了IPアドレス。"
+                }
+              ],
+              "example": "R1(config)# ip dhcp excluded-address 192.168.10.1 192.168.10.9",
+              "example_note": "192.168.10.1 から 192.168.10.9 までの9個のアドレスはDHCPから貸し出されなくなり、クライアントには 192.168.10.10 以降が割り当てられます（プール作成の前に設定するのが定番です）。",
+              "tags": ["DHCPv4", "除外アドレス", "IPv4"]
+            },
+            {
+              "command": "ip dhcp pool <name>",
+              "syntax": "ip dhcp pool <pool-name>",
+              "mode": "Global Config",
+              "prompt": "Router(config)#",
+              "description": "クライアントへ配布するIP設定一式をまとめるDHCPv4プールを作成（または既存プールを選択）し、DHCPプール設定モードへ移動します。",
+              "parameters": [
+                {
+                  "name": "<pool-name>",
+                  "desc": "管理用の任意のプール名（大文字・小文字が区別されます。例: LAN_POOL, VLAN10-POOL）。"
+                }
+              ],
+              "example": "R1(config)# ip dhcp pool LAN_POOL\nR1(dhcp-config)#",
+              "example_note": "プロンプトが「(dhcp-config)#」に変わり、このプールに所属する network、default-router、dns-server などを設定できるようになります。",
+              "tags": ["DHCPv4", "プール作成", "モード移行"]
+            },
+            {
+              "command": "network <net> <mask>",
+              "syntax": "network <network-number> <subnet-mask>",
+              "mode": "DHCP Config",
+              "prompt": "Router(dhcp-config)#",
+              "description": "DHCPプールから割り当てるIPv4アドレスの範囲（ネットワークアドレスとサブネットマスク）を定義します。",
+              "parameters": [
+                {
+                  "name": "<network-number>",
+                  "desc": "払い出し対象となるサブネットのネットワークアドレス（例: 192.168.10.0）。"
+                },
+                {
+                  "name": "<subnet-mask>",
+                  "desc": "そのサブネットのサブネットマスク（例: 255.255.255.0、または /24 のようにプレフィックス表記できるIOSもあります）。"
+                }
+              ],
+              "example": "R1(dhcp-config)# network 192.168.10.0 255.255.255.0",
+              "example_note": "192.168.10.1〜192.168.10.254（除外アドレスを除く）の範囲から空きIPがクライアントへ配布されます。",
+              "tags": ["DHCPv4", "ネットワーク範囲", "DHCP Config"]
+            },
+            {
+              "command": "default-router",
+              "syntax": "default-router <address> [<address2>...]",
+              "mode": "DHCP Config",
+              "prompt": "Router(dhcp-config)#",
+              "description": "DHCPクライアントに自動設定させる「デフォルトゲートウェイ（DHCPオプション3）」のIPv4アドレスを指定します。",
+              "parameters": [
+                {
+                  "name": "<address> [<address2>...]",
+                  "desc": "クライアントのLAN側にあるルータインターフェース（またはHSRP仮想IP）のIPアドレス。スペース区切りで最大8個まで指定できます。"
+                }
+              ],
+              "example": "R1(dhcp-config)# default-router 192.168.10.1",
+              "example_note": "IPアドレスを取得したPCのデフォルトゲートウェイ欄に「192.168.10.1」が自動セットされ、別ネットワークへ通信できるようになります。",
+              "tags": ["DHCPv4", "ゲートウェイ", "DHCP Config"]
+            },
+            {
+              "command": "dns-server",
+              "syntax": "dns-server <address> [<address2>...]",
+              "mode": "DHCP Config",
+              "prompt": "Router(dhcp-config)#",
+              "description": "DHCPクライアントに配布するDNSサーバー（DHCPオプション6）のIPv4アドレスを指定します。",
+              "parameters": [
+                {
+                  "name": "<address> [<address2>...]",
+                  "desc": "名前解決に使うDNSサーバーのIPアドレス（最大8個まで、先頭がプライマリDNS、2番目がセカンダリDNSになります）。"
+                }
+              ],
+              "example": "R1(dhcp-config)# dns-server 192.168.11.5",
+              "example_note": "PCがIP取得と同時に「優先DNSサーバー: 192.168.11.5」を自動設定するため、ドメイン名でのWebアクセス等が可能になります。",
+              "tags": ["DHCPv4", "DNS", "DHCP Config"]
+            },
+            {
+              "command": "domain-name",
+              "syntax": "domain-name <domain>",
+              "mode": "DHCP Config",
+              "prompt": "Router(dhcp-config)#",
+              "description": "DHCPクライアントに配布する接続固有のDNSサフィックス（ドメイン名：DHCPオプション15）を設定します。",
+              "parameters": [
+                {
+                  "name": "<domain>",
+                  "desc": "社内やラボ環境のドメイン名文字列（例: example.local, corp.jp）。"
+                }
+              ],
+              "example": "R1(dhcp-config)# domain-name example.local",
+              "example_note": "クライアントPC上でホスト名のみ（例: server1）で検索した際、自動的に「server1.example.local」として補完・名前解決されるようになります。",
+              "tags": ["DHCPv4", "ドメイン名", "DHCP Config"]
+            },
+            {
+              "command": "ip helper-address",
+              "syntax": "ip helper-address <server-ip-address>",
+              "mode": "Interface Config",
+              "prompt": "Router(config-if)#",
+              "description": "ルータは通常ブロードキャストを通過させないため、別サブネットにあるDHCPサーバーへPCからのDHCP Discoverブロードキャストをユニキャスト変換して中継（DHCPリレー）します。",
+              "parameters": [
+                {
+                  "name": "<server-ip-address>",
+                  "desc": "転送先となる外部DHCPサーバーのIPv4アドレス（例: 192.168.11.6）。クライアントのゲートウェイ側（DHCP要求を受信する側）のインターフェースに設定します。"
+                }
+              ],
+              "example": "R1(config)# interface g0/0/0\nR1(config-if)# ip helper-address 192.168.11.6",
+              "example_note": "g0/0/0 配下のPCが発したDHCPブロードキャストをR1が受け取り、送信先を 192.168.11.6 に書き換えてユニキャスト転送します（TFTPやDNS等、計8種のUDPブロードキャストも標準で転送対象になります）。",
+              "tags": ["DHCPリレー", "ブロードキャスト転送", "DHCPv4"]
+            },
+            {
+              "command": "ip address dhcp",
+              "syntax": "ip address dhcp",
+              "mode": "Interface Config",
+              "prompt": "Router(config-if)#",
+              "description": "ルータ自身のインターフェース（主にISP側のWANポートなど）をDHCPクライアントとして動作させ、上流DHCPサーバーからIPアドレスとデフォルトルートを自動取得します。",
+              "parameters": [],
+              "example": "R1(config)# interface g0/0/1\nR1(config-if)# ip address dhcp\nR1(config-if)# no shutdown",
+              "example_note": "固定IPを手動設定せず、プロバイダや上流ルータから動的にIPv4アドレスを受け取ります。確認は「show ip interface brief」で行います（Method列が DHCP になります）。",
+              "tags": ["DHCPクライアント", "IPv4", "WAN"]
+            },
+            {
+              "command": "show ip dhcp binding",
+              "syntax": "show ip dhcp binding [<ip-address>]",
+              "mode": "Privileged EXEC",
+              "prompt": "Router#",
+              "description": "DHCPサーバーとして稼働中のルータが、現在どの端末（MACアドレス/Client-ID）にどのIPv4アドレスをいつまで貸し出しているか（リース一覧）を表示します。",
+              "parameters": [
+                {
+                  "name": "<ip-address>",
+                  "desc": "省略時は全リース情報を表示。特定のIPの貸出先だけ調べたい場合に指定します。"
+                }
+              ],
+              "example": "R1# show ip dhcp binding\nIP address       Client-ID/              Lease expiration        Type\n                 Hardware address\n192.168.10.10    0100.0c29.6a3b.11       Mar 02 2026 12:00 AM    Automatic",
+              "example_note": "192.168.10.10 が Client-ID「0100.0c29.6a3b.11」（先頭の01はイーサネット種別、後ろがMACアドレス）のPCへ自動貸出中であることが確認できます。",
+              "tags": ["DHCPv4", "show", "リース確認"]
+            },
+            {
+              "command": "show ip dhcp pool",
+              "syntax": "show ip dhcp pool [<pool-name>]",
+              "mode": "Privileged EXEC",
+              "prompt": "Router#",
+              "description": "設定されているDHCPプールの利用統計（総アドレス数、現在リース中の数、除外数、サブネット範囲）を表示します。",
+              "parameters": [
+                {
+                  "name": "<pool-name>",
+                  "desc": "省略時は全プールを表示。特定のプール名を指定するとそのプールのみ表示されます。"
+                }
+              ],
+              "example": "R1# show ip dhcp pool LAN_POOL\nPool LAN_POOL :\n Utilization mark (high/low)    : 100 / 0\n Leased addresses               : 1",
+              "example_note": "Leased addresses の数値を見ることで、プール内のIPアドレスが枯渇しかけていないか、想定どおり貸し出されているかを把握できます。",
+              "tags": ["DHCPv4", "show", "プール確認"]
+            }
+          ]
+        },
+        {
+          "module": 8,
+          "title": "SLAAC and DHCPv6",
+          "title_ja": "SLAACとDHCPv6",
+          "summary": "RAメッセージのO/Mフラグ制御、ステートレス/ステートフルDHCPv6サーバー・リレー・クライアント設定およびリース確認を行います。",
+          "commands": [
+            {
+              "command": "ipv6 nd other-config-flag",
+              "syntax": "ipv6 nd other-config-flag",
+              "mode": "Interface Config",
+              "prompt": "Router(config-if)#",
+              "description": "ルータが送信するRA（ルータ広告）メッセージ内の「Oフラグ（Other Configuration）」を1に設定し、IPv6アドレスはSLAACで自己生成しつつ、DNSサーバー等の追加情報だけDHCPv6から取得する「ステートレスDHCPv6」方式を端末へ指示します。",
+              "parameters": [],
+              "example": "R1(config)# interface g0/0/0\nR1(config-if)# ipv6 nd other-config-flag",
+              "example_note": "O=1・M=0 となり、LAN内のPCはルータのプレフィックスから自分でIPv6アドレスを作りつつ、DNSアドレス等をDHCPv6サーバーへ問い合わせるようになります。",
+              "tags": ["IPv6", "SLAAC", "ステートレスDHCPv6", "Oフラグ"]
+            },
+            {
+              "command": "ipv6 nd managed-config-flag",
+              "syntax": "ipv6 nd managed-config-flag",
+              "mode": "Interface Config",
+              "prompt": "Router(config-if)#",
+              "description": "RAメッセージ内の「Mフラグ（Managed Address Configuration）」を1に設定し、SLAACを使わずIPv6アドレスとDNS情報の両方をDHCPv6サーバーから取得する「ステートフルDHCPv6」方式を端末へ指示します。",
+              "parameters": [],
+              "example": "R1(config)# interface g0/0/0\nR1(config-if)# ipv6 nd managed-config-flag",
+              "example_note": "M=1 に加えて、通常はSLAACによる自動アドレス生成を抑止したい場合は「ipv6 nd prefix <prefix>/64 no-autoconfig」も併用します。",
+              "tags": ["IPv6", "ステートフルDHCPv6", "Mフラグ", "RA"]
+            },
+            {
+              "command": "ipv6 dhcp pool <name>",
+              "syntax": "ipv6 dhcp pool <pool-name>",
+              "mode": "Global Config",
+              "prompt": "Router(config)#",
+              "description": "IPv6用のDHCPプール（ステートレスまたはステートフル）を作成し、DHCPv6プール設定モードへ移行します。",
+              "parameters": [
+                {
+                  "name": "<pool-name>",
+                  "desc": "作成するDHCPv6プールの名前（例: IPV6-STATELESS や IPV6-STATEFUL）。"
+                }
+              ],
+              "example": "R1(config)# ipv6 dhcp pool IPV6-STATEFUL\nR1(config-dhcpv6)#",
+              "example_note": "ステートレスなら dns-server と domain-name のみを、ステートフルならさらに address prefix をこの配下に設定します。",
+              "tags": ["DHCPv6", "プール作成", "IPv6"]
+            },
+            {
+              "command": "address prefix",
+              "syntax": "address prefix <ipv6-prefix>/<length> [lifetime {<valid> <preferred> | infinite}]",
+              "mode": "DHCP Config",
+              "prompt": "Router(config-dhcpv6)#",
+              "description": "ステートフルDHCPv6サーバーとして、クライアントに払い出すIPv6アドレスのプレフィックス範囲と有効期間を指定します。",
+              "parameters": [
+                {
+                  "name": "<ipv6-prefix>/<length>",
+                  "desc": "払い出すIPv6ネットワークプレフィックスと長さ（例: 2001:db8:acad:1::/64）。"
+                },
+                {
+                  "name": "lifetime <valid> <preferred>",
+                  "desc": "省略可能。割り当てアドレスの有効時間（秒）と優先時間（秒）、または無期限（infinite）を指定します。"
+                }
+              ],
+              "example": "R1(config-dhcpv6)# address prefix 2001:db8:acad:1::/64\nR1(config-dhcpv6)# dns-server 2001:db8:acad:1::254",
+              "example_note": "このコマンドを設定したプールはステートフルDHCPv6用になり、2001:db8:acad:1::/64 範囲のアドレスとDNS情報をクライアントへ配布します。",
+              "tags": ["DHCPv6", "プレフィックス", "ステートフル"]
+            },
+            {
+              "command": "ipv6 dhcp server <pool>",
+              "syntax": "ipv6 dhcp server <pool-name>",
+              "mode": "Interface Config",
+              "prompt": "Router(config-if)#",
+              "description": "作成したDHCPv6プールを具体的なLAN側インターフェースに紐付け、そのポート上でDHCPv6サーバーの応答を開始させます。",
+              "parameters": [
+                {
+                  "name": "<pool-name>",
+                  "desc": "ipv6 dhcp pool コマンドで事前に作成したプール名。"
+                }
+              ],
+              "example": "R1(config)# interface g0/0/0\nR1(config-if)# ipv6 dhcp server IPV6-STATEFUL",
+              "example_note": "プールを作成しただけでは動作しないため、クライアントが接続されているインターフェース側で必ずこの紐付けコマンドを実行します。",
+              "tags": ["DHCPv6", "インターフェース", "サーバー有効化"]
+            },
+            {
+              "command": "ipv6 dhcp relay destination",
+              "syntax": "ipv6 dhcp relay destination <ipv6-address> [<exit-interface>]",
+              "mode": "Interface Config",
+              "prompt": "Router(config-if)#",
+              "description": "リンクローカルマルチキャスト（FF02::1:2）で届くクライアントからのDHCPv6要求を、別サブネットにあるDHCPv6サーバーへ転送するリレーエージェントを設定します。",
+              "parameters": [
+                {
+                  "name": "<ipv6-address>",
+                  "desc": "転送先となるDHCPv6サーバーのユニキャストIPv6アドレス（またはマルチキャストアドレス）。"
+                },
+                {
+                  "name": "<exit-interface>",
+                  "desc": "省略可能。転送先アドレスがリンクローカルアドレス等の場合に出力インターフェースを明示します。"
+                }
+              ],
+              "example": "R1(config)# interface g0/0/0\nR1(config-if)# ipv6 dhcp relay destination 2001:db8:acad:2::6",
+              "example_note": "IPv4の ip helper-address に相当し、g0/0/0 で受信したDHCPv6メッセージを 2001:db8:acad:2::6 のサーバーへ中継します。",
+              "tags": ["DHCPv6", "リレーエージェント", "IPv6"]
+            },
+            {
+              "command": "ipv6 address autoconfig",
+              "syntax": "ipv6 address autoconfig",
+              "mode": "Interface Config",
+              "prompt": "Router(config-if)#",
+              "description": "ルータ自身のインターフェースをSLAACクライアントとして動作させ、対向ルータからのRAメッセージをもとにIPv6 GUAとデフォルトルートを自動設定させます。",
+              "parameters": [],
+              "example": "R2(config)# interface g0/0/1\nR2(config-if)# ipv6 address autoconfig\nR2(config-if)# no shutdown",
+              "example_note": "上流ルータから受信したプレフィックス情報と自身のEUI-64インターフェースIDを組み合わせて、手動入力なしでGUAを自動取得します。",
+              "tags": ["IPv6", "SLAAC", "クライアント"]
+            },
+            {
+              "command": "ipv6 address dhcp",
+              "syntax": "ipv6 address dhcp",
+              "mode": "Interface Config",
+              "prompt": "Router(config-if)#",
+              "description": "ルータのインターフェースをステートフルDHCPv6クライアントとして動作させ、DHCPv6サーバーからIPv6アドレスを自動取得します。",
+              "parameters": [],
+              "example": "R2(config)# interface g0/0/1\nR2(config-if)# ipv6 address dhcp\nR2(config-if)# no shutdown",
+              "example_note": "取得したアドレスは「show ipv6 interface brief」で確認でき、IPv6通信のWAN側自動取得などに利用します。",
+              "tags": ["DHCPv6", "クライアント", "IPv6"]
+            },
+            {
+              "command": "show ipv6 dhcp binding",
+              "syntax": "show ipv6 dhcp binding",
+              "mode": "Privileged EXEC",
+              "prompt": "Router#",
+              "description": "ステートフルDHCPv6サーバーがクライアント（DUIDで識別）へ現在貸し出しているIPv6アドレスと更新タイマー（T1/T2）を表示します。",
+              "parameters": [],
+              "example": "R1# show ipv6 dhcp binding\nClient: FE80::20C:29FF:FE6A:3B11\n  DUID: 000100012A3B4C5D000C296A3B11\n  IA NA: IA ID 0x00010001, T1 43200, T2 69120",
+              "example_note": "ステートレスDHCPv6ではアドレス自体を管理・配布しないため、このコマンドのバインディング表にはステートフルで払い出したクライアントのみが表示されます。",
+              "tags": ["DHCPv6", "show", "バインディング確認"]
+            }
+          ]
+        },
+        {
+          "module": 9,
+          "title": "FHRP Concepts",
+          "title_ja": "FHRPの概念（HSRP）",
+          "summary": "デフォルトゲートウェイ冗長化を実現するHSRP（Hot Standby Router Protocol）の設定と状態確認を行います。",
+          "commands": [
+            {
+              "command": "standby version 2",
+              "syntax": "standby version {1 | 2}",
+              "mode": "Interface Config",
+              "prompt": "Router(config-if)#",
+              "description": "HSRPの動作バージョンを切り替えます（デフォルトはバージョン1）。",
+              "parameters": [
+                {
+                  "name": "1 | 2",
+                  "desc": "1 は従来形式（グループ番号 0〜255、IPv4のみ）。2 は拡張版（グループ番号 0〜4095、IPv6対応、ミリ秒タイマー対応）。同じLAN内の対向ルータとバージョンを一致させる必要があります。"
+                }
+              ],
+              "example": "R1(config)# interface g0/0/0\nR1(config-if)# standby version 2",
+              "example_note": "version 2 にすると、仮想MACアドレスの形式も「0000.0c9f.fxxx」へ変わり、グループ番号をVLAN番号（例: 10, 20）と揃えて設定しやすくなります。",
+              "tags": ["HSRP", "FHRP", "冗長化"]
+            },
+            {
+              "command": "standby <group> ip <vip>",
+              "syntax": "standby <group-number> ip <virtual-ip-address>",
+              "mode": "Interface Config",
+              "prompt": "Router(config-if)#",
+              "description": "指定したHSRPグループを有効化し、複数ルータで共有する「仮想デフォルトゲートウェイIPアドレス（VIP）」を設定します。",
+              "parameters": [
+                {
+                  "name": "<group-number>",
+                  "desc": "HSRPグループ番号（HSRPv1は 0〜255、HSRPv2は 0〜4095）。冗長化するペアのルータ間で同じ番号を指定します。"
+                },
+                {
+                  "name": "<virtual-ip-address>",
+                  "desc": "LAN側PCのデフォルトゲートウェイとして設定する仮想IPアドレス。各ルータの実IPとは別の、同一サブネット内空きIPを指定します。"
+                }
+              ],
+              "example": "R1(config-if)# standby 1 ip 192.168.1.254",
+              "example_note": "R1とR2の両方に「standby 1 ip 192.168.1.254」を設定すると、PCは192.168.1.254宛てに通信するだけでよく、R1が故障してもR2が即座に192.168.1.254を引き継ぎます。",
+              "tags": ["HSRP", "仮想IP", "FHRP"]
+            },
+            {
+              "command": "standby <group> priority <num>",
+              "syntax": "standby <group-number> priority <priority>",
+              "mode": "Interface Config",
+              "prompt": "Router(config-if)#",
+              "description": "どちらのルータが通常時の主系（Activeルータ）になるかを決めるプライオリティ値を設定します。HSRPでは「数値が大きい方が優先」されます。",
+              "parameters": [
+                {
+                  "name": "<group-number>",
+                  "desc": "対象のHSRPグループ番号。"
+                },
+                {
+                  "name": "<priority>",
+                  "desc": "0〜255 の整数（デフォルトは 100）。Activeにしたいルータに 101 以上（例: 150）を設定します。同点の場合は実IPアドレスが大きい方が勝ちます。"
+                }
+              ],
+              "example": "R1(config-if)# standby 1 priority 150",
+              "example_note": "R1を150、R2をデフォルト100のままにすると、通常時はプライオリティの高いR1がActiveルータとして通信を処理します。",
+              "tags": ["HSRP", "プライオリティ", "アクティブルータ"]
+            },
+            {
+              "command": "standby <group> preempt",
+              "syntax": "standby <group-number> preempt",
+              "mode": "Interface Config",
+              "prompt": "Router(config-if)#",
+              "description": "プライオリティが高いルータ（例: R1）が後から起動したり障害から復旧したりしたとき、現在のActiveルータ（R2）から主役の座を自動的に奪い返す（切り戻す）機能を有効にします。",
+              "parameters": [
+                {
+                  "name": "<group-number>",
+                  "desc": "自動切り戻しを有効にするHSRPグループ番号。"
+                }
+              ],
+              "example": "R1(config-if)# standby 1 preempt",
+              "example_note": "preempt を設定しない場合、たとえR1のpriorityが150でも、R2が既にActiveになっていればR1はStandbyのまま待機してしまいます。主系にしたいルータには必ず preempt を設定します。",
+              "tags": ["HSRP", "プリエンプト", "自動切り戻し"]
+            },
+            {
+              "command": "show standby",
+              "syntax": "show standby [<interface> [<group>]]",
+              "mode": "Privileged EXEC",
+              "prompt": "Router#",
+              "description": "HSRPのバージョン、グループ状態（Active/Standby）、仮想IP・仮想MACアドレス、Hello/Holdタイマー、プライオリティ、Preempt設定の有無を詳細に表示します。",
+              "parameters": [
+                {
+                  "name": "<interface> [<group>]",
+                  "desc": "省略時は全HSRP設定を表示。特定のポートやグループ番号だけに絞って確認したい場合に指定します。"
+                }
+              ],
+              "example": "R1# show standby\nGigabitEthernet0/0/0 - Group 1 (version 2)\n  State is Active\n  Virtual IP address is 192.168.1.254",
+              "example_note": "現在の自分の状態が「Active」か「Standby」か、相方（Standby router / Active router）のIPが正しく認識されているかを詳細確認できます。",
+              "tags": ["HSRP", "show", "詳細確認"]
+            },
+            {
+              "command": "show standby brief",
+              "syntax": "show standby brief",
+              "mode": "Privileged EXEC",
+              "prompt": "Router#",
+              "description": "全インターフェースのHSRP稼働状況を1行ごとのサマリー表として簡潔に表示します。",
+              "parameters": [],
+              "example": "R1# show standby brief\nInterface   Grp  Pri P State   Active          Standby         Virtual IP\nGi0/0/0     1    150 P Active  local           192.168.1.2     192.168.1.254",
+              "example_note": "「P」列の P は preempt が有効であることを示し、Active が「local」ならこのルータ自身が現在のゲートウェイ役を担当しています。",
+              "tags": ["HSRP", "show", "状態確認"]
+            }
+          ]
+        },
+        {
+          "module": 10,
+          "title": "LAN Security Concepts",
+          "title_ja": "LANセキュリティの概念",
+          "summary": "レイヤ2検出プロトコルであるCDPとLLDPの有効化・無効化、および隣接デバイス情報の確認コマンドを学びます。",
+          "commands": [
+            {
+              "command": "cdp run",
+              "syntax": "cdp run",
+              "mode": "Global Config",
+              "prompt": "Switch(config)#",
+              "description": "デバイス全体でCisco独自のレイヤ2隣接機器検出プロトコルであるCDP（Cisco Discovery Protocol）を有効化します。",
+              "parameters": [],
+              "example": "S1(config)# cdp run",
+              "example_note": "多くのCisco機器ではデフォルトで有効です。トポロジ確認やIP電話の音声VLAN通知に役立ちますが、セキュリティ上無効化していたものを再有効化する際に使います。",
+              "tags": ["CDP", "L2検出", "グローバル設定"]
+            },
+            {
+              "command": "no cdp run",
+              "syntax": "no cdp run",
+              "mode": "Global Config",
+              "prompt": "Switch(config)#",
+              "description": "デバイス全体でCDPの送受信を完全に停止します。攻撃者に機器の型番、IOSバージョン、IPアドレス等の偵察情報を盗まれるのを防ぎます。",
+              "parameters": [],
+              "example": "S1(config)# no cdp run",
+              "example_note": "実行後はすべてのポートでCDPパケットが出なくなり、show cdp neighbors でも隣接機器が見えなくなります。",
+              "tags": ["CDP", "セキュリティ", "無効化"]
+            },
+            {
+              "command": "cdp enable",
+              "syntax": "cdp enable",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if)#",
+              "description": "特定のポートだけでCDPを有効化します（デバイス全体の cdp run が有効である前提で、一度ポート単位で停止したものを戻す場合などに使用）。",
+              "parameters": [],
+              "example": "S1(config)# interface g0/1\nS1(config-if)# cdp enable",
+              "example_note": "スイッチ間接続ポートなど、信頼できる内部機器が繋がっているポートのみに限定してCDPを動かしたい場合に使用します。",
+              "tags": ["CDP", "インターフェース", "L2検出"]
+            },
+            {
+              "command": "no cdp enable",
+              "syntax": "no cdp enable",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if)#",
+              "description": "グローバルのCDPは生かしたまま、外部ISP接続ポートや一般ユーザーPCが接続されるアクセスポートなど、特定のポートのみCDPを無効化します。",
+              "parameters": [],
+              "example": "S1(config)# interface f0/6\nS1(config-if)# no cdp enable",
+              "example_note": "信頼できない端末が繋がるポートへCDPによる機種情報や管理IP情報を流さないための定番セキュリティ設定です。",
+              "tags": ["CDP", "セキュリティ", "インターフェース"]
+            },
+            {
+              "command": "lldp run",
+              "syntax": "lldp run",
+              "mode": "Global Config",
+              "prompt": "Switch(config)#",
+              "description": "Cisco機器以外（他ベンダーのスイッチ、AP、IP電話など）とも隣接情報を交換できるIEEE標準プロトコル「LLDP（IEEE 802.1AB）」を機器全体で有効化します。",
+              "parameters": [],
+              "example": "S1(config)# lldp run",
+              "example_note": "CDPはCisco機器専用で初期オンですが、LLDPは多くの機種で初期オフのため、マルチベンダー環境で隣接確認したい場合はこのコマンドで有効化します。",
+              "tags": ["LLDP", "L2検出", "マルチベンダー"]
+            },
+            {
+              "command": "show cdp neighbors detail",
+              "syntax": "show cdp neighbors detail",
+              "mode": "Privileged EXEC",
+              "prompt": "Switch#",
+              "description": "CDPで検出された隣接Ciscoデバイスのホスト名、対向のIPアドレス、機種名（Platform）、自ポートと相手ポート番号、IOSバージョン等の詳細をすべて表示します。",
+              "parameters": [],
+              "example": "S1# show cdp neighbors detail\nDevice ID: R1\nEntry address(es):\n  IP address: 192.168.1.1",
+              "example_note": "「show cdp neighbors」だけだと相手IPやIOSバージョンまでは出ませんが、「detail」を付けることで管理用IPアドレスまで把握でき、そのままSSH等で接続できます。",
+              "tags": ["CDP", "show", "隣接確認"]
+            },
+            {
+              "command": "show lldp neighbors",
+              "syntax": "show lldp neighbors [detail]",
+              "mode": "Privileged EXEC",
+              "prompt": "Switch#",
+              "description": "LLDPによって検出された隣接デバイス（他ベンダー機器を含む）の一覧を表示します。",
+              "parameters": [
+                {
+                  "name": "detail",
+                  "desc": "省略可能。付加すると隣接機器の管理IPアドレスやシステム説明などの詳細情報も出力されます。"
+                }
+              ],
+              "example": "S1# show lldp neighbors\nDevice ID           Local Intf     Hold-time  Capability      Port ID\nR1                  Gi0/1          120        R               Gi0/0/1",
+              "example_note": "Capability欄の「R」はRouter、「B」はBridge（スイッチ）を意味し、Gi0/1の先にR1のGi0/0/1が繋がっていることがわかります。",
+              "tags": ["LLDP", "show", "隣接確認"]
+            }
+          ]
+        },
+        {
+          "module": 11,
+          "title": "Switch Security Configuration",
+          "title_ja": "スイッチセキュリティの設定",
+          "summary": "ポートセキュリティ、DHCPスヌーピング、ダイナミックARPインスペクション（DAI）によるLAN攻撃防御を設定・検証します。",
+          "commands": [
+            {
+              "command": "switchport port-security",
+              "syntax": "switchport port-security",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if)#",
+              "description": "アクセスポート上でポートセキュリティ機能を有効化し、そのポートから通信できる送信元MACアドレスの数やアドレス自体を制限できるようにします。",
+              "parameters": [],
+              "example": "S1(config)# interface f0/1\nS1(config-if)# switchport mode access\nS1(config-if)# switchport port-security",
+              "example_note": "事前に「switchport mode access」で静的アクセスポートに固定しておかないと有効化できません。このコマンド単体では最大MAC数「1」、違反モード「shutdown」がデフォルト適用されます。",
+              "tags": ["ポートセキュリティ", "スイッチセキュリティ", "MAC制限"]
+            },
+            {
+              "command": "switchport port-security maximum",
+              "syntax": "switchport port-security maximum <value>",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if)#",
+              "description": "そのポートで同時に学習・許可する安全なMACアドレスの最大数を指定します（デフォルトは 1）。",
+              "parameters": [
+                {
+                  "name": "<value>",
+                  "desc": "許可する最大MACアドレス数（1〜8192 等、機種依存。PC1台のみなら 1、ハブ経由やIP電話+PCなら 2 や 3 を指定します）。"
+                }
+              ],
+              "example": "S1(config-if)# switchport port-security maximum 2",
+              "example_note": "Fa0/1 で最大2台までのMACアドレスを許可します。3台目の異なるMACアドレスからフレームが届いた瞬間にセキュリティ違反と判定されます。",
+              "tags": ["ポートセキュリティ", "最大数", "MACフラッディング対策"]
+            },
+            {
+              "command": "switchport port-security mac-address sticky",
+              "syntax": "switchport port-security mac-address sticky",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if)#",
+              "description": "最初に通信してきた正規端末のMACアドレスを自動学習し、そのまま設定ファイル（running-config）へ静的MACアドレスとして自動登録（Sticky化）します。",
+              "parameters": [],
+              "example": "S1(config-if)# switchport port-security mac-address sticky",
+              "example_note": "管理者が1台ずつMACアドレスを手入力する手間を省きつつ、一度学習した端末以外の接続を拒否できます。copy run start すれば再起動後も記憶が保持されます。",
+              "tags": ["ポートセキュリティ", "Sticky MAC", "スイッチセキュリティ"]
+            },
+            {
+              "command": "switchport port-security violation protect|restrict|shutdown",
+              "syntax": "switchport port-security violation {protect | restrict | shutdown}",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if)#",
+              "description": "登録数上限を超えるMACアドレスや未許可のMACアドレスを受信した（セキュリティ違反発生）ときに、スイッチが取る防御アクションを指定します。",
+              "parameters": [
+                {
+                  "name": "protect",
+                  "desc": "不正なMACのパケットを静かに破棄します。ログ（Syslog）やSNMPトラップは出さず、ポートもダウンさせません。"
+                },
+                {
+                  "name": "restrict",
+                  "desc": "不正パケットを破棄した上で、Syslogメッセージ・SNMPトラップの通知と違反カウンタ（Security Violation Count）の加算を行います。"
+                },
+                {
+                  "name": "shutdown",
+                  "desc": "デフォルト動作。違反を検知した瞬間にポートを err-disabled 状態にして通信を完全遮断します（復旧には手動で shutdown → no shutdown が必要）。"
+                }
+              ],
+              "example": "S1(config-if)# switchport port-security violation restrict",
+              "example_note": "通信を完全に止めず（ポートを落とさず）不正端末のパケットだけを遮断しつつ、管理者に違反ログ通知を残したい場合に restrict を選びます。",
+              "tags": ["ポートセキュリティ", "違反モード", "err-disabled"]
+            },
+            {
+              "command": "ip dhcp snooping",
+              "syntax": "ip dhcp snooping",
+              "mode": "Global Config",
+              "prompt": "Switch(config)#",
+              "description": "悪意あるPCが勝手に偽のDHCPサーバーを立てて誤ったゲートウェイやDNSを配る攻撃（DHCPスプーフィング）を防ぐため、スイッチ全体でDHCP監視を有効化します。",
+              "parameters": [],
+              "example": "S1(config)# ip dhcp snooping",
+              "example_note": "有効化すると、スイッチ上のすべてのポートがいったん「信頼されない（Untrusted）」状態になり、ip dhcp snooping trust を設定したポート以外からのDHCP応答（Offer/Ack）をすべて遮断します。",
+              "tags": ["DHCPスヌーピング", "セキュリティ", "不正DHCP対策"]
+            },
+            {
+              "command": "ip dhcp snooping vlan",
+              "syntax": "ip dhcp snooping vlan <vlan-list>",
+              "mode": "Global Config",
+              "prompt": "Switch(config)#",
+              "description": "DHCPスヌーピングによるパケット検証およびバインディングテーブル記録の対象とするVLAN番号を指定します。",
+              "parameters": [
+                {
+                  "name": "<vlan-list>",
+                  "desc": "監視対象とするVLAN番号または範囲（例: 10,20 または 10-30）。"
+                }
+              ],
+              "example": "S1(config)# ip dhcp snooping vlan 10,20",
+              "example_note": "グローバルの ip dhcp snooping を有効にした上で、さらにこのコマンドで対象VLANを指定しないと監視は動きません。",
+              "tags": ["DHCPスヌーピング", "VLAN", "セキュリティ"]
+            },
+            {
+              "command": "ip dhcp snooping trust",
+              "syntax": "ip dhcp snooping trust",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if)#",
+              "description": "正規のDHCPサーバーや上流ルータ/スイッチに接続されているポートを「信頼済み（Trusted）」に指定し、DHCPサーバー応答メッセージの通過を許可します。",
+              "parameters": [],
+              "example": "S1(config)# interface g0/1\nS1(config-if)# ip dhcp snooping trust",
+              "example_note": "一般PCが繋がるポートには設定せず（Untrustedのままにし）、正規DHCPサーバー側へ続くトランク/アップリンクポート（例: Gi0/1）にのみ設定します。",
+              "tags": ["DHCPスヌーピング", "Trustedポート", "セキュリティ"]
+            },
+            {
+              "command": "ip arp inspection vlan",
+              "syntax": "ip arp inspection vlan <vlan-list>",
+              "mode": "Global Config",
+              "prompt": "Switch(config)#",
+              "description": "ARPスプーフィング（中間者攻撃）を防ぐため、指定VLANでダイナミックARPインスペクション（DAI）を有効化し、ARPパケットのIP/MAC対応が正しいか検証します。",
+              "parameters": [
+                {
+                  "name": "<vlan-list>",
+                  "desc": "DAIによるARP検証を行うVLAN番号または範囲（例: 10,20）。DHCPスヌーピングで作成されたバインディングデータベースを参照して検証します。"
+                }
+              ],
+              "example": "S1(config)# ip arp inspection vlan 10,20",
+              "example_note": "Untrustedポートから届いたARPパケットの送信元IP・MACがDHCPスヌーピングテーブルと一致しない場合、不正ARPとして即座に破棄されます。",
+              "tags": ["DAI", "ARPインスペクション", "ARPスプーフィング対策"]
+            },
+            {
+              "command": "ip arp inspection trust",
+              "syntax": "ip arp inspection trust",
+              "mode": "Interface Config",
+              "prompt": "Switch(config-if)#",
+              "description": "スイッチ間トランクやルータ接続ポートをDAIのARP検証対象外（信頼済み）として設定します。",
+              "parameters": [],
+              "example": "S1(config)# interface g0/1\nS1(config-if)# ip arp inspection trust",
+              "example_note": "他スイッチ経由の複数端末のARPが通過するアップリンクポート（Gi0/1）に設定しないと、正規通信のARPまで遮断されてしまうため注意が必要です。",
+              "tags": ["DAI", "Trustedポート", "セキュリティ"]
+            },
+            {
+              "command": "show port-security interface",
+              "syntax": "show port-security interface <interface-id>",
+              "mode": "Privileged EXEC",
+              "prompt": "Switch#",
+              "description": "指定ポートにおけるポートセキュリティの有効状態、現在のポート状態（Secure-up / Secure-shutdown等）、違反モード、最大MAC数、学習済み数、違反回数を表示します。",
+              "parameters": [
+                {
+                  "name": "<interface-id>",
+                  "desc": "状態を確認したいアクセスポート名（例: f0/1）。"
+                }
+              ],
+              "example": "S1# show port-security interface f0/1\nPort Security              : Enabled\nPort Status                : Secure-up\nViolation Mode             : Restrict",
+              "example_note": "Security Violation Count が 1 以上になっている場合、そのポートで過去に未許可端末の接続（またはMAC超過）が起きたことがわかります。",
+              "tags": ["ポートセキュリティ", "show", "確認"]
+            },
+            {
+              "command": "show ip dhcp snooping",
+              "syntax": "show ip dhcp snooping",
+              "mode": "Privileged EXEC",
+              "prompt": "Switch#",
+              "description": "DHCPスヌーピングの有効状態、監視対象VLAN一覧、および各ポートのTrusted設定状態とレート制限（pps）を表示します。",
+              "parameters": [],
+              "example": "S1# show ip dhcp snooping\nSwitch DHCP snooping is enabled\nDHCP snooping is configured on following VLANs:\n10,20",
+              "example_note": "どのポートが Trusted（yes）で、どのVLANが監視対象になっているかを一括確認でき、DHCP取得不能トラブルの切り分けに使えます。",
+              "tags": ["DHCPスヌーピング", "show", "確認"]
+            }
+          ]
+        },
+        {
+          "module": 14,
+          "title": "Routing Concepts",
+          "title_ja": "ルーティングの概念",
+          "summary": "IPv4/IPv6ルーティングテーブルの構造と、動作中のルーティングプロトコル・メトリック・AD値の確認を行います。",
+          "commands": [
+            {
+              "command": "show ip route",
+              "syntax": "show ip route [<network> | static | connected | ospf]",
+              "mode": "Privileged EXEC",
+              "prompt": "Router#",
+              "description": "ルータのIPv4ルーティングテーブルを表示します。各経路の学習元コード、宛先ネットワーク、AD値/メトリック、ネクストホップ、出力ポートを確認できます。",
+              "parameters": [
+                {
+                  "name": "<network> | static | connected | ospf",
+                  "desc": "省略時は全ルートを表示。特定ネットワーク宛ての経路や、static / connected / ospf など特定プロトコルのルートだけを絞り込むことも可能です。"
+                }
+              ],
+              "example": "R1# show ip route\nS    192.168.20.0/24 [1/0] via 10.0.0.2\nC    192.168.10.0/24 is directly connected, GigabitEthernet0/0/0",
+              "example_note": "「[1/0]」の左側の数値（1）はアドミニストレーティブディスタンス（AD値：信頼度、小さいほど優先）、右側の数値（0）はメトリック（距離・コスト）を表します。",
+              "tags": ["ルーティング", "show", "IPv4", "AD値"]
+            },
+            {
+              "command": "show ipv6 route",
+              "syntax": "show ipv6 route [<ipv6-prefix> | static | connected]",
+              "mode": "Privileged EXEC",
+              "prompt": "Router#",
+              "description": "IPv6ルーティングテーブルに登録されている全経路または指定したプロトコル/プレフィックスの経路情報を表示します。",
+              "parameters": [
+                {
+                  "name": "<ipv6-prefix> | static | connected",
+                  "desc": "省略時は全IPv6ルートを表示。特定プレフィックスや static / connected 等で絞り込めます。"
+                }
+              ],
+              "example": "R1# show ipv6 route\nS   2001:DB8:ACAD:2::/64 [1/0]\n     via 2001:DB8:ACAD:12::2",
+              "example_note": "「S」がスタティックルート、「C」が直接接続、「L」がローカルインターフェース自身（/128）、「S*」がデフォルトルート（::/0）を示します。",
+              "tags": ["ルーティング", "show", "IPv6"]
+            },
+            {
+              "command": "show ip protocols",
+              "syntax": "show ip protocols",
+              "mode": "Privileged EXEC",
+              "prompt": "Router#",
+              "description": "ルータ上で現在動作している動的IPv4ルーティングプロトコル（OSPF、EIGRP、RIP等）の種別、Router ID、広告対象ネットワーク、AD値、タイマー情報を表示します。",
+              "parameters": [],
+              "example": "R1# show ip protocols\nRouting Protocol is \"ospf 1\"\n  Router ID 1.1.1.1\n  Distance: (default is 110)",
+              "example_note": "OSPFなどの動的ルーティングプロトコルが設定されていない場合は何も出力されません。OSPFのプロセスIDやDistance（AD値 110）の確認に便利です。",
+              "tags": ["ルーティングプロトコル", "show", "AD値"]
+            }
+          ]
+        },
+        {
+          "module": 15,
+          "title": "IP Static Routing",
+          "title_ja": "IPスタティックルーティング",
+          "summary": "IPv4およびIPv6のスタティックルート、デフォルトスタティックルート、フローティングスタティックルート（AD値指定）を設定します。",
+          "commands": [
+            {
+              "command": "ip route <net> <mask> <next-hop|exit-intf> [ad]",
+              "syntax": "ip route <network-address> <subnet-mask> {<next-hop-ip> | <exit-intf>} [<admin-distance>]",
+              "mode": "Global Config",
+              "prompt": "Router(config)#",
+              "description": "遠隔のIPv4ネットワークへ到達するための静的経路（スタティックルート）を手動登録します。最後にAD値を指定するとバックアップ用の「フローティングスタティックルート」になります。",
+              "parameters": [
+                {
+                  "name": "<network-address>",
+                  "desc": "到達したい宛先ネットワークのネットワークアドレス（例: 192.168.20.0）。"
+                },
+                {
+                  "name": "<subnet-mask>",
+                  "desc": "宛先ネットワークのサブネットマスク（例: 255.255.255.0）。"
+                },
+                {
+                  "name": "<next-hop-ip> | <exit-intf>",
+                  "desc": "次にパケットを渡す隣ルータのIPアドレス（例: 10.0.0.2）、または自ルータの送出ポート名（例: s0/1/0）。イーサネット上ではネクストホップIP指定（または両方指定）が推奨されます。"
+                },
+                {
+                  "name": "<admin-distance>",
+                  "desc": "省略可能（デフォルトは 1）。バックアップ回線用に使う場合、主回線より大きい数値（例: 5 や 254）を指定すると、主回線断のときだけテーブルに浮上します。"
+                }
+              ],
+              "example": "R1(config)# ip route 192.168.20.0 255.255.255.0 10.0.0.2\nR1(config)# ip route 192.168.20.0 255.255.255.0 10.0.1.2 5",
+              "example_note": "1行目はAD値1の主経路、2行目はAD値5のバックアップ経路（フローティングスタティックルート）です。通常は 10.0.0.2 が使われ、障害時のみ 10.0.1.2 へ切り替わります。",
+              "tags": ["スタティックルート", "IPv4", "フローティングスタティック"]
+            },
+            {
+              "command": "ipv6 route <prefix> <next-hop|exit-intf> [ad]",
+              "syntax": "ipv6 route <ipv6-prefix>/<length> {<next-hop-ipv6> | <exit-intf> [<link-local-next-hop>]} [<ad>]",
+              "mode": "Global Config",
+              "prompt": "Router(config)#",
+              "description": "遠隔のIPv6ネットワーク宛てのスタティックルート（およびAD値指定によるフローティングスタティックルート）を登録します。",
+              "parameters": [
+                {
+                  "name": "<ipv6-prefix>/<length>",
+                  "desc": "宛先IPv6ネットワークプレフィックスとプレフィックス長（例: 2001:db8:acad:2::/64）。"
+                },
+                {
+                  "name": "<next-hop-ipv6> | <exit-intf>",
+                  "desc": "隣ルータのIPv6アドレス、または出力インターフェース。リンクローカルアドレス（fe80::2 等）をネクストホップにする場合は、どのリンクか判別するため出力ポート（例: g0/0/1 fe80::2）の併記が必須です。"
+                },
+                {
+                  "name": "<ad>",
+                  "desc": "省略可能（デフォルトは 1）。バックアップ用フローティングルートにする場合は 5 など大きい値を指定します。"
+                }
+              ],
+              "example": "R1(config)# ipv6 route 2001:db8:acad:2::/64 2001:db8:acad:12::2\nR1(config)# ipv6 route 2001:db8:acad:2::/64 g0/0/1 fe80::2 5",
+              "example_note": "1行目はGUAネクストホップ宛ての主経路、2行目は「g0/0/1の先にある fe80::2」をネクストホップとしAD値5を設定したバックアップ経路です。",
+              "tags": ["スタティックルート", "IPv6", "フローティングスタティック"]
+            },
+            {
+              "command": "ip route 0.0.0.0 0.0.0.0",
+              "syntax": "ip route 0.0.0.0 0.0.0.0 {<next-hop-ip> | <exit-intf>} [<ad>]",
+              "mode": "Global Config",
+              "prompt": "Router(config)#",
+              "description": "ルーティングテーブル内のどの個別ルートにも一致しないパケットをすべて送出する「IPv4デフォルトスタティックルート（最後の手段のゲートウェイ）」を設定します。",
+              "parameters": [
+                {
+                  "name": "0.0.0.0 0.0.0.0",
+                  "desc": "すべてのIPv4宛先アドレスに一致（プレフィックス長 /0）させるための固定指定（クアッドゼロ）。"
+                },
+                {
+                  "name": "<next-hop-ip> | <exit-intf>",
+                  "desc": "ISP側や上位コアルータのIPv4アドレス、またはWAN側出力インターフェース。"
+                },
+                {
+                  "name": "<ad>",
+                  "desc": "省略可能（デフォルト 1）。バックアップ用のデフォルトルートにする場合のみ数値を大きくします。"
+                }
+              ],
+              "example": "R1(config)# ip route 0.0.0.0 0.0.0.0 209.165.200.226",
+              "example_note": "インターネット宛てなど未知のIPアドレスへのパケットをすべて「209.165.200.226」へ転送します。show ip route では「S* 0.0.0.0/0」とアスタリスク付きで表示されます。",
+              "tags": ["デフォルトルート", "スタティックルート", "IPv4"]
+            },
+            {
+              "command": "ipv6 route ::/0",
+              "syntax": "ipv6 route ::/0 {<next-hop-ipv6> | <exit-intf> [<link-local>]} [<ad>]",
+              "mode": "Global Config",
+              "prompt": "Router(config)#",
+              "description": "ルーティングテーブルに一致する経路がないすべてのIPv6パケットの送り先となる「IPv6デフォルトスタティックルート」を設定します。",
+              "parameters": [
+                {
+                  "name": "::/0",
+                  "desc": "すべてのIPv6宛先アドレスに一致（プレフィックス長0）させる固定表記。"
+                },
+                {
+                  "name": "<next-hop-ipv6> | <exit-intf>",
+                  "desc": "ISPや上流ルータのIPv6アドレス、または出力インターフェース。"
+                }
+              ],
+              "example": "R1(config)# ipv6 route ::/0 2001:db8:feed:1::2",
+              "example_note": "show ipv6 route には「S ::/0 [1/0] via 2001:DB8:FEED:1::2」として登録され、インターネット等の外部IPv6通信が可能になります。",
+              "tags": ["デフォルトルート", "スタティックルート", "IPv6"]
+            }
+          ]
+        },
+        {
+          "module": 16,
+          "title": "Troubleshoot Static and Default Routes",
+          "title_ja": "スタティックルートとデフォルトルートのトラブルシューティング",
+          "summary": "ルーティングテーブルの変動追跡やCEF（Cisco Express Forwarding）テーブルを用いたパケット転送経路の切り分けを行います。",
+          "commands": [
+            {
+              "command": "debug ip routing",
+              "syntax": "debug ip routing",
+              "mode": "Privileged EXEC",
+              "prompt": "Router#",
+              "description": "IPv4ルーティングテーブルに経路が追加・削除・変更された瞬間をリアルタイムでコンソールに出力し、経路切り替わりやフラッピングの原因を調査します。",
+              "parameters": [],
+              "example": "R1# debug ip routing\nIP routing debugging is on\nRT: add 192.168.20.0/24 via 10.0.0.2, static metric [1/0]",
+              "example_note": "リンク断などでルートが消えたりフローティングルートが有効になった瞬間のログ（RT: add / RT: del）が流れます。本番機器ではCPU負荷になるため、調査後は必ず「undebug all」（短縮形: u all）で停止してください。",
+              "tags": ["デバッグ", "トラブルシューティング", "ルーティング"]
+            },
+            {
+              "command": "show ip cef",
+              "syntax": "show ip cef [<prefix> [detail]]",
+              "mode": "Privileged EXEC",
+              "prompt": "Router#",
+              "description": "Ciscoルータが実際の高速ハードウェア転送に用いるCEF（Cisco Express Forwarding）のFIBテーブルを表示し、各宛先に対する最終的なネクストホップと出力インターフェースを確認します。",
+              "parameters": [
+                {
+                  "name": "<prefix>",
+                  "desc": "省略時は全エントリを表示。特定の宛先ネットワークやIP（例: 192.168.20.0/24）だけ調べたい場合に指定します。"
+                },
+                {
+                  "name": "detail",
+                  "desc": "省略可能。付加すると隣接（Adjacency）解決の詳細情報まで表示されます。"
+                }
+              ],
+              "example": "R1# show ip cef\nPrefix               Next Hop             Interface\n0.0.0.0/0            209.165.200.226      GigabitEthernet0/0/1\n192.168.20.0/24      10.0.0.2             GigabitEthernet0/0/1",
+              "example_note": "再帰的ルックアップ（ネクストホップIPの解決）の結果、最終的にどの物理ポートからパケットが出ていくかを即座に確認できます。",
+              "tags": ["CEF", "show", "トラブルシューティング", "ルーティング"]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

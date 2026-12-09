@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITN Module 16: Network Security Fundamentals | Cisco NetAcad コマンドリファレンス</title>
+  <meta name="description" content="パスワード最小文字数制限、ブルートフォース攻撃対策（ログインブロック）、タイムアウト設定、およびSSHリモートアクセスの強化を行います。">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    // 画面描画時のちらつきを防ぐため、初期テーマを即時適用する
+    (function () {
+      try {
+        var saved = localStorage.getItem('cisco-ref-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="トップページへ戻る">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <polyline points="7 10 10 13 7 16"></polyline>
+            <line x1="12" y1="16" x2="17" y2="16"></line>
+          </svg>
+        </span>
+        <span class="brand-text">Cisco NetAcad コマンドリファレンス</span>
+      </a>
+      <nav class="header-actions" aria-label="サイトナビゲーション">
+        <a href="../index.html" class="header-link">トップ一覧</a><a href="../index.html#course-itn" class="header-link is-active">ITN</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="カラーテーマを切り替え">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span class="theme-label">テーマ</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="breadcrumb-sep">/</span><a href="../index.html#course-itn">ITN</a><span class="breadcrumb-sep">/</span><span>Module 16</span></nav><section class="page-hero"><div class="hero-badges"><span class="course-badge course-itn">ITN</span><span class="module-num-badge">Module 16 / Introduction to Networks</span></div><h1>Network Security Fundamentals</h1><p class="hero-subtitle">ネットワークセキュリティの基礎</p><p class="hero-desc">パスワード最小文字数制限、ブルートフォース攻撃対策（ログインブロック）、タイムアウト設定、およびSSHリモートアクセスの強化を行います。</p></section><section class="search-panel" aria-label="モジュール内コマンド検索"><div class="search-row"><div class="search-input-wrap"><span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><input type="search" id="search-input" class="search-input" placeholder="モジュール内を検索（コマンド名・構文・解説・タグ）..." autocomplete="off"><button type="button" id="search-clear" class="search-clear" aria-label="検索語をクリア">&times;</button></div><span id="result-count" class="result-count">9 / 9 件表示</span></div><div class="filter-pills" role="group" aria-label="実行モード絞り込み"><button type="button" class="filter-pill is-active" data-filter-mode="all">すべて</button><button type="button" class="filter-pill" data-filter-mode="Global Config">Global Config</button><button type="button" class="filter-pill" data-filter-mode="Line Config">Line Config</button></div></section><section class="commands-list" aria-label="コマンド一覧"><article id="cmd-1" class="command-card" data-mode="Global Config" data-search="security passwords min-length security passwords min-length &lt;length&gt; global config router(config)# ルータ上でこれ以降に新規設定するすべてのパスワード（enable secret、line password、username secret 等）に対して最小文字数ポリシーを強制します。 r1(config)# security passwords min-length 10 設定後は「cisco」（5文字）のような短いパスワードを設定しようとしても「% password too short」となり登録できなくなります。なお、設定済みの既存パスワードには遡って適用されません。 &lt;length&gt; 許可するパスワードの最小文字数（0〜16文字、cisco推奨は10文字以上）。指定文字数未満のパスワードを入力するとエラーで拒否されます。 セキュリティ パスワードポリシー ルータ強化"><div class="command-header"><div class="command-title-group"><h2 class="command-name">security passwords min-length</h2><span class="prompt-badge" title="実行プロンプト例">Router(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">ルータ上でこれ以降に新規設定するすべてのパスワード（enable secret、line password、username secret 等）に対して最小文字数ポリシーを強制します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>security passwords min-length &lt;length&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;length&gt;</dt><dd class="param-desc">許可するパスワードの最小文字数（0〜16文字、Cisco推奨は10文字以上）。指定文字数未満のパスワードを入力するとエラーで拒否されます。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# security passwords min-length 10</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>設定後は「cisco」（5文字）のような短いパスワードを設定しようとしても「% Password too short」となり登録できなくなります。なお、設定済みの既存パスワードには遡って適用されません。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="セキュリティ">#セキュリティ</button><button type="button" class="tag-chip" data-tag="パスワードポリシー">#パスワードポリシー</button><button type="button" class="tag-chip" data-tag="ルータ強化">#ルータ強化</button></div></article><article id="cmd-2" class="command-card" data-mode="Global Config" data-search="login block-for login block-for &lt;seconds&gt; attempts &lt;tries&gt; within &lt;seconds&gt; global config router(config)# 総当たり攻撃（ブルートフォース攻撃）を防ぐため、一定時間内に指定回数以上ログインに失敗した場合、一定時間すべてのログイン試行（telnet/ssh等）を一時遮断します。 r1(config)# login block-for 120 attempts 3 within 60 この設定例では「60秒以内に3回ログインに失敗したら、120秒間（2分間）ログインを受け付けない」動作になります。コンソールや login quiet-mode access-class で許可した端末以外のログインが拒否されます。 block-for &lt;seconds&gt; ブロックを発動した際にログインを拒否し続ける時間（1〜65535秒）。数値を大きくすると、攻撃を受けた後のロック時間が長くなります。 attempts &lt;tries&gt; ブロックが発動するまでの連続ログイン失敗回数（1〜65535回）。数値を小さくすると少ないミスでロックされます。 within &lt;seconds&gt; 失敗回数をカウントする監視時間枠（1〜65535秒）。この秒数以内に指定回数失敗するとブロック状態（quiet period）に入ります。 セキュリティ ブルートフォース対策 ログイン制限"><div class="command-header"><div class="command-title-group"><h2 class="command-name">login block-for</h2><span class="prompt-badge" title="実行プロンプト例">Router(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">総当たり攻撃（ブルートフォース攻撃）を防ぐため、一定時間内に指定回数以上ログインに失敗した場合、一定時間すべてのログイン試行（Telnet/SSH等）を一時遮断します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>login block-for &lt;seconds&gt; attempts &lt;tries&gt; within &lt;seconds&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">block-for &lt;seconds&gt;</dt><dd class="param-desc">ブロックを発動した際にログインを拒否し続ける時間（1〜65535秒）。数値を大きくすると、攻撃を受けた後のロック時間が長くなります。</dd></div><div class="param-item"><dt class="param-name">attempts &lt;tries&gt;</dt><dd class="param-desc">ブロックが発動するまでの連続ログイン失敗回数（1〜65535回）。数値を小さくすると少ないミスでロックされます。</dd></div><div class="param-item"><dt class="param-name">within &lt;seconds&gt;</dt><dd class="param-desc">失敗回数をカウントする監視時間枠（1〜65535秒）。この秒数以内に指定回数失敗するとブロック状態（Quiet Period）に入ります。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# login block-for 120 attempts 3 within 60</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>この設定例では「60秒以内に3回ログインに失敗したら、120秒間（2分間）ログインを受け付けない」動作になります。コンソールや login quiet-mode access-class で許可した端末以外のログインが拒否されます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="セキュリティ">#セキュリティ</button><button type="button" class="tag-chip" data-tag="ブルートフォース対策">#ブルートフォース対策</button><button type="button" class="tag-chip" data-tag="ログイン制限">#ログイン制限</button></div></article><article id="cmd-3" class="command-card" data-mode="Line Config" data-search="exec-timeout exec-timeout &lt;minutes&gt; [&lt;seconds&gt;] line config router(config-line)# コンソールやvty回線でキーボード入力がないまま一定時間が経過した際、不正利用を防ぐためにセッションを自動的に切断（ログアウト）します。 r1(config)# line vty 0 4
+r1(config-line)# exec-timeout 5 0 vty回線上で5分0秒間操作が行われない場合、自動的にセッションが閉じられます。ラボ演習では切断を防ぐため「0 0」にすることもありますが、実務では5〜10分程度に設定します。 &lt;minutes&gt; 無操作で切断されるまでの時間（分：0〜35791）。「0 0」にするとタイムアウト無効（切断されない）になります。 &lt;seconds&gt; 省略可能。分に加えて指定する端数の秒数（0〜59秒）。 タイムアウト ライン設定 セキュリティ"><div class="command-header"><div class="command-title-group"><h2 class="command-name">exec-timeout</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-line)#</span></div><div class="command-meta"><span class="mode-badge mode-line-config">Line Config</span></div></div><p class="command-desc">コンソールやVTY回線でキーボード入力がないまま一定時間が経過した際、不正利用を防ぐためにセッションを自動的に切断（ログアウト）します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>exec-timeout &lt;minutes&gt; [&lt;seconds&gt;]</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;minutes&gt;</dt><dd class="param-desc">無操作で切断されるまでの時間（分：0〜35791）。「0 0」にするとタイムアウト無効（切断されない）になります。</dd></div><div class="param-item"><dt class="param-name">&lt;seconds&gt;</dt><dd class="param-desc">省略可能。分に加えて指定する端数の秒数（0〜59秒）。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# line vty 0 4
+R1(config-line)# exec-timeout 5 0</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>VTY回線上で5分0秒間操作が行われない場合、自動的にセッションが閉じられます。ラボ演習では切断を防ぐため「0 0」にすることもありますが、実務では5〜10分程度に設定します。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="タイムアウト">#タイムアウト</button><button type="button" class="tag-chip" data-tag="ライン設定">#ライン設定</button><button type="button" class="tag-chip" data-tag="セキュリティ">#セキュリティ</button></div></article><article id="cmd-4" class="command-card" data-mode="Global Config" data-search="ip domain-name ip domain-name &lt;name&gt; global config router(config)# デバイスのdnsドメイン名を設定します。sshサーバー用のrsa暗号鍵を生成する際、「ホスト名.ドメイン名」を鍵の名前として使うため事前設定が必須です。 r1(config)# ip domain-name ccna-lab.com ホスト名 r1 と組み合わせることで fqdn が「r1.ccna-lab.com」となり、次の crypto key generate rsa コマンドを実行できる前提条件が満たされます。 &lt;name&gt; 機器が所属するドメイン名（例: ccna-lab.com や cisco.local）。 ssh ドメイン名 セキュリティ"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ip domain-name</h2><span class="prompt-badge" title="実行プロンプト例">Router(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">デバイスのDNSドメイン名を設定します。SSHサーバー用のRSA暗号鍵を生成する際、「ホスト名.ドメイン名」を鍵の名前として使うため事前設定が必須です。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ip domain-name &lt;name&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;name&gt;</dt><dd class="param-desc">機器が所属するドメイン名（例: ccna-lab.com や cisco.local）。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# ip domain-name ccna-lab.com</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>ホスト名 R1 と組み合わせることで FQDN が「R1.ccna-lab.com」となり、次の crypto key generate rsa コマンドを実行できる前提条件が満たされます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="SSH">#SSH</button><button type="button" class="tag-chip" data-tag="ドメイン名">#ドメイン名</button><button type="button" class="tag-chip" data-tag="セキュリティ">#セキュリティ</button></div></article><article id="cmd-5" class="command-card" data-mode="Global Config" data-search="crypto key generate rsa crypto key generate rsa [general-keys] [modulus &lt;size&gt;] global config router(config)# sshサーバー機能を有効化するために必要なrsa公開鍵・秘密鍵ペアを生成します（事前に hostname と ip domain-name の設定が必要）。 r1(config)# crypto key generate rsa general-keys modulus 1024
+the name for the keys will be: r1.ccna-lab.com 1024ビットのrsa鍵が生成され、自動的にsshサーバーが起動します。既存の鍵を作り直す場合もこのコマンドを再実行します。 general-keys 省略可能（対話式で聞かれるのを省略しワンラインで実行する場合に指定）。汎用rsa鍵ペアを生成します。 modulus &lt;size&gt; 鍵のビット長（360〜4096、cisco推奨は1024以上、sshv2動作には最低768以上が必要）。数値が大きいほど安全性が高まりますが生成に数秒かかります。 ssh rsa 暗号鍵 セキュリティ"><div class="command-header"><div class="command-title-group"><h2 class="command-name">crypto key generate rsa</h2><span class="prompt-badge" title="実行プロンプト例">Router(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">SSHサーバー機能を有効化するために必要なRSA公開鍵・秘密鍵ペアを生成します（事前に hostname と ip domain-name の設定が必要）。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>crypto key generate rsa [general-keys] [modulus &lt;size&gt;]</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">general-keys</dt><dd class="param-desc">省略可能（対話式で聞かれるのを省略しワンラインで実行する場合に指定）。汎用RSA鍵ペアを生成します。</dd></div><div class="param-item"><dt class="param-name">modulus &lt;size&gt;</dt><dd class="param-desc">鍵のビット長（360〜4096、Cisco推奨は1024以上、SSHv2動作には最低768以上が必要）。数値が大きいほど安全性が高まりますが生成に数秒かかります。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# crypto key generate rsa general-keys modulus 1024
+The name for the keys will be: R1.ccna-lab.com</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>1024ビットのRSA鍵が生成され、自動的にSSHサーバーが起動します。既存の鍵を作り直す場合もこのコマンドを再実行します。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="SSH">#SSH</button><button type="button" class="tag-chip" data-tag="RSA">#RSA</button><button type="button" class="tag-chip" data-tag="暗号鍵">#暗号鍵</button><button type="button" class="tag-chip" data-tag="セキュリティ">#セキュリティ</button></div></article><article id="cmd-6" class="command-card" data-mode="Line Config" data-search="transport input ssh transport input {ssh | telnet | all | none} line config router(config-line)# vtyライン経由でのリモートログインにおいて、許可する接続プロトコルを指定します。 r1(config)# line vty 0 4
+r1(config-line)# transport input ssh デフォルトでは機種により telnet が許可されているため、ssh のみを指定することで通信経路上のパスワード盗聴リスクを排除できます。 ssh 暗号化通信であるsshのみを許可し、平文のtelnetを拒否します（推奨）。 telnet | all | none telnet はtelnetのみ許可、all は両方許可、none はvty接続を全面禁止します。 ssh vty ライン設定 セキュリティ"><div class="command-header"><div class="command-title-group"><h2 class="command-name">transport input ssh</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-line)#</span></div><div class="command-meta"><span class="mode-badge mode-line-config">Line Config</span></div></div><p class="command-desc">VTYライン経由でのリモートログインにおいて、許可する接続プロトコルを指定します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>transport input {ssh | telnet | all | none}</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">ssh</dt><dd class="param-desc">暗号化通信であるSSHのみを許可し、平文のTelnetを拒否します（推奨）。</dd></div><div class="param-item"><dt class="param-name">telnet | all | none</dt><dd class="param-desc">telnet はTelnetのみ許可、all は両方許可、none はVTY接続を全面禁止します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# line vty 0 4
+R1(config-line)# transport input ssh</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>デフォルトでは機種により Telnet が許可されているため、ssh のみを指定することで通信経路上のパスワード盗聴リスクを排除できます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="SSH">#SSH</button><button type="button" class="tag-chip" data-tag="VTY">#VTY</button><button type="button" class="tag-chip" data-tag="ライン設定">#ライン設定</button><button type="button" class="tag-chip" data-tag="セキュリティ">#セキュリティ</button></div></article><article id="cmd-7" class="command-card" data-mode="Global Config" data-search="ip ssh version 2 ip ssh version 2 global config router(config)# 脆弱性が指摘されているsshv1との後方互換モードを無効にし、より強固なsshバージョン2での接続のみを許可します。 r1(config)# ip ssh version 2 未設定時は sshv1.99（v1/v2両対応）になる場合がありますが、このコマンドによりsshv2専用になり安全性が向上します（768ビット以上のrsa鍵が必要）。 2 使用するsshプロトコルバージョン（1 または 2）。セキュリティ確保のため「2」を指定します。 ssh sshv2 セキュリティ"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ip ssh version 2</h2><span class="prompt-badge" title="実行プロンプト例">Router(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">脆弱性が指摘されているSSHv1との後方互換モードを無効にし、より強固なSSHバージョン2での接続のみを許可します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ip ssh version 2</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">2</dt><dd class="param-desc">使用するSSHプロトコルバージョン（1 または 2）。セキュリティ確保のため「2」を指定します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# ip ssh version 2</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>未設定時は SSHv1.99（v1/v2両対応）になる場合がありますが、このコマンドによりSSHv2専用になり安全性が向上します（768ビット以上のRSA鍵が必要）。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="SSH">#SSH</button><button type="button" class="tag-chip" data-tag="SSHv2">#SSHv2</button><button type="button" class="tag-chip" data-tag="セキュリティ">#セキュリティ</button></div></article><article id="cmd-8" class="command-card" data-mode="Global Config" data-search="username &lt;name&gt; secret &lt;pass&gt; username &lt;name&gt; secret &lt;password&gt; global config router(config)# ssh接続などで個人ごとのid・パスワード認証（ローカル認証）を行うためのユーザーアカウントを機器内のローカルデータベースに登録します。 r1(config)# username netadmin secret ciscolab2026! ユーザー「netadmin」が作成されます。sshクライアントから接続する際は「ssh -l netadmin &lt;ルータip&gt;」のようにユーザー名を指定します。 &lt;name&gt; 作成するログイン用ユーザー名（例: netadmin）。 secret &lt;password&gt; ユーザーに設定するパスワード。password ではなく secret を使うことで自動的にハッシュ暗号化されて保存されます。 ユーザー認証 ローカルdb ssh セキュリティ"><div class="command-header"><div class="command-title-group"><h2 class="command-name">username &lt;name&gt; secret &lt;pass&gt;</h2><span class="prompt-badge" title="実行プロンプト例">Router(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">SSH接続などで個人ごとのID・パスワード認証（ローカル認証）を行うためのユーザーアカウントを機器内のローカルデータベースに登録します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>username &lt;name&gt; secret &lt;password&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;name&gt;</dt><dd class="param-desc">作成するログイン用ユーザー名（例: netadmin）。</dd></div><div class="param-item"><dt class="param-name">secret &lt;password&gt;</dt><dd class="param-desc">ユーザーに設定するパスワード。password ではなく secret を使うことで自動的にハッシュ暗号化されて保存されます。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# username netadmin secret CiscoLab2026!</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>ユーザー「netadmin」が作成されます。SSHクライアントから接続する際は「ssh -l netadmin &lt;ルータIP&gt;」のようにユーザー名を指定します。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="ユーザー認証">#ユーザー認証</button><button type="button" class="tag-chip" data-tag="ローカルDB">#ローカルDB</button><button type="button" class="tag-chip" data-tag="SSH">#SSH</button><button type="button" class="tag-chip" data-tag="セキュリティ">#セキュリティ</button></div></article><article id="cmd-9" class="command-card" data-mode="Line Config" data-search="login local login local line config router(config-line)# vty（またはconsole）ラインでのログイン認証方式を「共通パスワード（password + login）」から「ローカルデータベース（username + secret）によるユーザー別認証」に切り替えます。 r1(config)# line vty 0 4
+r1(config-line)# login local
+r1(config-line)# transport input ssh ssh接続にはユーザー名が必須のため、sshを有効化する際はvtyラインで必ず login ではなく「login local」を設定します。 ssh ローカル認証 ライン設定"><div class="command-header"><div class="command-title-group"><h2 class="command-name">login local</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-line)#</span></div><div class="command-meta"><span class="mode-badge mode-line-config">Line Config</span></div></div><p class="command-desc">VTY（またはConsole）ラインでのログイン認証方式を「共通パスワード（password + login）」から「ローカルデータベース（username + secret）によるユーザー別認証」に切り替えます。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>login local</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# line vty 0 4
+R1(config-line)# login local
+R1(config-line)# transport input ssh</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>SSH接続にはユーザー名が必須のため、SSHを有効化する際はVTYラインで必ず login ではなく「login local」を設定します。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="SSH">#SSH</button><button type="button" class="tag-chip" data-tag="ローカル認証">#ローカル認証</button><button type="button" class="tag-chip" data-tag="ライン設定">#ライン設定</button></div></article></section><div id="empty-state" class="empty-state"><p>条件に一致するコマンドが見つかりませんでした。</p></div><nav class="module-nav" aria-label="前後モジュール移動"><a href="mod12.html" class="nav-card nav-card-prev"><span class="nav-dir">&larr; 前のモジュール</span><span class="nav-title">Module 12: IPv6アドレッシング</span></a><a href="../index.html" class="nav-card nav-card-home">コース・モジュール一覧へ</a><div class="nav-card nav-card-next is-disabled" aria-disabled="true"><span class="nav-dir">次のモジュール &rarr;</span><span class="nav-title">最後のモジュールです</span></div></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Cisco Networking Academy (ITN / SRWE) コマンドリファレンス — 静的HTML生成版</p>
+      <p class="footer-note">ショートカット: <kbd>/</kbd> で検索欄へ移動</p>
+    </div>
+  </footer>
+
+  <script>
+    // 共通機能：テーマ切替・クリップボードコピー・検索ショートカット
+    (function () {
+      var toggleBtn = document.getElementById('theme-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('cisco-ref-theme', next);
+          } catch (e) {}
+        });
+      }
+
+      // クリップボードコピー（Clipboard API + フォールバック）
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          textarea.style.top = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          try {
+            var ok = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            if (ok) {
+              resolve();
+            } else {
+              reject(new Error('execCommand failed'));
+            }
+          } catch (err) {
+            document.body.removeChild(textarea);
+            reject(err);
+          }
+        });
+      }
+
+      // イベント委譲で動的生成カードも含めコピーボタンに対応
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.copy-btn');
+        if (!btn) return;
+
+        var block = btn.closest('.code-block');
+        var codeEl = block ? block.querySelector('code') : null;
+        var text = btn.getAttribute('data-copy');
+        if (!text && codeEl) {
+          text = codeEl.textContent;
+        }
+        if (!text) return;
+
+        copyTextToClipboard(text).then(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          var origText = labelEl ? labelEl.textContent : 'コピー';
+          btn.classList.add('is-copied');
+          if (labelEl) labelEl.textContent = 'コピー完了!';
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () {
+            btn.classList.remove('is-copied');
+            if (labelEl) labelEl.textContent = origText;
+          }, 1800);
+        }).catch(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          if (labelEl) labelEl.textContent = '失敗';
+        });
+      });
+
+      // '/' キーでページ内の検索ボックスにフォーカスする
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          var activeTag = (document.activeElement && document.activeElement.tagName) || '';
+          if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+          var searchInput = document.getElementById('search-input');
+          if (searchInput) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        }
+      });
+    })();
+  </script>
+  <script>
+    // モジュール内コマンドのリアルタイムフィルタリング
+    (function () {
+      var searchInput = document.getElementById('search-input');
+      var clearBtn = document.getElementById('search-clear');
+      var countEl = document.getElementById('result-count');
+      var emptyEl = document.getElementById('empty-state');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.command-card'));
+      var modeButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+      var activeMode = 'all';
+
+      function applyFilter() {
+        var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var terms = query ? query.split(/\s+/) : [];
+        var visibleCount = 0;
+
+        if (clearBtn) {
+          clearBtn.classList.toggle('is-visible', query.length > 0);
+        }
+
+        cards.forEach(function (card) {
+          var cardMode = card.getAttribute('data-mode') || '';
+          var searchBlob = card.getAttribute('data-search') || '';
+          var modeMatch = activeMode === 'all' || cardMode === activeMode;
+          var textMatch = terms.every(function (term) {
+            return searchBlob.indexOf(term) !== -1;
+          });
+          var show = modeMatch && textMatch;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = visibleCount + ' / ' + cards.length + ' 件表示';
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('is-visible', visibleCount === 0);
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+      }
+
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          searchInput.focus();
+          applyFilter();
+        });
+      }
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMode = btn.getAttribute('data-filter-mode') || 'all';
+          modeButtons.forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          applyFilter();
+        });
+      });
+
+      // タグクリックで検索ボックスに反映
+      document.addEventListener('click', function (e) {
+        var chip = e.target.closest('.tag-chip');
+        if (!chip || !searchInput) return;
+        searchInput.value = chip.getAttribute('data-tag') || '';
+        applyFilter();
+        searchInput.focus();
+      });
+
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>

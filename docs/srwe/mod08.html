@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRWE Module 08: SLAAC and DHCPv6 | Cisco NetAcad コマンドリファレンス</title>
+  <meta name="description" content="RAメッセージのO/Mフラグ制御、ステートレス/ステートフルDHCPv6サーバー・リレー・クライアント設定およびリース確認を行います。">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    // 画面描画時のちらつきを防ぐため、初期テーマを即時適用する
+    (function () {
+      try {
+        var saved = localStorage.getItem('cisco-ref-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="トップページへ戻る">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <polyline points="7 10 10 13 7 16"></polyline>
+            <line x1="12" y1="16" x2="17" y2="16"></line>
+          </svg>
+        </span>
+        <span class="brand-text">Cisco NetAcad コマンドリファレンス</span>
+      </a>
+      <nav class="header-actions" aria-label="サイトナビゲーション">
+        <a href="../index.html" class="header-link">トップ一覧</a><a href="../index.html#course-srwe" class="header-link is-active">SRWE</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="カラーテーマを切り替え">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span class="theme-label">テーマ</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="breadcrumb-sep">/</span><a href="../index.html#course-srwe">SRWE</a><span class="breadcrumb-sep">/</span><span>Module 08</span></nav><section class="page-hero"><div class="hero-badges"><span class="course-badge course-srwe">SRWE</span><span class="module-num-badge">Module 08 / Switching, Routing, and Wireless Essentials</span></div><h1>SLAAC and DHCPv6</h1><p class="hero-subtitle">SLAACとDHCPv6</p><p class="hero-desc">RAメッセージのO/Mフラグ制御、ステートレス/ステートフルDHCPv6サーバー・リレー・クライアント設定およびリース確認を行います。</p></section><section class="search-panel" aria-label="モジュール内コマンド検索"><div class="search-row"><div class="search-input-wrap"><span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><input type="search" id="search-input" class="search-input" placeholder="モジュール内を検索（コマンド名・構文・解説・タグ）..." autocomplete="off"><button type="button" id="search-clear" class="search-clear" aria-label="検索語をクリア">&times;</button></div><span id="result-count" class="result-count">9 / 9 件表示</span></div><div class="filter-pills" role="group" aria-label="実行モード絞り込み"><button type="button" class="filter-pill is-active" data-filter-mode="all">すべて</button><button type="button" class="filter-pill" data-filter-mode="Privileged EXEC">Privileged EXEC</button><button type="button" class="filter-pill" data-filter-mode="Global Config">Global Config</button><button type="button" class="filter-pill" data-filter-mode="Interface Config">Interface Config</button><button type="button" class="filter-pill" data-filter-mode="DHCP Config">DHCP Config</button></div></section><section class="commands-list" aria-label="コマンド一覧"><article id="cmd-1" class="command-card" data-mode="Interface Config" data-search="ipv6 nd other-config-flag ipv6 nd other-config-flag interface config router(config-if)# ルータが送信するra（ルータ広告）メッセージ内の「oフラグ（other configuration）」を1に設定し、ipv6アドレスはslaacで自己生成しつつ、dnsサーバー等の追加情報だけdhcpv6から取得する「ステートレスdhcpv6」方式を端末へ指示します。 r1(config)# interface g0/0/0
+r1(config-if)# ipv6 nd other-config-flag o=1・m=0 となり、lan内のpcはルータのプレフィックスから自分でipv6アドレスを作りつつ、dnsアドレス等をdhcpv6サーバーへ問い合わせるようになります。 ipv6 slaac ステートレスdhcpv6 oフラグ"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ipv6 nd other-config-flag</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">ルータが送信するRA（ルータ広告）メッセージ内の「Oフラグ（Other Configuration）」を1に設定し、IPv6アドレスはSLAACで自己生成しつつ、DNSサーバー等の追加情報だけDHCPv6から取得する「ステートレスDHCPv6」方式を端末へ指示します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ipv6 nd other-config-flag</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# interface g0/0/0
+R1(config-if)# ipv6 nd other-config-flag</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>O=1・M=0 となり、LAN内のPCはルータのプレフィックスから自分でIPv6アドレスを作りつつ、DNSアドレス等をDHCPv6サーバーへ問い合わせるようになります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="IPv6">#IPv6</button><button type="button" class="tag-chip" data-tag="SLAAC">#SLAAC</button><button type="button" class="tag-chip" data-tag="ステートレスDHCPv6">#ステートレスDHCPv6</button><button type="button" class="tag-chip" data-tag="Oフラグ">#Oフラグ</button></div></article><article id="cmd-2" class="command-card" data-mode="Interface Config" data-search="ipv6 nd managed-config-flag ipv6 nd managed-config-flag interface config router(config-if)# raメッセージ内の「mフラグ（managed address configuration）」を1に設定し、slaacを使わずipv6アドレスとdns情報の両方をdhcpv6サーバーから取得する「ステートフルdhcpv6」方式を端末へ指示します。 r1(config)# interface g0/0/0
+r1(config-if)# ipv6 nd managed-config-flag m=1 に加えて、通常はslaacによる自動アドレス生成を抑止したい場合は「ipv6 nd prefix &lt;prefix&gt;/64 no-autoconfig」も併用します。 ipv6 ステートフルdhcpv6 mフラグ ra"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ipv6 nd managed-config-flag</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">RAメッセージ内の「Mフラグ（Managed Address Configuration）」を1に設定し、SLAACを使わずIPv6アドレスとDNS情報の両方をDHCPv6サーバーから取得する「ステートフルDHCPv6」方式を端末へ指示します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ipv6 nd managed-config-flag</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# interface g0/0/0
+R1(config-if)# ipv6 nd managed-config-flag</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>M=1 に加えて、通常はSLAACによる自動アドレス生成を抑止したい場合は「ipv6 nd prefix &lt;prefix&gt;/64 no-autoconfig」も併用します。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="IPv6">#IPv6</button><button type="button" class="tag-chip" data-tag="ステートフルDHCPv6">#ステートフルDHCPv6</button><button type="button" class="tag-chip" data-tag="Mフラグ">#Mフラグ</button><button type="button" class="tag-chip" data-tag="RA">#RA</button></div></article><article id="cmd-3" class="command-card" data-mode="Global Config" data-search="ipv6 dhcp pool &lt;name&gt; ipv6 dhcp pool &lt;pool-name&gt; global config router(config)# ipv6用のdhcpプール（ステートレスまたはステートフル）を作成し、dhcpv6プール設定モードへ移行します。 r1(config)# ipv6 dhcp pool ipv6-stateful
+r1(config-dhcpv6)# ステートレスなら dns-server と domain-name のみを、ステートフルならさらに address prefix をこの配下に設定します。 &lt;pool-name&gt; 作成するdhcpv6プールの名前（例: ipv6-stateless や ipv6-stateful）。 dhcpv6 プール作成 ipv6"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ipv6 dhcp pool &lt;name&gt;</h2><span class="prompt-badge" title="実行プロンプト例">Router(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">IPv6用のDHCPプール（ステートレスまたはステートフル）を作成し、DHCPv6プール設定モードへ移行します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ipv6 dhcp pool &lt;pool-name&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;pool-name&gt;</dt><dd class="param-desc">作成するDHCPv6プールの名前（例: IPV6-STATELESS や IPV6-STATEFUL）。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# ipv6 dhcp pool IPV6-STATEFUL
+R1(config-dhcpv6)#</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>ステートレスなら dns-server と domain-name のみを、ステートフルならさらに address prefix をこの配下に設定します。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="DHCPv6">#DHCPv6</button><button type="button" class="tag-chip" data-tag="プール作成">#プール作成</button><button type="button" class="tag-chip" data-tag="IPv6">#IPv6</button></div></article><article id="cmd-4" class="command-card" data-mode="DHCP Config" data-search="address prefix address prefix &lt;ipv6-prefix&gt;/&lt;length&gt; [lifetime {&lt;valid&gt; &lt;preferred&gt; | infinite}] dhcp config router(config-dhcpv6)# ステートフルdhcpv6サーバーとして、クライアントに払い出すipv6アドレスのプレフィックス範囲と有効期間を指定します。 r1(config-dhcpv6)# address prefix 2001:db8:acad:1::/64
+r1(config-dhcpv6)# dns-server 2001:db8:acad:1::254 このコマンドを設定したプールはステートフルdhcpv6用になり、2001:db8:acad:1::/64 範囲のアドレスとdns情報をクライアントへ配布します。 &lt;ipv6-prefix&gt;/&lt;length&gt; 払い出すipv6ネットワークプレフィックスと長さ（例: 2001:db8:acad:1::/64）。 lifetime &lt;valid&gt; &lt;preferred&gt; 省略可能。割り当てアドレスの有効時間（秒）と優先時間（秒）、または無期限（infinite）を指定します。 dhcpv6 プレフィックス ステートフル"><div class="command-header"><div class="command-title-group"><h2 class="command-name">address prefix</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-dhcpv6)#</span></div><div class="command-meta"><span class="mode-badge mode-dhcp-config">DHCP Config</span></div></div><p class="command-desc">ステートフルDHCPv6サーバーとして、クライアントに払い出すIPv6アドレスのプレフィックス範囲と有効期間を指定します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>address prefix &lt;ipv6-prefix&gt;/&lt;length&gt; [lifetime {&lt;valid&gt; &lt;preferred&gt; | infinite}]</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;ipv6-prefix&gt;/&lt;length&gt;</dt><dd class="param-desc">払い出すIPv6ネットワークプレフィックスと長さ（例: 2001:db8:acad:1::/64）。</dd></div><div class="param-item"><dt class="param-name">lifetime &lt;valid&gt; &lt;preferred&gt;</dt><dd class="param-desc">省略可能。割り当てアドレスの有効時間（秒）と優先時間（秒）、または無期限（infinite）を指定します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config-dhcpv6)# address prefix 2001:db8:acad:1::/64
+R1(config-dhcpv6)# dns-server 2001:db8:acad:1::254</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>このコマンドを設定したプールはステートフルDHCPv6用になり、2001:db8:acad:1::/64 範囲のアドレスとDNS情報をクライアントへ配布します。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="DHCPv6">#DHCPv6</button><button type="button" class="tag-chip" data-tag="プレフィックス">#プレフィックス</button><button type="button" class="tag-chip" data-tag="ステートフル">#ステートフル</button></div></article><article id="cmd-5" class="command-card" data-mode="Interface Config" data-search="ipv6 dhcp server &lt;pool&gt; ipv6 dhcp server &lt;pool-name&gt; interface config router(config-if)# 作成したdhcpv6プールを具体的なlan側インターフェースに紐付け、そのポート上でdhcpv6サーバーの応答を開始させます。 r1(config)# interface g0/0/0
+r1(config-if)# ipv6 dhcp server ipv6-stateful プールを作成しただけでは動作しないため、クライアントが接続されているインターフェース側で必ずこの紐付けコマンドを実行します。 &lt;pool-name&gt; ipv6 dhcp pool コマンドで事前に作成したプール名。 dhcpv6 インターフェース サーバー有効化"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ipv6 dhcp server &lt;pool&gt;</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">作成したDHCPv6プールを具体的なLAN側インターフェースに紐付け、そのポート上でDHCPv6サーバーの応答を開始させます。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ipv6 dhcp server &lt;pool-name&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;pool-name&gt;</dt><dd class="param-desc">ipv6 dhcp pool コマンドで事前に作成したプール名。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# interface g0/0/0
+R1(config-if)# ipv6 dhcp server IPV6-STATEFUL</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>プールを作成しただけでは動作しないため、クライアントが接続されているインターフェース側で必ずこの紐付けコマンドを実行します。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="DHCPv6">#DHCPv6</button><button type="button" class="tag-chip" data-tag="インターフェース">#インターフェース</button><button type="button" class="tag-chip" data-tag="サーバー有効化">#サーバー有効化</button></div></article><article id="cmd-6" class="command-card" data-mode="Interface Config" data-search="ipv6 dhcp relay destination ipv6 dhcp relay destination &lt;ipv6-address&gt; [&lt;exit-interface&gt;] interface config router(config-if)# リンクローカルマルチキャスト（ff02::1:2）で届くクライアントからのdhcpv6要求を、別サブネットにあるdhcpv6サーバーへ転送するリレーエージェントを設定します。 r1(config)# interface g0/0/0
+r1(config-if)# ipv6 dhcp relay destination 2001:db8:acad:2::6 ipv4の ip helper-address に相当し、g0/0/0 で受信したdhcpv6メッセージを 2001:db8:acad:2::6 のサーバーへ中継します。 &lt;ipv6-address&gt; 転送先となるdhcpv6サーバーのユニキャストipv6アドレス（またはマルチキャストアドレス）。 &lt;exit-interface&gt; 省略可能。転送先アドレスがリンクローカルアドレス等の場合に出力インターフェースを明示します。 dhcpv6 リレーエージェント ipv6"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ipv6 dhcp relay destination</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">リンクローカルマルチキャスト（FF02::1:2）で届くクライアントからのDHCPv6要求を、別サブネットにあるDHCPv6サーバーへ転送するリレーエージェントを設定します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ipv6 dhcp relay destination &lt;ipv6-address&gt; [&lt;exit-interface&gt;]</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;ipv6-address&gt;</dt><dd class="param-desc">転送先となるDHCPv6サーバーのユニキャストIPv6アドレス（またはマルチキャストアドレス）。</dd></div><div class="param-item"><dt class="param-name">&lt;exit-interface&gt;</dt><dd class="param-desc">省略可能。転送先アドレスがリンクローカルアドレス等の場合に出力インターフェースを明示します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# interface g0/0/0
+R1(config-if)# ipv6 dhcp relay destination 2001:db8:acad:2::6</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>IPv4の ip helper-address に相当し、g0/0/0 で受信したDHCPv6メッセージを 2001:db8:acad:2::6 のサーバーへ中継します。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="DHCPv6">#DHCPv6</button><button type="button" class="tag-chip" data-tag="リレーエージェント">#リレーエージェント</button><button type="button" class="tag-chip" data-tag="IPv6">#IPv6</button></div></article><article id="cmd-7" class="command-card" data-mode="Interface Config" data-search="ipv6 address autoconfig ipv6 address autoconfig interface config router(config-if)# ルータ自身のインターフェースをslaacクライアントとして動作させ、対向ルータからのraメッセージをもとにipv6 guaとデフォルトルートを自動設定させます。 r2(config)# interface g0/0/1
+r2(config-if)# ipv6 address autoconfig
+r2(config-if)# no shutdown 上流ルータから受信したプレフィックス情報と自身のeui-64インターフェースidを組み合わせて、手動入力なしでguaを自動取得します。 ipv6 slaac クライアント"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ipv6 address autoconfig</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">ルータ自身のインターフェースをSLAACクライアントとして動作させ、対向ルータからのRAメッセージをもとにIPv6 GUAとデフォルトルートを自動設定させます。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ipv6 address autoconfig</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R2(config)# interface g0/0/1
+R2(config-if)# ipv6 address autoconfig
+R2(config-if)# no shutdown</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>上流ルータから受信したプレフィックス情報と自身のEUI-64インターフェースIDを組み合わせて、手動入力なしでGUAを自動取得します。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="IPv6">#IPv6</button><button type="button" class="tag-chip" data-tag="SLAAC">#SLAAC</button><button type="button" class="tag-chip" data-tag="クライアント">#クライアント</button></div></article><article id="cmd-8" class="command-card" data-mode="Interface Config" data-search="ipv6 address dhcp ipv6 address dhcp interface config router(config-if)# ルータのインターフェースをステートフルdhcpv6クライアントとして動作させ、dhcpv6サーバーからipv6アドレスを自動取得します。 r2(config)# interface g0/0/1
+r2(config-if)# ipv6 address dhcp
+r2(config-if)# no shutdown 取得したアドレスは「show ipv6 interface brief」で確認でき、ipv6通信のwan側自動取得などに利用します。 dhcpv6 クライアント ipv6"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ipv6 address dhcp</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">ルータのインターフェースをステートフルDHCPv6クライアントとして動作させ、DHCPv6サーバーからIPv6アドレスを自動取得します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ipv6 address dhcp</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R2(config)# interface g0/0/1
+R2(config-if)# ipv6 address dhcp
+R2(config-if)# no shutdown</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>取得したアドレスは「show ipv6 interface brief」で確認でき、IPv6通信のWAN側自動取得などに利用します。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="DHCPv6">#DHCPv6</button><button type="button" class="tag-chip" data-tag="クライアント">#クライアント</button><button type="button" class="tag-chip" data-tag="IPv6">#IPv6</button></div></article><article id="cmd-9" class="command-card" data-mode="Privileged EXEC" data-search="show ipv6 dhcp binding show ipv6 dhcp binding privileged exec router# ステートフルdhcpv6サーバーがクライアント（duidで識別）へ現在貸し出しているipv6アドレスと更新タイマー（t1/t2）を表示します。 r1# show ipv6 dhcp binding
+client: fe80::20c:29ff:fe6a:3b11
+  duid: 000100012a3b4c5d000c296a3b11
+  ia na: ia id 0x00010001, t1 43200, t2 69120 ステートレスdhcpv6ではアドレス自体を管理・配布しないため、このコマンドのバインディング表にはステートフルで払い出したクライアントのみが表示されます。 dhcpv6 show バインディング確認"><div class="command-header"><div class="command-title-group"><h2 class="command-name">show ipv6 dhcp binding</h2><span class="prompt-badge" title="実行プロンプト例">Router#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">ステートフルDHCPv6サーバーがクライアント（DUIDで識別）へ現在貸し出しているIPv6アドレスと更新タイマー（T1/T2）を表示します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>show ipv6 dhcp binding</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1# show ipv6 dhcp binding
+Client: FE80::20C:29FF:FE6A:3B11
+  DUID: 000100012A3B4C5D000C296A3B11
+  IA NA: IA ID 0x00010001, T1 43200, T2 69120</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>ステートレスDHCPv6ではアドレス自体を管理・配布しないため、このコマンドのバインディング表にはステートフルで払い出したクライアントのみが表示されます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="DHCPv6">#DHCPv6</button><button type="button" class="tag-chip" data-tag="show">#show</button><button type="button" class="tag-chip" data-tag="バインディング確認">#バインディング確認</button></div></article></section><div id="empty-state" class="empty-state"><p>条件に一致するコマンドが見つかりませんでした。</p></div><nav class="module-nav" aria-label="前後モジュール移動"><a href="mod07.html" class="nav-card nav-card-prev"><span class="nav-dir">&larr; 前のモジュール</span><span class="nav-title">Module 7: DHCPv4</span></a><a href="../index.html" class="nav-card nav-card-home">コース・モジュール一覧へ</a><a href="mod09.html" class="nav-card nav-card-next"><span class="nav-dir">次のモジュール &rarr;</span><span class="nav-title">Module 9: FHRPの概念（HSRP）</span></a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Cisco Networking Academy (ITN / SRWE) コマンドリファレンス — 静的HTML生成版</p>
+      <p class="footer-note">ショートカット: <kbd>/</kbd> で検索欄へ移動</p>
+    </div>
+  </footer>
+
+  <script>
+    // 共通機能：テーマ切替・クリップボードコピー・検索ショートカット
+    (function () {
+      var toggleBtn = document.getElementById('theme-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('cisco-ref-theme', next);
+          } catch (e) {}
+        });
+      }
+
+      // クリップボードコピー（Clipboard API + フォールバック）
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          textarea.style.top = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          try {
+            var ok = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            if (ok) {
+              resolve();
+            } else {
+              reject(new Error('execCommand failed'));
+            }
+          } catch (err) {
+            document.body.removeChild(textarea);
+            reject(err);
+          }
+        });
+      }
+
+      // イベント委譲で動的生成カードも含めコピーボタンに対応
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.copy-btn');
+        if (!btn) return;
+
+        var block = btn.closest('.code-block');
+        var codeEl = block ? block.querySelector('code') : null;
+        var text = btn.getAttribute('data-copy');
+        if (!text && codeEl) {
+          text = codeEl.textContent;
+        }
+        if (!text) return;
+
+        copyTextToClipboard(text).then(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          var origText = labelEl ? labelEl.textContent : 'コピー';
+          btn.classList.add('is-copied');
+          if (labelEl) labelEl.textContent = 'コピー完了!';
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () {
+            btn.classList.remove('is-copied');
+            if (labelEl) labelEl.textContent = origText;
+          }, 1800);
+        }).catch(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          if (labelEl) labelEl.textContent = '失敗';
+        });
+      });
+
+      // '/' キーでページ内の検索ボックスにフォーカスする
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          var activeTag = (document.activeElement && document.activeElement.tagName) || '';
+          if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+          var searchInput = document.getElementById('search-input');
+          if (searchInput) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        }
+      });
+    })();
+  </script>
+  <script>
+    // モジュール内コマンドのリアルタイムフィルタリング
+    (function () {
+      var searchInput = document.getElementById('search-input');
+      var clearBtn = document.getElementById('search-clear');
+      var countEl = document.getElementById('result-count');
+      var emptyEl = document.getElementById('empty-state');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.command-card'));
+      var modeButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+      var activeMode = 'all';
+
+      function applyFilter() {
+        var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var terms = query ? query.split(/\s+/) : [];
+        var visibleCount = 0;
+
+        if (clearBtn) {
+          clearBtn.classList.toggle('is-visible', query.length > 0);
+        }
+
+        cards.forEach(function (card) {
+          var cardMode = card.getAttribute('data-mode') || '';
+          var searchBlob = card.getAttribute('data-search') || '';
+          var modeMatch = activeMode === 'all' || cardMode === activeMode;
+          var textMatch = terms.every(function (term) {
+            return searchBlob.indexOf(term) !== -1;
+          });
+          var show = modeMatch && textMatch;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = visibleCount + ' / ' + cards.length + ' 件表示';
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('is-visible', visibleCount === 0);
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+      }
+
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          searchInput.focus();
+          applyFilter();
+        });
+      }
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMode = btn.getAttribute('data-filter-mode') || 'all';
+          modeButtons.forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          applyFilter();
+        });
+      });
+
+      // タグクリックで検索ボックスに反映
+      document.addEventListener('click', function (e) {
+        var chip = e.target.closest('.tag-chip');
+        if (!chip || !searchInput) return;
+        searchInput.value = chip.getAttribute('data-tag') || '';
+        applyFilter();
+        searchInput.focus();
+      });
+
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>

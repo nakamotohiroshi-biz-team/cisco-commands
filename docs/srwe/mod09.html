@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRWE Module 09: FHRP Concepts | Cisco NetAcad コマンドリファレンス</title>
+  <meta name="description" content="デフォルトゲートウェイ冗長化を実現するHSRP（Hot Standby Router Protocol）の設定と状態確認を行います。">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    // 画面描画時のちらつきを防ぐため、初期テーマを即時適用する
+    (function () {
+      try {
+        var saved = localStorage.getItem('cisco-ref-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="トップページへ戻る">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <polyline points="7 10 10 13 7 16"></polyline>
+            <line x1="12" y1="16" x2="17" y2="16"></line>
+          </svg>
+        </span>
+        <span class="brand-text">Cisco NetAcad コマンドリファレンス</span>
+      </a>
+      <nav class="header-actions" aria-label="サイトナビゲーション">
+        <a href="../index.html" class="header-link">トップ一覧</a><a href="../index.html#course-srwe" class="header-link is-active">SRWE</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="カラーテーマを切り替え">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span class="theme-label">テーマ</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="breadcrumb-sep">/</span><a href="../index.html#course-srwe">SRWE</a><span class="breadcrumb-sep">/</span><span>Module 09</span></nav><section class="page-hero"><div class="hero-badges"><span class="course-badge course-srwe">SRWE</span><span class="module-num-badge">Module 09 / Switching, Routing, and Wireless Essentials</span></div><h1>FHRP Concepts</h1><p class="hero-subtitle">FHRPの概念（HSRP）</p><p class="hero-desc">デフォルトゲートウェイ冗長化を実現するHSRP（Hot Standby Router Protocol）の設定と状態確認を行います。</p></section><section class="search-panel" aria-label="モジュール内コマンド検索"><div class="search-row"><div class="search-input-wrap"><span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><input type="search" id="search-input" class="search-input" placeholder="モジュール内を検索（コマンド名・構文・解説・タグ）..." autocomplete="off"><button type="button" id="search-clear" class="search-clear" aria-label="検索語をクリア">&times;</button></div><span id="result-count" class="result-count">6 / 6 件表示</span></div><div class="filter-pills" role="group" aria-label="実行モード絞り込み"><button type="button" class="filter-pill is-active" data-filter-mode="all">すべて</button><button type="button" class="filter-pill" data-filter-mode="Privileged EXEC">Privileged EXEC</button><button type="button" class="filter-pill" data-filter-mode="Interface Config">Interface Config</button></div></section><section class="commands-list" aria-label="コマンド一覧"><article id="cmd-1" class="command-card" data-mode="Interface Config" data-search="standby version 2 standby version {1 | 2} interface config router(config-if)# hsrpの動作バージョンを切り替えます（デフォルトはバージョン1）。 r1(config)# interface g0/0/0
+r1(config-if)# standby version 2 version 2 にすると、仮想macアドレスの形式も「0000.0c9f.fxxx」へ変わり、グループ番号をvlan番号（例: 10, 20）と揃えて設定しやすくなります。 1 | 2 1 は従来形式（グループ番号 0〜255、ipv4のみ）。2 は拡張版（グループ番号 0〜4095、ipv6対応、ミリ秒タイマー対応）。同じlan内の対向ルータとバージョンを一致させる必要があります。 hsrp fhrp 冗長化"><div class="command-header"><div class="command-title-group"><h2 class="command-name">standby version 2</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">HSRPの動作バージョンを切り替えます（デフォルトはバージョン1）。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>standby version {1 | 2}</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">1 | 2</dt><dd class="param-desc">1 は従来形式（グループ番号 0〜255、IPv4のみ）。2 は拡張版（グループ番号 0〜4095、IPv6対応、ミリ秒タイマー対応）。同じLAN内の対向ルータとバージョンを一致させる必要があります。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# interface g0/0/0
+R1(config-if)# standby version 2</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>version 2 にすると、仮想MACアドレスの形式も「0000.0c9f.fxxx」へ変わり、グループ番号をVLAN番号（例: 10, 20）と揃えて設定しやすくなります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="HSRP">#HSRP</button><button type="button" class="tag-chip" data-tag="FHRP">#FHRP</button><button type="button" class="tag-chip" data-tag="冗長化">#冗長化</button></div></article><article id="cmd-2" class="command-card" data-mode="Interface Config" data-search="standby &lt;group&gt; ip &lt;vip&gt; standby &lt;group-number&gt; ip &lt;virtual-ip-address&gt; interface config router(config-if)# 指定したhsrpグループを有効化し、複数ルータで共有する「仮想デフォルトゲートウェイipアドレス（vip）」を設定します。 r1(config-if)# standby 1 ip 192.168.1.254 r1とr2の両方に「standby 1 ip 192.168.1.254」を設定すると、pcは192.168.1.254宛てに通信するだけでよく、r1が故障してもr2が即座に192.168.1.254を引き継ぎます。 &lt;group-number&gt; hsrpグループ番号（hsrpv1は 0〜255、hsrpv2は 0〜4095）。冗長化するペアのルータ間で同じ番号を指定します。 &lt;virtual-ip-address&gt; lan側pcのデフォルトゲートウェイとして設定する仮想ipアドレス。各ルータの実ipとは別の、同一サブネット内空きipを指定します。 hsrp 仮想ip fhrp"><div class="command-header"><div class="command-title-group"><h2 class="command-name">standby &lt;group&gt; ip &lt;vip&gt;</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">指定したHSRPグループを有効化し、複数ルータで共有する「仮想デフォルトゲートウェイIPアドレス（VIP）」を設定します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>standby &lt;group-number&gt; ip &lt;virtual-ip-address&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;group-number&gt;</dt><dd class="param-desc">HSRPグループ番号（HSRPv1は 0〜255、HSRPv2は 0〜4095）。冗長化するペアのルータ間で同じ番号を指定します。</dd></div><div class="param-item"><dt class="param-name">&lt;virtual-ip-address&gt;</dt><dd class="param-desc">LAN側PCのデフォルトゲートウェイとして設定する仮想IPアドレス。各ルータの実IPとは別の、同一サブネット内空きIPを指定します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config-if)# standby 1 ip 192.168.1.254</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>R1とR2の両方に「standby 1 ip 192.168.1.254」を設定すると、PCは192.168.1.254宛てに通信するだけでよく、R1が故障してもR2が即座に192.168.1.254を引き継ぎます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="HSRP">#HSRP</button><button type="button" class="tag-chip" data-tag="仮想IP">#仮想IP</button><button type="button" class="tag-chip" data-tag="FHRP">#FHRP</button></div></article><article id="cmd-3" class="command-card" data-mode="Interface Config" data-search="standby &lt;group&gt; priority &lt;num&gt; standby &lt;group-number&gt; priority &lt;priority&gt; interface config router(config-if)# どちらのルータが通常時の主系（activeルータ）になるかを決めるプライオリティ値を設定します。hsrpでは「数値が大きい方が優先」されます。 r1(config-if)# standby 1 priority 150 r1を150、r2をデフォルト100のままにすると、通常時はプライオリティの高いr1がactiveルータとして通信を処理します。 &lt;group-number&gt; 対象のhsrpグループ番号。 &lt;priority&gt; 0〜255 の整数（デフォルトは 100）。activeにしたいルータに 101 以上（例: 150）を設定します。同点の場合は実ipアドレスが大きい方が勝ちます。 hsrp プライオリティ アクティブルータ"><div class="command-header"><div class="command-title-group"><h2 class="command-name">standby &lt;group&gt; priority &lt;num&gt;</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">どちらのルータが通常時の主系（Activeルータ）になるかを決めるプライオリティ値を設定します。HSRPでは「数値が大きい方が優先」されます。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>standby &lt;group-number&gt; priority &lt;priority&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;group-number&gt;</dt><dd class="param-desc">対象のHSRPグループ番号。</dd></div><div class="param-item"><dt class="param-name">&lt;priority&gt;</dt><dd class="param-desc">0〜255 の整数（デフォルトは 100）。Activeにしたいルータに 101 以上（例: 150）を設定します。同点の場合は実IPアドレスが大きい方が勝ちます。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config-if)# standby 1 priority 150</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>R1を150、R2をデフォルト100のままにすると、通常時はプライオリティの高いR1がActiveルータとして通信を処理します。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="HSRP">#HSRP</button><button type="button" class="tag-chip" data-tag="プライオリティ">#プライオリティ</button><button type="button" class="tag-chip" data-tag="アクティブルータ">#アクティブルータ</button></div></article><article id="cmd-4" class="command-card" data-mode="Interface Config" data-search="standby &lt;group&gt; preempt standby &lt;group-number&gt; preempt interface config router(config-if)# プライオリティが高いルータ（例: r1）が後から起動したり障害から復旧したりしたとき、現在のactiveルータ（r2）から主役の座を自動的に奪い返す（切り戻す）機能を有効にします。 r1(config-if)# standby 1 preempt preempt を設定しない場合、たとえr1のpriorityが150でも、r2が既にactiveになっていればr1はstandbyのまま待機してしまいます。主系にしたいルータには必ず preempt を設定します。 &lt;group-number&gt; 自動切り戻しを有効にするhsrpグループ番号。 hsrp プリエンプト 自動切り戻し"><div class="command-header"><div class="command-title-group"><h2 class="command-name">standby &lt;group&gt; preempt</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">プライオリティが高いルータ（例: R1）が後から起動したり障害から復旧したりしたとき、現在のActiveルータ（R2）から主役の座を自動的に奪い返す（切り戻す）機能を有効にします。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>standby &lt;group-number&gt; preempt</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;group-number&gt;</dt><dd class="param-desc">自動切り戻しを有効にするHSRPグループ番号。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config-if)# standby 1 preempt</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>preempt を設定しない場合、たとえR1のpriorityが150でも、R2が既にActiveになっていればR1はStandbyのまま待機してしまいます。主系にしたいルータには必ず preempt を設定します。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="HSRP">#HSRP</button><button type="button" class="tag-chip" data-tag="プリエンプト">#プリエンプト</button><button type="button" class="tag-chip" data-tag="自動切り戻し">#自動切り戻し</button></div></article><article id="cmd-5" class="command-card" data-mode="Privileged EXEC" data-search="show standby show standby [&lt;interface&gt; [&lt;group&gt;]] privileged exec router# hsrpのバージョン、グループ状態（active/standby）、仮想ip・仮想macアドレス、hello/holdタイマー、プライオリティ、preempt設定の有無を詳細に表示します。 r1# show standby
+gigabitethernet0/0/0 - group 1 (version 2)
+  state is active
+  virtual ip address is 192.168.1.254 現在の自分の状態が「active」か「standby」か、相方（standby router / active router）のipが正しく認識されているかを詳細確認できます。 &lt;interface&gt; [&lt;group&gt;] 省略時は全hsrp設定を表示。特定のポートやグループ番号だけに絞って確認したい場合に指定します。 hsrp show 詳細確認"><div class="command-header"><div class="command-title-group"><h2 class="command-name">show standby</h2><span class="prompt-badge" title="実行プロンプト例">Router#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">HSRPのバージョン、グループ状態（Active/Standby）、仮想IP・仮想MACアドレス、Hello/Holdタイマー、プライオリティ、Preempt設定の有無を詳細に表示します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>show standby [&lt;interface&gt; [&lt;group&gt;]]</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;interface&gt; [&lt;group&gt;]</dt><dd class="param-desc">省略時は全HSRP設定を表示。特定のポートやグループ番号だけに絞って確認したい場合に指定します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1# show standby
+GigabitEthernet0/0/0 - Group 1 (version 2)
+  State is Active
+  Virtual IP address is 192.168.1.254</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>現在の自分の状態が「Active」か「Standby」か、相方（Standby router / Active router）のIPが正しく認識されているかを詳細確認できます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="HSRP">#HSRP</button><button type="button" class="tag-chip" data-tag="show">#show</button><button type="button" class="tag-chip" data-tag="詳細確認">#詳細確認</button></div></article><article id="cmd-6" class="command-card" data-mode="Privileged EXEC" data-search="show standby brief show standby brief privileged exec router# 全インターフェースのhsrp稼働状況を1行ごとのサマリー表として簡潔に表示します。 r1# show standby brief
+interface   grp  pri p state   active          standby         virtual ip
+gi0/0/0     1    150 p active  local           192.168.1.2     192.168.1.254 「p」列の p は preempt が有効であることを示し、active が「local」ならこのルータ自身が現在のゲートウェイ役を担当しています。 hsrp show 状態確認"><div class="command-header"><div class="command-title-group"><h2 class="command-name">show standby brief</h2><span class="prompt-badge" title="実行プロンプト例">Router#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">全インターフェースのHSRP稼働状況を1行ごとのサマリー表として簡潔に表示します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>show standby brief</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1# show standby brief
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Gi0/0/0     1    150 P Active  local           192.168.1.2     192.168.1.254</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>「P」列の P は preempt が有効であることを示し、Active が「local」ならこのルータ自身が現在のゲートウェイ役を担当しています。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="HSRP">#HSRP</button><button type="button" class="tag-chip" data-tag="show">#show</button><button type="button" class="tag-chip" data-tag="状態確認">#状態確認</button></div></article></section><div id="empty-state" class="empty-state"><p>条件に一致するコマンドが見つかりませんでした。</p></div><nav class="module-nav" aria-label="前後モジュール移動"><a href="mod08.html" class="nav-card nav-card-prev"><span class="nav-dir">&larr; 前のモジュール</span><span class="nav-title">Module 8: SLAACとDHCPv6</span></a><a href="../index.html" class="nav-card nav-card-home">コース・モジュール一覧へ</a><a href="mod10.html" class="nav-card nav-card-next"><span class="nav-dir">次のモジュール &rarr;</span><span class="nav-title">Module 10: LANセキュリティの概念</span></a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Cisco Networking Academy (ITN / SRWE) コマンドリファレンス — 静的HTML生成版</p>
+      <p class="footer-note">ショートカット: <kbd>/</kbd> で検索欄へ移動</p>
+    </div>
+  </footer>
+
+  <script>
+    // 共通機能：テーマ切替・クリップボードコピー・検索ショートカット
+    (function () {
+      var toggleBtn = document.getElementById('theme-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('cisco-ref-theme', next);
+          } catch (e) {}
+        });
+      }
+
+      // クリップボードコピー（Clipboard API + フォールバック）
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          textarea.style.top = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          try {
+            var ok = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            if (ok) {
+              resolve();
+            } else {
+              reject(new Error('execCommand failed'));
+            }
+          } catch (err) {
+            document.body.removeChild(textarea);
+            reject(err);
+          }
+        });
+      }
+
+      // イベント委譲で動的生成カードも含めコピーボタンに対応
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.copy-btn');
+        if (!btn) return;
+
+        var block = btn.closest('.code-block');
+        var codeEl = block ? block.querySelector('code') : null;
+        var text = btn.getAttribute('data-copy');
+        if (!text && codeEl) {
+          text = codeEl.textContent;
+        }
+        if (!text) return;
+
+        copyTextToClipboard(text).then(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          var origText = labelEl ? labelEl.textContent : 'コピー';
+          btn.classList.add('is-copied');
+          if (labelEl) labelEl.textContent = 'コピー完了!';
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () {
+            btn.classList.remove('is-copied');
+            if (labelEl) labelEl.textContent = origText;
+          }, 1800);
+        }).catch(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          if (labelEl) labelEl.textContent = '失敗';
+        });
+      });
+
+      // '/' キーでページ内の検索ボックスにフォーカスする
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          var activeTag = (document.activeElement && document.activeElement.tagName) || '';
+          if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+          var searchInput = document.getElementById('search-input');
+          if (searchInput) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        }
+      });
+    })();
+  </script>
+  <script>
+    // モジュール内コマンドのリアルタイムフィルタリング
+    (function () {
+      var searchInput = document.getElementById('search-input');
+      var clearBtn = document.getElementById('search-clear');
+      var countEl = document.getElementById('result-count');
+      var emptyEl = document.getElementById('empty-state');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.command-card'));
+      var modeButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+      var activeMode = 'all';
+
+      function applyFilter() {
+        var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var terms = query ? query.split(/\s+/) : [];
+        var visibleCount = 0;
+
+        if (clearBtn) {
+          clearBtn.classList.toggle('is-visible', query.length > 0);
+        }
+
+        cards.forEach(function (card) {
+          var cardMode = card.getAttribute('data-mode') || '';
+          var searchBlob = card.getAttribute('data-search') || '';
+          var modeMatch = activeMode === 'all' || cardMode === activeMode;
+          var textMatch = terms.every(function (term) {
+            return searchBlob.indexOf(term) !== -1;
+          });
+          var show = modeMatch && textMatch;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = visibleCount + ' / ' + cards.length + ' 件表示';
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('is-visible', visibleCount === 0);
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+      }
+
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          searchInput.focus();
+          applyFilter();
+        });
+      }
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMode = btn.getAttribute('data-filter-mode') || 'all';
+          modeButtons.forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          applyFilter();
+        });
+      });
+
+      // タグクリックで検索ボックスに反映
+      document.addEventListener('click', function (e) {
+        var chip = e.target.closest('.tag-chip');
+        if (!chip || !searchInput) return;
+        searchInput.value = chip.getAttribute('data-tag') || '';
+        applyFilter();
+        searchInput.focus();
+      });
+
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>

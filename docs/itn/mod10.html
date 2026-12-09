@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITN Module 10: Basic Router Configuration | Cisco NetAcad コマンドリファレンス</title>
+  <meta name="description" content="ルータの物理インターフェースにIPv4/IPv6アドレスと説明を設定し、ルーティング有効化や各種showコマンドで状態を検証します。">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    // 画面描画時のちらつきを防ぐため、初期テーマを即時適用する
+    (function () {
+      try {
+        var saved = localStorage.getItem('cisco-ref-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="トップページへ戻る">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <polyline points="7 10 10 13 7 16"></polyline>
+            <line x1="12" y1="16" x2="17" y2="16"></line>
+          </svg>
+        </span>
+        <span class="brand-text">Cisco NetAcad コマンドリファレンス</span>
+      </a>
+      <nav class="header-actions" aria-label="サイトナビゲーション">
+        <a href="../index.html" class="header-link">トップ一覧</a><a href="../index.html#course-itn" class="header-link is-active">ITN</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="カラーテーマを切り替え">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span class="theme-label">テーマ</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../index.html">トップ</a><span class="breadcrumb-sep">/</span><a href="../index.html#course-itn">ITN</a><span class="breadcrumb-sep">/</span><span>Module 10</span></nav><section class="page-hero"><div class="hero-badges"><span class="course-badge course-itn">ITN</span><span class="module-num-badge">Module 10 / Introduction to Networks</span></div><h1>Basic Router Configuration</h1><p class="hero-subtitle">ルータの基本設定</p><p class="hero-desc">ルータの物理インターフェースにIPv4/IPv6アドレスと説明を設定し、ルーティング有効化や各種showコマンドで状態を検証します。</p></section><section class="search-panel" aria-label="モジュール内コマンド検索"><div class="search-row"><div class="search-input-wrap"><span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><input type="search" id="search-input" class="search-input" placeholder="モジュール内を検索（コマンド名・構文・解説・タグ）..." autocomplete="off"><button type="button" id="search-clear" class="search-clear" aria-label="検索語をクリア">&times;</button></div><span id="result-count" class="result-count">11 / 11 件表示</span></div><div class="filter-pills" role="group" aria-label="実行モード絞り込み"><button type="button" class="filter-pill is-active" data-filter-mode="all">すべて</button><button type="button" class="filter-pill" data-filter-mode="Privileged EXEC">Privileged EXEC</button><button type="button" class="filter-pill" data-filter-mode="Global Config">Global Config</button><button type="button" class="filter-pill" data-filter-mode="Interface Config">Interface Config</button></div></section><section class="commands-list" aria-label="コマンド一覧"><article id="cmd-1" class="command-card" data-mode="Global Config" data-search="interface gigabitethernet interface gigabitethernet &lt;slot&gt;/&lt;port&gt; global config router(config)# ipアドレスや有効化設定を行うため、指定したギガビットイーサネット物理ポートの設定モードへ移動します（短縮形: int g0/0/0 など）。 r1(config)# interface gigabitethernet 0/0/0
+r1(config-if)# プロンプトが「(config-if)#」に切り替わり、この後に設定する ip address や no shutdown が gigabitethernet0/0/0 に対して適用されます。 &lt;slot&gt;/&lt;port&gt; ルータのモジュールスロットとポート番号の組み合わせ。機器の機種により「0/0/0」（isr 4321等）または「0/0」（2911/1941等）のように表記が異なります。 インターフェース ルータ モード移行"><div class="command-header"><div class="command-title-group"><h2 class="command-name">interface gigabitethernet</h2><span class="prompt-badge" title="実行プロンプト例">Router(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">IPアドレスや有効化設定を行うため、指定したギガビットイーサネット物理ポートの設定モードへ移動します（短縮形: int g0/0/0 など）。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>interface gigabitethernet &lt;slot&gt;/&lt;port&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;slot&gt;/&lt;port&gt;</dt><dd class="param-desc">ルータのモジュールスロットとポート番号の組み合わせ。機器の機種により「0/0/0」（ISR 4321等）または「0/0」（2911/1941等）のように表記が異なります。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# interface gigabitethernet 0/0/0
+R1(config-if)#</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>プロンプトが「(config-if)#」に切り替わり、この後に設定する ip address や no shutdown が GigabitEthernet0/0/0 に対して適用されます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="インターフェース">#インターフェース</button><button type="button" class="tag-chip" data-tag="ルータ">#ルータ</button><button type="button" class="tag-chip" data-tag="モード移行">#モード移行</button></div></article><article id="cmd-2" class="command-card" data-mode="Interface Config" data-search="ip address ip address &lt;ip-address&gt; &lt;subnet-mask&gt; interface config router(config-if)# ルータのインターフェース（またはスイッチのsvi）にipv4アドレスとサブネットマスクを割り当てます。 r1(config)# interface g0/0/0
+r1(config-if)# ip address 192.168.10.1 255.255.255.0 g0/0/0 に「192.168.10.1/24」が設定されます。ルータのポートは初期状態で停止しているため、通信させるには no shutdown の実行が必要です。 &lt;ip-address&gt; インターフェースに割り当てるipv4アドレス（例: 192.168.10.1）。lan側ポートの場合はそのサブネットのデフォルトゲートウェイとなるipを指定します。 &lt;subnet-mask&gt; ネットワーク部とホスト部を区切るサブネットマスクをドット区切り10進数で指定します（例: /24 なら 255.255.255.0）。 ipv4 インターフェース 初期設定"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ip address</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">ルータのインターフェース（またはスイッチのSVI）にIPv4アドレスとサブネットマスクを割り当てます。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ip address &lt;ip-address&gt; &lt;subnet-mask&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;ip-address&gt;</dt><dd class="param-desc">インターフェースに割り当てるIPv4アドレス（例: 192.168.10.1）。LAN側ポートの場合はそのサブネットのデフォルトゲートウェイとなるIPを指定します。</dd></div><div class="param-item"><dt class="param-name">&lt;subnet-mask&gt;</dt><dd class="param-desc">ネットワーク部とホスト部を区切るサブネットマスクをドット区切り10進数で指定します（例: /24 なら 255.255.255.0）。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# interface g0/0/0
+R1(config-if)# ip address 192.168.10.1 255.255.255.0</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>g0/0/0 に「192.168.10.1/24」が設定されます。ルータのポートは初期状態で停止しているため、通信させるには no shutdown の実行が必要です。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="IPv4">#IPv4</button><button type="button" class="tag-chip" data-tag="インターフェース">#インターフェース</button><button type="button" class="tag-chip" data-tag="初期設定">#初期設定</button></div></article><article id="cmd-3" class="command-card" data-mode="Interface Config" data-search="ipv6 address ipv6 address &lt;ipv6-address&gt;/&lt;prefix-length&gt; interface config router(config-if)# インターフェースにipv6グローバルユニキャストアドレス（gua）またはユニークローカルアドレスを割り当てます。1つのポートにipv4とipv6の両方を共存（デュアルスタック）させることも可能です。 r1(config)# interface g0/0/0
+r1(config-if)# ipv6 address 2001:db8:acad:10::1/64 g0/0/0 にグローバルipv6アドレスが設定され、さらに自動生成されたリンクローカルアドレス（fe80::...）も同時に有効になります。 &lt;ipv6-address&gt; 割り当てるipv6アドレス（例: 2001:db8:acad:10::1）。ゼロの連続部分は「::」で省略表記できます。 /&lt;prefix-length&gt; ipv6のネットワーク部のビット長をスラッシュ付きで指定します（通常のlanサブネットでは /64 を使用）。 ipv6 インターフェース gua"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ipv6 address</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">インターフェースにIPv6グローバルユニキャストアドレス（GUA）またはユニークローカルアドレスを割り当てます。1つのポートにIPv4とIPv6の両方を共存（デュアルスタック）させることも可能です。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ipv6 address &lt;ipv6-address&gt;/&lt;prefix-length&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;ipv6-address&gt;</dt><dd class="param-desc">割り当てるIPv6アドレス（例: 2001:db8:acad:10::1）。ゼロの連続部分は「::」で省略表記できます。</dd></div><div class="param-item"><dt class="param-name">/&lt;prefix-length&gt;</dt><dd class="param-desc">IPv6のネットワーク部のビット長をスラッシュ付きで指定します（通常のLANサブネットでは /64 を使用）。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# interface g0/0/0
+R1(config-if)# ipv6 address 2001:db8:acad:10::1/64</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>g0/0/0 にグローバルIPv6アドレスが設定され、さらに自動生成されたリンクローカルアドレス（fe80::...）も同時に有効になります。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="IPv6">#IPv6</button><button type="button" class="tag-chip" data-tag="インターフェース">#インターフェース</button><button type="button" class="tag-chip" data-tag="GUA">#GUA</button></div></article><article id="cmd-4" class="command-card" data-mode="Interface Config" data-search="no shutdown no shutdown interface config router(config-if)# 管理上停止（administratively down）状態になっているインターフェースを起動（有効化）します。ルータの全ポートおよびスイッチのsvi（interface vlan 1等）は初期状態で停止しているため必須です。 r1(config-if)# no shutdown
+%link-3-updown: interface gigabitethernet0/0/0, changed state to up 対向機器と正しくケーブル接続されていれば status / protocol が両方「up」になり、直結ネットワークがルーティングテーブルへ登録されます。 インターフェース 有効化 リンクアップ"><div class="command-header"><div class="command-title-group"><h2 class="command-name">no shutdown</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">管理上停止（administratively down）状態になっているインターフェースを起動（有効化）します。ルータの全ポートおよびスイッチのSVI（interface vlan 1等）は初期状態で停止しているため必須です。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>no shutdown</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config-if)# no shutdown
+%LINK-3-UPDOWN: Interface GigabitEthernet0/0/0, changed state to up</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>対向機器と正しくケーブル接続されていれば Status / Protocol が両方「up」になり、直結ネットワークがルーティングテーブルへ登録されます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="インターフェース">#インターフェース</button><button type="button" class="tag-chip" data-tag="有効化">#有効化</button><button type="button" class="tag-chip" data-tag="リンクアップ">#リンクアップ</button></div></article><article id="cmd-5" class="command-card" data-mode="Interface Config" data-search="description description &lt;text&gt; interface config router(config-if)# インターフェースの接続先機器名や回線番号など、運用管理上のメモ（説明文）を記録します。通信動作自体には影響しません。 r1(config-if)# description link to lan-10 switch s1 show interfaces や show running-config を実行した際に説明文が表示されるため、障害切り分け時に「どのケーブルがどこへ繋がっているか」を素早く判別できます。 &lt;text&gt; 記録する説明文字列（最大240文字程度、空白を含めることが可能。例: link to lan-10 switch s1）。 インターフェース ドキュメント 運用管理"><div class="command-header"><div class="command-title-group"><h2 class="command-name">description</h2><span class="prompt-badge" title="実行プロンプト例">Router(config-if)#</span></div><div class="command-meta"><span class="mode-badge mode-interface-config">Interface Config</span></div></div><p class="command-desc">インターフェースの接続先機器名や回線番号など、運用管理上のメモ（説明文）を記録します。通信動作自体には影響しません。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>description &lt;text&gt;</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;text&gt;</dt><dd class="param-desc">記録する説明文字列（最大240文字程度、空白を含めることが可能。例: Link to LAN-10 Switch S1）。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config-if)# description Link to LAN-10 Switch S1</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>show interfaces や show running-config を実行した際に説明文が表示されるため、障害切り分け時に「どのケーブルがどこへ繋がっているか」を素早く判別できます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="インターフェース">#インターフェース</button><button type="button" class="tag-chip" data-tag="ドキュメント">#ドキュメント</button><button type="button" class="tag-chip" data-tag="運用管理">#運用管理</button></div></article><article id="cmd-6" class="command-card" data-mode="Global Config" data-search="ipv6 unicast-routing ipv6 unicast-routing global config router(config)# ciscoルータ上でipv6パケットの転送（ルーティング）機能を有効化します。初期状態ではipv6ルーティングは無効になっています。 r1(config)# ipv6 unicast-routing このコマンドを入力して初めて、別ネットワーク宛てのipv6パケット転送や、lan内端末向けのra（ルータ広告）メッセージ送信が開始されます。 ipv6 ルーティング グローバル設定"><div class="command-header"><div class="command-title-group"><h2 class="command-name">ipv6 unicast-routing</h2><span class="prompt-badge" title="実行プロンプト例">Router(config)#</span></div><div class="command-meta"><span class="mode-badge mode-global-config">Global Config</span></div></div><p class="command-desc">Ciscoルータ上でIPv6パケットの転送（ルーティング）機能を有効化します。初期状態ではIPv6ルーティングは無効になっています。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>ipv6 unicast-routing</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1(config)# ipv6 unicast-routing</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>このコマンドを入力して初めて、別ネットワーク宛てのIPv6パケット転送や、LAN内端末向けのRA（ルータ広告）メッセージ送信が開始されます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="IPv6">#IPv6</button><button type="button" class="tag-chip" data-tag="ルーティング">#ルーティング</button><button type="button" class="tag-chip" data-tag="グローバル設定">#グローバル設定</button></div></article><article id="cmd-7" class="command-card" data-mode="Privileged EXEC" data-search="show ip interface brief show ip interface brief privileged exec router# 全インターフェースのipv4アドレス設定状況とリンク状態（layer 1のstatusとlayer 2のprotocol）を1行ずつコンパクトに確認します（短縮形: sh ip int br）。 r1# show ip interface brief
+interface              ip-address      ok? method status                protocol
+gigabitethernet0/0/0   192.168.10.1    yes manual up                    up status が「administratively down」なら no shutdown 忘れ、status「down」ならケーブル未接続や対向機器停止、status「up」protocol「down」ならl2設定不一致を疑います。 show ipv4 インターフェース 確認"><div class="command-header"><div class="command-title-group"><h2 class="command-name">show ip interface brief</h2><span class="prompt-badge" title="実行プロンプト例">Router#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">全インターフェースのIPv4アドレス設定状況とリンク状態（Layer 1のStatusとLayer 2のProtocol）を1行ずつコンパクトに確認します（短縮形: sh ip int br）。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>show ip interface brief</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1# show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0/0   192.168.10.1    YES manual up                    up</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>Status が「administratively down」なら no shutdown 忘れ、Status「down」ならケーブル未接続や対向機器停止、Status「up」Protocol「down」ならL2設定不一致を疑います。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="show">#show</button><button type="button" class="tag-chip" data-tag="IPv4">#IPv4</button><button type="button" class="tag-chip" data-tag="インターフェース">#インターフェース</button><button type="button" class="tag-chip" data-tag="確認">#確認</button></div></article><article id="cmd-8" class="command-card" data-mode="Privileged EXEC" data-search="show ipv6 interface brief show ipv6 interface brief privileged exec router# 全インターフェースに設定されているipv6アドレス（リンクローカルおよびグローバルアドレス）と動作状態（[up/up]等）を一覧表示します。 r1# show ipv6 interface brief
+gigabitethernet0/0/0   [up/up]
+    fe80::1
+    2001:db8:acad:10::1 ポートごとにリンクローカルアドレス（fe80::...）と設定済みguaが正しく割り当てられ、[up/up] になっているかを一目で確認できます。 show ipv6 インターフェース 確認"><div class="command-header"><div class="command-title-group"><h2 class="command-name">show ipv6 interface brief</h2><span class="prompt-badge" title="実行プロンプト例">Router#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">全インターフェースに設定されているIPv6アドレス（リンクローカルおよびグローバルアドレス）と動作状態（[up/up]等）を一覧表示します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>show ipv6 interface brief</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1# show ipv6 interface brief
+GigabitEthernet0/0/0   [up/up]
+    FE80::1
+    2001:DB8:ACAD:10::1</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>ポートごとにリンクローカルアドレス（FE80::...）と設定済みGUAが正しく割り当てられ、[up/up] になっているかを一目で確認できます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="show">#show</button><button type="button" class="tag-chip" data-tag="IPv6">#IPv6</button><button type="button" class="tag-chip" data-tag="インターフェース">#インターフェース</button><button type="button" class="tag-chip" data-tag="確認">#確認</button></div></article><article id="cmd-9" class="command-card" data-mode="Privileged EXEC" data-search="show ip route show ip route privileged exec router# ルータが現在知っているipv4経路情報の一覧（ルーティングテーブル）を表示します。 r1# show ip route
+c    192.168.10.0/24 is directly connected, gigabitethernet0/0/0
+l    192.168.10.1/32 is directly connected, gigabitethernet0/0/0 左端のコード「c」はそのポートに直結しているネットワーク、「l」はポート自身のipアドレス、「s」は手動設定したスタティックルートを意味します。 show ipv4 ルーティングテーブル"><div class="command-header"><div class="command-title-group"><h2 class="command-name">show ip route</h2><span class="prompt-badge" title="実行プロンプト例">Router#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">ルータが現在知っているIPv4経路情報の一覧（ルーティングテーブル）を表示します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>show ip route</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1# show ip route
+C    192.168.10.0/24 is directly connected, GigabitEthernet0/0/0
+L    192.168.10.1/32 is directly connected, GigabitEthernet0/0/0</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>左端のコード「C」はそのポートに直結しているネットワーク、「L」はポート自身のIPアドレス、「S」は手動設定したスタティックルートを意味します。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="show">#show</button><button type="button" class="tag-chip" data-tag="IPv4">#IPv4</button><button type="button" class="tag-chip" data-tag="ルーティングテーブル">#ルーティングテーブル</button></div></article><article id="cmd-10" class="command-card" data-mode="Privileged EXEC" data-search="show ipv6 route show ipv6 route privileged exec router# ルータが保持しているipv6ルーティングテーブルの内容を表示します。 r1# show ipv6 route
+c   2001:db8:acad:10::/64 [0/0]
+     via gigabitethernet0/0/0, directly connected 直結ネットワーク「c」、ローカルホストルート「l（/128）」、スタティックルート「s」などのipv6経路が正しく登録されているか確認できます。 show ipv6 ルーティングテーブル"><div class="command-header"><div class="command-title-group"><h2 class="command-name">show ipv6 route</h2><span class="prompt-badge" title="実行プロンプト例">Router#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">ルータが保持しているIPv6ルーティングテーブルの内容を表示します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>show ipv6 route</code></pre></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1# show ipv6 route
+C   2001:DB8:ACAD:10::/64 [0/0]
+     via GigabitEthernet0/0/0, directly connected</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>直結ネットワーク「C」、ローカルホストルート「L（/128）」、スタティックルート「S」などのIPv6経路が正しく登録されているか確認できます。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="show">#show</button><button type="button" class="tag-chip" data-tag="IPv6">#IPv6</button><button type="button" class="tag-chip" data-tag="ルーティングテーブル">#ルーティングテーブル</button></div></article><article id="cmd-11" class="command-card" data-mode="Privileged EXEC" data-search="show interfaces show interfaces [&lt;interface-id&gt;] privileged exec router# インターフェースのmacアドレス、帯域幅、mtu、デュプレックス、通信速度、送受信パケット数、crcエラー数などの詳細ステータスを表示します。 r1# show interfaces g0/0/0
+gigabitethernet0/0/0 is up, line protocol is up
+  hardware is isr4321-2x1ge, address is a0e0.af0d.1120 (bia a0e0.af0d.1120) description で設定した説明文や、物理的な回線エラー（input errors / crc / collisions）の有無を確認したいときに使用します。 &lt;interface-id&gt; 省略時は全インターフェースを表示。特定のポートだけ確認したい場合は「g0/0/0」や「f0/1」などを指定します。 show インターフェース 統計情報"><div class="command-header"><div class="command-title-group"><h2 class="command-name">show interfaces</h2><span class="prompt-badge" title="実行プロンプト例">Router#</span></div><div class="command-meta"><span class="mode-badge mode-privileged-exec">Privileged EXEC</span></div></div><p class="command-desc">インターフェースのMACアドレス、帯域幅、MTU、デュプレックス、通信速度、送受信パケット数、CRCエラー数などの詳細ステータスを表示します。</p><div class="code-blocks-grid"><div class="code-block"><div class="code-block-header"><span class="code-block-label">構文 (Syntax)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>show interfaces [&lt;interface-id&gt;]</code></pre></div><div class="param-section"><p class="param-section-title">パラメータ解説</p><dl class="param-list"><div class="param-item"><dt class="param-name">&lt;interface-id&gt;</dt><dd class="param-desc">省略時は全インターフェースを表示。特定のポートだけ確認したい場合は「g0/0/0」や「f0/1」などを指定します。</dd></div></dl></div><div class="code-block"><div class="code-block-header"><span class="code-block-label">設定・確認例 (Example)</span><button type="button" class="copy-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">コピー</span></button></div><pre><code>R1# show interfaces g0/0/0
+GigabitEthernet0/0/0 is up, line protocol is up
+  Hardware is ISR4321-2x1GE, address is a0e0.af0d.1120 (bia a0e0.af0d.1120)</code></pre></div></div><div class="example-note"><span class="example-note-label">動作イメージ:</span>description で設定した説明文や、物理的な回線エラー（input errors / CRC / collisions）の有無を確認したいときに使用します。</div><div class="tag-list"><button type="button" class="tag-chip" data-tag="show">#show</button><button type="button" class="tag-chip" data-tag="インターフェース">#インターフェース</button><button type="button" class="tag-chip" data-tag="統計情報">#統計情報</button></div></article></section><div id="empty-state" class="empty-state"><p>条件に一致するコマンドが見つかりませんでした。</p></div><nav class="module-nav" aria-label="前後モジュール移動"><a href="mod07.html" class="nav-card nav-card-prev"><span class="nav-dir">&larr; 前のモジュール</span><span class="nav-title">Module 7: イーサネットスイッチング</span></a><a href="../index.html" class="nav-card nav-card-home">コース・モジュール一覧へ</a><a href="mod11.html" class="nav-card nav-card-next"><span class="nav-dir">次のモジュール &rarr;</span><span class="nav-title">Module 11: IPv4アドレッシング</span></a></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Cisco Networking Academy (ITN / SRWE) コマンドリファレンス — 静的HTML生成版</p>
+      <p class="footer-note">ショートカット: <kbd>/</kbd> で検索欄へ移動</p>
+    </div>
+  </footer>
+
+  <script>
+    // 共通機能：テーマ切替・クリップボードコピー・検索ショートカット
+    (function () {
+      var toggleBtn = document.getElementById('theme-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('cisco-ref-theme', next);
+          } catch (e) {}
+        });
+      }
+
+      // クリップボードコピー（Clipboard API + フォールバック）
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          textarea.style.top = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          try {
+            var ok = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            if (ok) {
+              resolve();
+            } else {
+              reject(new Error('execCommand failed'));
+            }
+          } catch (err) {
+            document.body.removeChild(textarea);
+            reject(err);
+          }
+        });
+      }
+
+      // イベント委譲で動的生成カードも含めコピーボタンに対応
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.copy-btn');
+        if (!btn) return;
+
+        var block = btn.closest('.code-block');
+        var codeEl = block ? block.querySelector('code') : null;
+        var text = btn.getAttribute('data-copy');
+        if (!text && codeEl) {
+          text = codeEl.textContent;
+        }
+        if (!text) return;
+
+        copyTextToClipboard(text).then(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          var origText = labelEl ? labelEl.textContent : 'コピー';
+          btn.classList.add('is-copied');
+          if (labelEl) labelEl.textContent = 'コピー完了!';
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () {
+            btn.classList.remove('is-copied');
+            if (labelEl) labelEl.textContent = origText;
+          }, 1800);
+        }).catch(function () {
+          var labelEl = btn.querySelector('.copy-label');
+          if (labelEl) labelEl.textContent = '失敗';
+        });
+      });
+
+      // '/' キーでページ内の検索ボックスにフォーカスする
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          var activeTag = (document.activeElement && document.activeElement.tagName) || '';
+          if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+          var searchInput = document.getElementById('search-input');
+          if (searchInput) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        }
+      });
+    })();
+  </script>
+  <script>
+    // モジュール内コマンドのリアルタイムフィルタリング
+    (function () {
+      var searchInput = document.getElementById('search-input');
+      var clearBtn = document.getElementById('search-clear');
+      var countEl = document.getElementById('result-count');
+      var emptyEl = document.getElementById('empty-state');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.command-card'));
+      var modeButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+      var activeMode = 'all';
+
+      function applyFilter() {
+        var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var terms = query ? query.split(/\s+/) : [];
+        var visibleCount = 0;
+
+        if (clearBtn) {
+          clearBtn.classList.toggle('is-visible', query.length > 0);
+        }
+
+        cards.forEach(function (card) {
+          var cardMode = card.getAttribute('data-mode') || '';
+          var searchBlob = card.getAttribute('data-search') || '';
+          var modeMatch = activeMode === 'all' || cardMode === activeMode;
+          var textMatch = terms.every(function (term) {
+            return searchBlob.indexOf(term) !== -1;
+          });
+          var show = modeMatch && textMatch;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = visibleCount + ' / ' + cards.length + ' 件表示';
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('is-visible', visibleCount === 0);
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+      }
+
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          searchInput.focus();
+          applyFilter();
+        });
+      }
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMode = btn.getAttribute('data-filter-mode') || 'all';
+          modeButtons.forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          applyFilter();
+        });
+      });
+
+      // タグクリックで検索ボックスに反映
+      document.addEventListener('click', function (e) {
+        var chip = e.target.closest('.tag-chip');
+        if (!chip || !searchInput) return;
+        searchInput.value = chip.getAttribute('data-tag') || '';
+        applyFilter();
+        searchInput.focus();
+      });
+
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>
